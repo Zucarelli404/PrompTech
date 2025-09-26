@@ -61,6 +61,15 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
   // Garante que profile seja Profile | null
   const profile = profileData === undefined ? null : profileData;
 
+  // Adicionando logs para depuração
+  useEffect(() => {
+    console.log("SessionContext - Session:", session);
+    console.log("SessionContext - User:", user);
+    console.log("SessionContext - Profile:", profile);
+    console.log("SessionContext - Company ID:", companyId);
+    console.log("SessionContext - Is Loading:", isLoading);
+  }, [session, user, profile, companyId, isLoading]);
+
   return (
     <SessionContext.Provider value={{ session, user, profile, companyId, isLoading }}>
       {children}
