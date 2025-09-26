@@ -3,7 +3,7 @@ import { FunnelChart } from "@/components/dashboard/FunnelChart";
 import { AreaChart } from "@/components/dashboard/AreaChart";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { RankingCard } from "@/components/dashboard/RankingCard";
-import { AlertCard } from "@/components/dashboard/AlertCard";
+import { AlertCard } from "@/components/dashboard/AlertCard"; // Importado AlertCard
 import { 
   Users, 
   Target, 
@@ -158,32 +158,33 @@ export default function Dashboard() {
     { key: "sla", header: "SLA", type: "text" as const },
   ];
 
-  const alertas = [
-    {
-      id: "1",
-      title: "SLA em risco na Zona Sul",
-      description: "Taxa de primeiro contato caiu para 72% nas últimas 24h",
-      type: "warning" as const,
-      timestamp: "há 2 horas",
-      priority: "high" as const,
-    },
-    {
-      id: "2",
-      title: "Crescimento acelerado - Vila Olímpia",
-      description: "Aumento de 58% nos leads viáveis nos últimos 7 dias",
-      type: "success" as const,
-      timestamp: "há 4 horas",
-      priority: "medium" as const,
-    },
-    {
-      id: "3",
-      title: "Meta de CPL ultrapassada",
-      description: "Campanha Google Ads: R$ 156 vs meta R$ 120",
-      type: "danger" as const,
-      timestamp: "há 6 horas",
-      priority: "high" as const,
-    },
-  ];
+  // Removido o mock de alertas, pois agora será buscado via hook no AlertCard
+  // const alertas = [
+  //   {
+  //     id: "1",
+  //     title: "SLA em risco na Zona Sul",
+  //     description: "Taxa de primeiro contato caiu para 72% nas últimas 24h",
+  //     type: "warning" as const,
+  //     timestamp: "há 2 horas",
+  //     priority: "high" as const,
+  //   },
+  //   {
+  //     id: "2",
+  //     title: "Crescimento acelerado - Vila Olímpia",
+  //     description: "Aumento de 58% nos leads viáveis nos últimos 7 dias",
+  //     type: "success" as const,
+  //     timestamp: "há 4 horas",
+  //     priority: "medium" as const,
+  //   },
+  //   {
+  //     id: "3",
+  //     title: "Meta de CPL ultrapassada",
+  //     description: "Campanha Google Ads: R$ 156 vs meta R$ 120",
+  //     type: "danger" as const,
+  //     timestamp: "há 6 horas",
+  //     priority: "high" as const,
+  //   },
+  // ];
 
   return (
     <div className="min-h-screen bg-background p-4 lg:p-8">
@@ -213,7 +214,7 @@ export default function Dashboard() {
               data={funnelData} 
             />
           </div>
-          <AlertCard title="Alertas Operacionais" alerts={alertas} />
+          <AlertCard title="Alertas Operacionais" /> {/* Removida a prop alerts */}
         </div>
 
         {/* Time Series and Rankings */}

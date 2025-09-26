@@ -2,24 +2,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, CheckCircle, Info, Clock } from "lucide-react";
-// import { cn } from "@/lib/utils"; // Removido pois 'cn' não é usado diretamente aqui
-
-interface AlertItem {
-  id: string;
-  title: string;
-  description: string;
-  type: "success" | "warning" | "danger" | "info";
-  timestamp: string;
-  priority: "high" | "medium" | "low";
-}
+import { useAlertas } from "@/hooks/use-alertas"; // Importando o hook useAlertas
+import { Alerta } from "@/types/alerta"; // Importando o tipo Alerta
+import { Button } from "@/components/ui/button"; // Importando Button para o estado de erro
+import { Loader2 } from "lucide-react"; // Importando Loader2 para o estado de carregamento
 
 interface AlertCardProps {
   title: string;
-  alerts: AlertItem[];
+  // alerts: AlertItem[]; // Removido, pois os alertas serão buscados via hook
 }
 
-export function AlertCard({ title, alerts }: AlertCardProps) {
-  const getAlertIcon = (type: AlertItem["type"]) => {
+export function AlertCard({ title }: AlertCardProps) {
+  const { data: alerts, isLoading, isError, error } = useAlertas();
+
+  const getAlertIcon = (type: Alerta["type"]) => {
     switch (type) {
       case "success":
         return <CheckCircle className="h-4 w-4" />;
@@ -32,7 +28,7 @@ export function AlertCard({ title, alerts }: AlertCardProps) {
     }
   };
 
-  const getPriorityBadge = (priority: AlertItem["priority"]) => {
+  const getPriorityBadge = (priority: Alerta["priority"]) => {
     const variants = {
       high: "danger" as const,
       medium: "warning" as const,
@@ -46,13 +42,13 @@ export function AlertCard({ title, alerts }: AlertCardProps) {
     };
 
     return (
-      <Badge variant={variants[priority]} className="text-xs">
-        {labels[priority]}
+      <Badge variant={variants[priority || "low"]} className="text-xs">
+        {labels[priority || "low"]}
       </Badge>
     );
   };
 
-  const getAlertVariant = (type: AlertItem["type"]) => {
+  const getAlertVariant = (type: Alerta["type"]) => {
     switch (type) {
       case "success":
         return "border-success/20 bg-success-light/10";
@@ -65,6 +61,30 @@ export function AlertCard({ title, alerts }: AlertCardProps) {
     }
   };
 
+  if (isLoading) {
+    return (
+      <Card>
+        <CardContent className="flex items-center justify-center min-h-[200px]">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <p className="ml-2 text-muted-foreground">Carregando alertas...</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Card>
+        <CardContent className="flex flex-col items-center justify-center min-h-[200px] text-center text-destructive">
+          <AlertTriangle className="h-12 w-12 mb-4" />
+          <h3 className="text-lg font-semibold mb-2">Erro ao carregar alertas</h3>
+          <p className="text-muted-foreground">{error?.message || "Ocorreu um erro inesperado."}</p>
+          <Button onClick={() => window.location.reload()} className="mt-4">Tentar novamente</Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -75,14 +95,7 @@ export function AlertCard({ title, alerts }: AlertCardProps) {
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
-          {alerts.length === 0 ? (
-            <Alert className="border-success/20 bg-success-light/10">
-              <CheckCircle className="h-4 w-4 text-success" />
-              <AlertDescription className="text-success-foreground">
-                Nenhum alerta ativo no momento
-              </AlertDescription>
-            </Alert>
-          ) : (
+          {(alerts && alerts.length > 0) ? (
             alerts.map((alert) => (
               <Alert key={alert.id} className={getAlertVariant(alert.type)}>
                 <div className="flex items-start space-x-2">
@@ -99,12 +112,19 @@ export function AlertCard({ title, alerts }: AlertCardProps) {
                     </AlertDescription>
                     <div className="flex items-center text-xs text-muted-foreground">
                       <Clock className="h-3 w-3 mr-1" />
-                      {alert.timestamp}
+                      {alert.timestamp ? new Date(alert.timestamp).toLocaleString() : 'N/A'}
                     </div>
                   </div>
                 </div>
               </Alert>
             ))
+          ) : (
+            <Alert className="border-success/20 bg-success-light/10">
+              <CheckCircle className="h-4 w-4 text-success" />
+              <AlertDescription className="text-success-foreground">
+                Nenhum alerta ativo no momento
+              </AlertDescription>
+            </Alert>
           )}
         </div>
       </CardContent>
