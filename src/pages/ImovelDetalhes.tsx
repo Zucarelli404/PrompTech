@@ -4,9 +4,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, Building2 } from "lucide-react"; // Building2 para estados de erro
 import { Button } from "@/components/ui/button"; // Button para estados de erro
 import { useImovel } from "@/hooks/use-imoveis";
-import { ImovelHeader } from "@/components/imoveis/ImovelHeader";
+import { ImovelHeader } from "@/components/imovel-detalhes/ImovelHeader";
 import { ImovelMainInfo } from "@/components/imoveis/ImovelMainInfo";
-import { ImovelStatsCard } from "@/components/imoveis/ImovelStatsCard";
+import { ImovelStatsCard } from "@/components/imovel-detalhes/ImovelStatsCard";
 import { ImovelDetailsTab } from "@/components/imoveis/ImovelDetailsTab";
 import { ImovelCompatibleClientsTab } from "@/components/imoveis/ImovelCompatibleClientsTab";
 import { ImovelFinancingTab } from "@/components/imoveis/ImovelFinancingTab";
