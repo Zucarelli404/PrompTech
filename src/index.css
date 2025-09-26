@@ -121,4 +121,8 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground; /* Aplica a cor de fundo do tema e a cor do texto */
   }
+
+  #root {
+    @apply h-full w-full bg-background; /* Garante que o elemento root ocupe toda a altura e tenha a cor de fundo correta */
+  }
 }
