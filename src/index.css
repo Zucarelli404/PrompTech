@@ -114,7 +114,11 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html, body {
+    @apply h-full; /* Garante que html e body ocupem 100% da altura */
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground; /* Aplica a cor de fundo do tema e a cor do texto */
   }
 }
