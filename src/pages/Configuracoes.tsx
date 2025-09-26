@@ -257,7 +257,7 @@ export default function Configuracoes() {
               {profile?.role !== 'superadmin' && (
                 <p className="text-xs text-muted-foreground flex items-center gap-1">
                   <AlertTriangle className="h-3 w-3 text-warning" />
-                  Apenas administradores podem alterar o nome da empresa.
+                  Apenas superadministradores podem alterar o nome da empresa.
                 </p>
               )}
             </div>
