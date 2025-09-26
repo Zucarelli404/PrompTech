@@ -32,7 +32,7 @@ const App = () => (
                 <SidebarTrigger />
                 <div className="flex-1" />
               </header>
-              <main className="flex-1 p-6 bg-background"> {/* Adicionado bg-background aqui */}
+              <main className="flex-1 p-6 bg-white"> {/* Alterado de bg-background para bg-white */}
                 <Routes>
                   <Route path="/" element={<Dashboard />} />
                   <Route path="/clientes" element={<Clientes />} />
