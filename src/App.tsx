@@ -19,7 +19,6 @@ import CompanyManagement from "./pages/CompanyManagement";
 import UserManagement from "./pages/UserManagement";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
-import { ThemeProvider } from "next-themes";
 import { SessionProvider, useSession } from "./context/SessionContext";
 import { Loader2 } from "lucide-react";
 
@@ -184,19 +183,16 @@ const AppContent = () => {
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider defaultTheme="dark" attribute="class">
-      <TooltipProvider>
-        {/* Removido o Toaster do shadcn/ui */}
-        <Sonner /> {/* Mantido apenas o Sonner */}
-        <BrowserRouter>
-          <SessionProvider>
-            <SidebarProvider>
-              <AppContent />
-            </SidebarProvider>
-          </SessionProvider>
-        </BrowserRouter>
-      </TooltipProvider>
-    </ThemeProvider>
+    <TooltipProvider>
+      <Sonner />
+      <BrowserRouter>
+        <SessionProvider>
+          <SidebarProvider>
+            <AppContent />
+          </SidebarProvider>
+        </SessionProvider>
+      </BrowserRouter>
+    </TooltipProvider>
   </QueryClientProvider>
 );
 

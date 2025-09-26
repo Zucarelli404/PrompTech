@@ -22,13 +22,11 @@ import { useCompany } from "@/hooks/use-company";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTheme } from "next-themes"; // Importar useTheme
 
 export default function Configuracoes() {
   const { user, profile, isLoading: isLoadingSession } = useSession();
   const { data: company, isLoading: isLoadingCompany } = useCompany();
   const queryClient = useQueryClient();
-  const { theme, setTheme } = useTheme(); // Usar o hook useTheme
 
   const [firstName, setFirstName] = useState(profile?.first_name || "");
   const [lastName, setLastName] = useState(profile?.last_name || "");
@@ -282,18 +280,11 @@ export default function Configuracoes() {
               Geral
             </CardTitle>
             <CardDescription>
-              Ajuste o tema e o idioma da aplicação.
+              Ajuste o idioma da aplicação.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="theme-switch">Tema Escuro</Label>
-              <Switch
-                id="theme-switch"
-                checked={theme === "dark"}
-                onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
-              />
-            </div>
+            {/* Removido o switch de tema */}
             <div className="space-y-2">
               <Label htmlFor="language">Idioma</Label>
               <Select value={language} onValueChange={setLanguage}>
