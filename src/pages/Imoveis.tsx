@@ -300,7 +300,7 @@ export default function Imoveis() {
       {/* Lista de Imóveis */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {imoveisFiltrados.map((imovel) => (
-          <Card key={imovel.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+          <Card key={imovel.id} className="overflow-hidden hover:shadow-lg transition-shadow hover:scale-[1.01]"> {/* Adicionado hover:scale-[1.01] */}
             <div className="aspect-video bg-muted relative">
               <img 
                 src={imovel.image} 

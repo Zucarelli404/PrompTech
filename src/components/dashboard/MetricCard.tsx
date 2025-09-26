@@ -46,7 +46,7 @@ export function MetricCard({
   };
 
   return (
-    <Card className={cn("transition-all duration-200 hover:shadow-md", getVariantStyles())}>
+    <Card className={cn("transition-all duration-200 hover:shadow-lg", getVariantStyles())}> {/* Alterado hover:shadow-md para hover:shadow-lg */}
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">
           {title}

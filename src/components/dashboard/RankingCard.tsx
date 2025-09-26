@@ -60,7 +60,7 @@ export function RankingCard({
       <CardContent>
         <div className="space-y-4">
           {items.map((item, index) => (
-            <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
+            <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 transition-all duration-200 hover:shadow-sm"> {/* Adicionado transition-all duration-200 hover:shadow-sm */}
               <div className="flex items-center space-x-3">
                 <div className={cn(
                   "w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold",

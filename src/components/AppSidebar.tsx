@@ -97,11 +97,11 @@ export function AppSidebar() {
   const isActive = (path: string) => currentPath === path;
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
-      ? "bg-muted text-foreground font-medium border-r-2 border-foreground"
-      : "text-foreground hover:bg-muted/50 hover:text-foreground";
+      ? "bg-primary-light/20 text-primary font-medium border-r-2 border-primary" // Alterado para usar cores da paleta primary
+      : "text-foreground hover:bg-muted/70 hover:text-foreground"; // Hover mais sutil
 
   return (
-    <Sidebar className="border-r border-border/50 bg-white"> {/* Adicionado bg-white aqui */}
+    <Sidebar className="border-r border-border/50 bg-white">
       <SidebarHeader className="border-b border-border/50 p-4">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
