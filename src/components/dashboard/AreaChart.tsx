@@ -10,15 +10,12 @@ import {
 
 interface AreaChartProps {
   title: string;
-  data: Array<{
-    date: string;
-    value: number;
-    secondary?: number;
-  }>;
+  data: Array<Record<string, any>>; // Alterado para ser mais genérico
   color?: string;
   secondaryColor?: string;
   valueKey?: string;
   secondaryKey?: string;
+  dateKey?: string; // Nova propriedade para a chave da data
 }
 
 export function AreaChart({ 
@@ -27,7 +24,8 @@ export function AreaChart({
   color = "#3b82f6", 
   secondaryColor = "#10b981",
   valueKey = "value",
-  secondaryKey = "secondary"
+  secondaryKey = "secondary",
+  dateKey = "date", // Valor padrão para compatibilidade
 }: AreaChartProps) {
   return (
     <Card>
@@ -51,7 +49,7 @@ export function AreaChart({
                 )}
               </defs>
               <XAxis 
-                dataKey="date" 
+                dataKey={dateKey} // Usando a nova propriedade dateKey
                 tick={{ fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}

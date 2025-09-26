@@ -3,151 +3,130 @@ import { FunnelChart } from "@/components/dashboard/FunnelChart";
 import { AreaChart } from "@/components/dashboard/AreaChart";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { RankingCard } from "@/components/dashboard/RankingCard";
-import { AlertCard } from "@/components/dashboard/AlertCard"; // Importado AlertCard
-import { 
-  Users, 
-  Target, 
-  TrendingUp, 
-  DollarSign, 
-  Calendar, 
+import { AlertCard } from "@/components/dashboard/AlertCard";
+import {
+  Users,
+  Target,
+  TrendingUp,
+  DollarSign,
+  Calendar,
   Building,
   MapPin,
   Phone,
-  Eye
+  Eye,
+  Loader2,
+  Building2 as BuildingIcon, // Renomeado para evitar conflito com o componente Building2
 } from "lucide-react";
+import { Button } from "@/components/ui/button"; // Importar Button para o estado de erro
+import { useDashboardExecutiveMetrics } from "@/hooks/use-dashboard-executive-metrics";
+import { useFunilConversaoMetricas } from "@/hooks/use-funil-conversao_metricas";
+import { useDashboardTimeSeriesData } from "@/hooks/use-dashboard-time-series-data";
+import { useRegioesDemanda } from "@/hooks/use-regioes-demanda"; // Para Bairros que Mais Crescem
+import { useDashboardCanalPerformance } from "@/hooks/use-dashboard-canal-performance";
+import { useClientes } from "@/hooks/use-clientes"; // Para Leads Recentes
+import { useDashboardSummaryStats } from "@/hooks/use-dashboard-summary-stats";
+import { useMemo } from "react"; // Importar useMemo para otimização
 
 export default function Dashboard() {
-  // Mock data for demonstration
-  const executiveMetrics = [
-    {
-      title: "Total de Leads",
-      value: "2,847",
-      description: "vs mês anterior",
-      trend: "up" as const,
-      trendValue: "+12.3%",
-      icon: <Users className="h-4 w-4" />,
-    },
-    {
-      title: "Taxa de Qualificação",
-      value: "68.5%",
-      description: "leads qualificados",
-      trend: "up" as const,
-      trendValue: "+4.2%",
-      variant: "success" as const,
-      icon: <Target className="h-4 w-4" />,
-    },
-    {
-      title: "Win Rate",
-      value: "23.8%",
-      description: "conversão final",
-      trend: "down" as const,
-      trendValue: "-2.1%",
-      variant: "warning" as const,
-      icon: <TrendingUp className="h-4 w-4" />,
-    },
-    {
-      title: "Ticket Médio",
-      value: "R$ 485.300",
-      description: "preço mediano",
-      trend: "up" as const,
-      trendValue: "+8.7%",
-      icon: <DollarSign className="h-4 w-4" />,
-    },
-    {
-      title: "Ciclo de Venda",
-      value: "42 dias",
-      description: "tempo médio",
-      trend: "down" as const,
-      trendValue: "-5 dias",
-      variant: "success" as const,
-      icon: <Calendar className="h-4 w-4" />,
-    },
-    {
-      title: "SLA < 2h",
-      value: "87.2%",
-      description: "primeiro contato",
-      trend: "neutral" as const,
-      icon: <Phone className="h-4 w-4" />,
-    },
-  ];
+  const { data: executiveMetricsData, isLoading: isLoadingExecutiveMetrics, isError: isErrorExecutiveMetrics, error: errorExecutiveMetrics } = useDashboardExecutiveMetrics();
+  const { data: funnelMetricsData, isLoading: isLoadingFunnelMetrics, isError: isErrorFunnelMetrics, error: errorFunnelMetrics } = useFunilConversaoMetricas();
+  const { data: timeSeriesData, isLoading: isLoadingTimeSeries, isError: isErrorTimeSeries, error: errorTimeSeries } = useDashboardTimeSeriesData();
+  const { data: regioesDemanda, isLoading: isLoadingRegioesDemanda, isError: isErrorRegioesDemanda, error: errorRegioesDemanda } = useRegioesDemanda();
+  const { data: canalPerformanceData, isLoading: isLoadingCanalPerformance, isError: isErrorCanalPerformance, error: errorCanalPerformance } = useDashboardCanalPerformance();
+  const { data: clientesData, isLoading: isLoadingClientes, isError: isErrorClientes, error: errorClientes } = useClientes();
+  const { data: summaryStatsData, isLoading: isLoadingSummaryStats, isError: isErrorSummaryStats, error: errorSummaryStats } = useDashboardSummaryStats();
 
-  const funnelData = [
-    { stage: "Leads Novos", count: 2847, percentage: 100, color: "#3b82f6" },
-    { stage: "Qualificados", count: 1950, percentage: 68.5, color: "#10b981" },
-    { stage: "Viáveis", count: 1463, percentage: 51.4, color: "#f59e0b" },
-    { stage: "Visitas Agendadas", count: 876, percentage: 30.8, color: "#8b5cf6" },
-    { stage: "Visitas Realizadas", count: 701, percentage: 24.6, color: "#ef4444" },
-    { stage: "Propostas Enviadas", count: 428, percentage: 15.0, color: "#06b6d4" },
-    { stage: "Negócios Fechados", count: 178, percentage: 6.3, color: "#84cc16" },
-  ];
+  const allLoading = isLoadingExecutiveMetrics || isLoadingFunnelMetrics || isLoadingTimeSeries || isLoadingRegioesDemanda || isLoadingCanalPerformance || isLoadingClientes || isLoadingSummaryStats;
+  const anyError = isErrorExecutiveMetrics || isErrorFunnelMetrics || isErrorTimeSeries || isErrorRegioesDemanda || isErrorCanalPerformance || isErrorClientes || isErrorSummaryStats;
+  const errorMessage = errorExecutiveMetrics?.message || errorFunnelMetrics?.message || errorTimeSeries?.message || errorRegioesDemanda?.message || errorCanalPerformance?.message || errorClientes?.message || errorSummaryStats?.message || "Ocorreu um erro inesperado ao carregar o dashboard.";
 
-  const timeSeriesData = [
-    { date: "Jan", value: 2150, secondary: 1290 },
-    { date: "Fev", value: 2380, secondary: 1425 },
-    { date: "Mar", value: 2650, secondary: 1587 },
-    { date: "Abr", value: 2420, secondary: 1510 },
-    { date: "Mai", value: 2890, secondary: 1823 },
-    { date: "Jun", value: 2847, secondary: 1950 },
-  ];
+  // Mapear executiveMetricsData para o formato esperado pelo MetricCard
+  const mappedExecutiveMetrics = useMemo(() => {
+    if (!executiveMetricsData) return [];
+    const iconMap: { [key: string]: React.ReactNode } = {
+      Users: <Users className="h-4 w-4" />,
+      Target: <Target className="h-4 w-4" />,
+      TrendingUp: <TrendingUp className="h-4 w-4" />,
+      DollarSign: <DollarSign className="h-4 w-4" />,
+      Calendar: <Calendar className="h-4 w-4" />,
+      Phone: <Phone className="h-4 w-4" />,
+    };
+    return executiveMetricsData.map(metric => ({
+      title: metric.metric_name,
+      value: metric.value,
+      description: metric.description,
+      trend: metric.trend as 'up' | 'down' | 'neutral',
+      trendValue: metric.trend_value,
+      variant: metric.variant as 'success' | 'warning' | 'danger' | 'default',
+      icon: iconMap[metric.icon_name || ''] || null,
+    }));
+  }, [executiveMetricsData]);
 
-  const bairroRanking = [
-    { name: "Bela Vista", value: 156, change: 23.5, subtitle: "Centro" },
-    { name: "Vila Olímpia", value: 142, change: 18.2, subtitle: "Zona Sul" },
-    { name: "Pinheiros", value: 128, change: 15.7, subtitle: "Zona Oeste" },
-    { name: "Moema", value: 115, change: 12.3, subtitle: "Zona Sul" },
-    { name: "Jardins", value: 98, change: 8.9, subtitle: "Centro" },
-  ];
+  // Mapear funnelMetricsData para o formato esperado pelo FunnelChart
+  const mappedFunnelData = useMemo(() => {
+    if (!funnelMetricsData) return [];
+    return funnelMetricsData.map(metric => ({
+      stage: metric.stage,
+      count: metric.total,
+      percentage: metric.conversion_rate,
+      color: metric.color,
+    }));
+  }, [funnelMetricsData]);
 
-  const canalPerformance = [
-    { name: "Meta Ads", value: 145.30, change: 12.5, subtitle: "R$ 89 CPL" },
-    { name: "Google Ads", value: 127.80, change: 8.7, subtitle: "R$ 112 CPL" },
-    { name: "Instagram", value: 98.20, change: -3.2, subtitle: "R$ 67 CPL" },
-    { name: "Indicações", value: 234.50, change: 45.8, subtitle: "R$ 0 CPL" },
-    { name: "Site Orgânico", value: 87.60, change: 6.1, subtitle: "SEO" },
-  ];
+  // Mapear regioesDemanda para o formato esperado pelo RankingCard (Bairros que Mais Crescem)
+  const mappedBairroRanking = useMemo(() => {
+    if (!regioesDemanda) return [];
+    return regioesDemanda.slice(0, 5).map(regiao => ({
+      name: regiao.bairro,
+      value: regiao.demanda, // Usando demanda como valor principal
+      change: regiao.variacao, // Usando variação como mudança percentual
+      subtitle: regiao.perfil, // Usando perfil como subtítulo
+    }));
+  }, [regioesDemanda]);
 
-  const leadsRecentes = [
-    {
-      nome: "Maria Silva",
-      origem: "Meta Ads",
-      bairro: "Vila Olímpia", 
-      valor: 750000,
-      status: "Qualificado",
-      sla: "1h 23m",
-    },
-    {
-      nome: "João Santos", 
-      origem: "Indicação",
-      bairro: "Pinheiros",
-      valor: 650000,
-      status: "Visita Agendada",
-      sla: "45m",
-    },
-    {
-      nome: "Ana Costa",
-      origem: "Google Ads", 
-      bairro: "Moema",
-      valor: 850000,
-      status: "Proposta Enviada",
-      sla: "2h 15m",
-    },
-    {
-      nome: "Pedro Lima",
-      origem: "Site",
-      bairro: "Jardins", 
-      valor: 1200000,
-      status: "Negociação", 
-      sla: "30m",
-    },
-    {
-      nome: "Carla Mendes",
-      origem: "Instagram",
-      bairro: "Bela Vista",
-      valor: 450000,
-      status: "Novo",
-      sla: "12m",
-    },
-  ];
+  // Mapear canalPerformanceData para o formato esperado pelo RankingCard (Performance por Canal)
+  const mappedCanalPerformance = useMemo(() => {
+    if (!canalPerformanceData) return [];
+    return canalPerformanceData.slice(0, 5).map(canal => ({
+      name: canal.name,
+      value: canal.value,
+      change: canal.change,
+      subtitle: canal.subtitle,
+    }));
+  }, [canalPerformanceData]);
+
+  // Mapear clientesData para o formato esperado pelo DataTable (Leads Recentes)
+  const mappedLeadsRecentes = useMemo(() => {
+    if (!clientesData) return [];
+    return clientesData.slice(0, 5).map(cliente => ({
+      nome: cliente.nome,
+      origem: cliente.origem,
+      bairro: cliente.bairro,
+      valor: cliente.orcamento_max, // Usando orçamento máximo como valor
+      status: cliente.status,
+      sla: "N/A", // SLA não está no tipo Cliente, manter como N/A ou mockar se necessário
+    }));
+  }, [clientesData]);
+
+  // Mapear summaryStatsData para o formato esperado pelo MetricCard (Footer Stats)
+  const mappedSummaryStats = useMemo(() => {
+    if (!summaryStatsData) return [];
+    const iconMap: { [key: string]: React.ReactNode } = {
+      Building: <Building className="h-4 w-4" />,
+      Target: <Target className="h-4 w-4" />,
+      MapPin: <MapPin className="h-4 w-4" />,
+      Eye: <Eye className="h-4 w-4" />,
+    };
+    return summaryStatsData.map(stat => ({
+      title: stat.title,
+      value: stat.value,
+      description: stat.description,
+      trend: stat.trend as 'up' | 'down' | 'neutral',
+      trendValue: stat.trend_value,
+      variant: stat.variant as 'success' | 'warning' | 'danger' | 'default',
+      icon: iconMap[stat.icon_name || ''] || null,
+    }));
+  }, [summaryStatsData]);
 
   const tableColumns = [
     { key: "nome", header: "Lead", type: "text" as const },
@@ -158,33 +137,25 @@ export default function Dashboard() {
     { key: "sla", header: "SLA", type: "text" as const },
   ];
 
-  // Removido o mock de alertas, pois agora será buscado via hook no AlertCard
-  // const alertas = [
-  //   {
-  //     id: "1",
-  //     title: "SLA em risco na Zona Sul",
-  //     description: "Taxa de primeiro contato caiu para 72% nas últimas 24h",
-  //     type: "warning" as const,
-  //     timestamp: "há 2 horas",
-  //     priority: "high" as const,
-  //   },
-  //   {
-  //     id: "2",
-  //     title: "Crescimento acelerado - Vila Olímpia",
-  //     description: "Aumento de 58% nos leads viáveis nos últimos 7 dias",
-  //     type: "success" as const,
-  //     timestamp: "há 4 horas",
-  //     priority: "medium" as const,
-  //   },
-  //   {
-  //     id: "3",
-  //     title: "Meta de CPL ultrapassada",
-  //     description: "Campanha Google Ads: R$ 156 vs meta R$ 120",
-  //     type: "danger" as const,
-  //     timestamp: "há 6 horas",
-  //     priority: "high" as const,
-  //   },
-  // ];
+  if (allLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando dados do dashboard...</p>
+      </div>
+    );
+  }
+
+  if (anyError) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
+        <BuildingIcon className="h-12 w-12 text-destructive mb-4" />
+        <h2 className="text-2xl font-bold mb-2">Erro ao carregar dashboard</h2>
+        <p className="text-muted-foreground mb-4">{errorMessage}</p>
+        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background p-4 lg:p-8">
@@ -201,7 +172,7 @@ export default function Dashboard() {
 
         {/* Executive Metrics */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {executiveMetrics.map((metric, index) => (
+          {mappedExecutiveMetrics.map((metric, index) => (
             <MetricCard key={index} {...metric} />
           ))}
         </div>
@@ -209,29 +180,30 @@ export default function Dashboard() {
         {/* Main Charts Row */}
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <FunnelChart 
-              title="Funil de Conversão - Junho 2024" 
-              data={funnelData} 
+            <FunnelChart
+              title="Funil de Conversão - Junho 2024"
+              data={mappedFunnelData}
             />
           </div>
-          <AlertCard title="Alertas Operacionais" /> {/* Removida a prop alerts */}
+          <AlertCard title="Alertas Operacionais" />
         </div>
 
         {/* Time Series and Rankings */}
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <AreaChart 
+            <AreaChart
               title="Leads & Qualificação - Últimos 6 Meses"
-              data={timeSeriesData}
+              data={timeSeriesData || []}
               color="#3b82f6"
               secondaryColor="#10b981"
-              valueKey="value" 
-              secondaryKey="secondary"
+              valueKey="value"
+              secondaryKey="secondary_value"
+              dateKey="date_label" // Passando a nova propriedade dateKey
             />
           </div>
-          <RankingCard 
+          <RankingCard
             title="Bairros que Mais Crescem"
-            items={bairroRanking}
+            items={mappedBairroRanking}
             valueType="number"
             icon="map"
           />
@@ -239,49 +211,25 @@ export default function Dashboard() {
 
         {/* Performance and Data Tables */}
         <div className="grid gap-6 lg:grid-cols-2">
-          <RankingCard 
+          <RankingCard
             title="Performance por Canal"
-            items={canalPerformance}
+            items={mappedCanalPerformance}
             valueType="percentage"
             icon="trend"
           />
           <DataTable
             title="Leads Recentes"
             columns={tableColumns}
-            data={leadsRecentes}
+            data={mappedLeadsRecentes}
             maxRows={5}
           />
         </div>
 
         {/* Footer Stats */}
         <div className="grid gap-4 md:grid-cols-4">
-          <MetricCard
-            title="Listings Ativos"
-            value="1,234"
-            icon={<Building className="h-4 w-4" />}
-            description="imóveis disponíveis"
-          />
-          <MetricCard
-            title="Match Rate"
-            value="78.5%"
-            icon={<Target className="h-4 w-4" />}
-            description="afinidade lead-listing"
-            variant="success"
-          />
-          <MetricCard
-            title="Regiões Ativas"
-            value="47"
-            icon={<MapPin className="h-4 w-4" />}
-            description="bairros atendidos"
-          />
-          <MetricCard
-            title="Visualizações"
-            value="23.5K"
-            icon={<Eye className="h-4 w-4" />}
-            description="páginas de imóveis"
-            trend="up"
-            trendValue="+15.2%"
-          />
+          {mappedSummaryStats.map((metric, index) => (
+            <MetricCard key={index} {...metric} />
+          ))}
         </div>
       </div>
     </div>
