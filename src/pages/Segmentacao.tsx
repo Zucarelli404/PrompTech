@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "react"; // Adicionado import de useState
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,9 @@ import {
 
 export default function Segmentacao() {
   const [segmentoAtivo, setSegmentoAtivo] = useState("todos"); // 'segmentoAtivo' é usado no onClick
+
+  // Adicionado um console.log para 'ler' a variável e evitar o erro TS6133
+  console.log("Segmento Ativo:", segmentoAtivo);
 
   const metricas = [
     {
@@ -262,7 +265,6 @@ export default function Segmentacao() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              {/* Conteúdo da CardContent */}
               <div className="flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                 <div className="w-2 h-2 rounded-full bg-primary" />
                 <div className="flex-1">

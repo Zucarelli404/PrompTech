@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink } from "react-router-dom"; // Removido useLocation
 import {
   Home,
   Users,
@@ -24,7 +24,7 @@ import {
   SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { ThemeToggle } from "@/components/ui/ThemeToggle"; // Importando ThemeToggle
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const navigationItems = [
   {
@@ -91,16 +91,16 @@ const settingsItems = [
 
 export function AppSidebar() {
   const { state } = useSidebar();
-  // const location = useLocation(); // Removido: currentPath não é mais usado
-  // const currentPath = location.pathname; // Removido: currentPath não é mais usado
+  // const location = useLocation(); // Removido
+  // const currentPath = location.pathname; // Removido
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
-      ? "bg-primary-light/20 text-primary font-medium border-r-2 border-primary" // Alterado para usar cores da paleta primary
-      : "text-foreground hover:bg-muted/70 hover:text-foreground"; // Hover mais sutil
+      ? "bg-primary-light/20 text-primary font-medium border-r-2 border-primary"
+      : "text-foreground hover:bg-muted/70 hover:text-foreground";
 
   return (
-    <Sidebar className="border-r border-border/50 bg-background"> {/* Alterado bg-white para bg-background */}
+    <Sidebar className="border-r border-border/50 bg-background">
       <SidebarHeader className="border-b border-border/50 p-4">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
@@ -172,7 +172,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border/50 p-4">
-        <ThemeToggle /> {/* Adicionado o ThemeToggle aqui */}
+        <ThemeToggle />
         {state !== "collapsed" && (
           <div className="text-xs text-muted-foreground mt-4">
             © 2024 PropTech Dashboard
