@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,7 +7,6 @@ import {
   Eye, 
   Phone, 
   Mail, 
-  Calendar, 
   MapPin,
   DollarSign,
   Home,
@@ -146,7 +144,7 @@ const propensaoColors = {
 };
 
 export function ClientList({ searchTerm, filters }: ClientListProps) {
-  const [expandedClient, setExpandedClient] = useState<number | null>(null);
+  // const [expandedClient, setExpandedClient] = useState<number | null>(null); // Removido pois não é utilizado
 
   // Filter clients based on search term and filters
   const filteredClients = mockClients.filter((client) => {

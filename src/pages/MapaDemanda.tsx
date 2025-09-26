@@ -3,14 +3,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+// import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"; // Removido pois não é utilizado
 import { 
   MapPin, 
   TrendingUp, 
   TrendingDown,
   Users,
-  DollarSign,
-  Home,
+  // DollarSign, // Removido pois não é utilizado
+  // Home, // Removido pois não é utilizado
   Target,
   BarChart3,
   Activity,

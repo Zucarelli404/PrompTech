@@ -6,8 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { 
   TrendingUp, 
   TrendingDown, 
-  Users, 
-  Building2, 
+  Building2, // Removido Users
   DollarSign, 
   Calendar,
   BarChart3,
@@ -107,7 +106,7 @@ const Analises = () => {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                {conversionMetrics.map((metric, index) => (
+                {conversionMetrics.map((metric) => ( // Removido 'index'
                   <div key={metric.stage} className="flex items-center justify-between transition-all duration-200 hover:bg-muted/50 p-2 rounded-md">
                     <div className="flex items-center gap-3">
                       <div className={`w-3 h-3 rounded-full ${metric.color}`} />

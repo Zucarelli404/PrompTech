@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,14 +10,11 @@ import {
   PieChart,
   Filter,
   Plus,
-  MapPin,
-  DollarSign,
-  Calendar,
   ChevronRight
-} from "lucide-react";
+} from "lucide-react"; // Removido MapPin, DollarSign, Calendar
 
 export default function Segmentacao() {
-  const [segmentoAtivo, setSegmentoAtivo] = useState("todos");
+  const [segmentoAtivo, setSegmentoAtivo] = useState("todos"); // 'segmentoAtivo' é usado no onClick
 
   const metricas = [
     {
@@ -253,20 +249,7 @@ export default function Segmentacao() {
                 <p className="text-sm text-muted-foreground mt-1">
                   Segmento "Investidores Iniciantes" com crescimento de 45% - considere aumentar investimento em marketing.
                 </p>
-              </div>
-              <div className="p-3 rounded-lg bg-warning/10 border border-warning/20 transition-all duration-200 hover:shadow-md">
-                <h4 className="font-medium text-warning">Atenção Necessária</h4>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Conversão do segmento "Investidores" está 8% abaixo da média - revisar abordagem de vendas.
-                </p>
-              </div>
-              <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 transition-all duration-200 hover:shadow-md">
-                <h4 className="font-medium text-primary">Alta Performance</h4>
-                <p className="text-sm text-muted-foreground mt-1">
-                  "Alto Padrão" mantém conversão de 42% - replicar estratégias para outros segmentos.
-                </p>
-              </div>
-            </CardContent>
+              </div></CardContent>
           </Card>
 
           <Card className="transition-all duration-200 hover:scale-[1.005]">

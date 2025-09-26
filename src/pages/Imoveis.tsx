@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"; // Removido CardDescription
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,13 +14,12 @@ import {
   TrendingUp, 
   Eye,
   Heart,
-  Filter,
-  Search,
+  Search, // Removido Filter
   DollarSign,
   Loader2
 } from "lucide-react";
 import { useImoveis } from "@/hooks/use-imoveis";
-import { Imovel } from "@/types/imovel";
+// import { Imovel } from "@/types/imovel"; // Removido pois o tipo é usado indiretamente pelo hook
 
 export default function Imoveis() {
   const navigate = useNavigate();
@@ -48,7 +47,7 @@ export default function Imoveis() {
     rentabilidadeMedia: 0.92 // Mocked for now
   };
 
-  const formatarPreco = (preco: number, status: string) => {
+  const formatarPreco = (preco: number) => { // Removido 'status' pois não é usado na função
     return new Intl.NumberFormat('pt-BR', { 
       style: 'currency', 
       currency: 'BRL',
@@ -108,7 +107,7 @@ export default function Imoveis() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                {formatarPreco(estatisticas.valorTotalPortfolio, 'venda')}
+                {formatarPreco(estatisticas.valorTotalPortfolio)}
               </div>
               <p className="text-xs text-muted-foreground">
                 Portfolio em vendas
@@ -123,7 +122,7 @@ export default function Imoveis() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                {formatarPreco(estatisticas.receitaMensalAluguel, 'aluguel')}
+                {formatarPreco(estatisticas.receitaMensalAluguel)}
               </div>
               <p className="text-xs text-muted-foreground">
                 Receita de aluguéis
@@ -233,11 +232,11 @@ export default function Imoveis() {
             <CardContent className="space-y-4">
               <div className="flex justify-between items-center">
                 <div className="text-2xl font-bold text-primary">
-                  {formatarPreco(imovel.preco, imovel.status)}
+                  {formatarPreco(imovel.preco)}
                   {imovel.status === 'aluguel' && <span className="text-sm font-normal">/mês</span>}
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  {formatarPreco(imovel.valor_m2, imovel.status)}/m²
+                  {formatarPreco(imovel.valor_m2)}/m²
                 </div>
               </div>
 
@@ -284,9 +283,9 @@ export default function Imoveis() {
               {(imovel.condominio > 0 || imovel.iptu > 0) && (
                 <div className="text-xs text-muted-foreground border-t pt-2">
                   {imovel.condominio > 0 && (
-                    <div>Condomínio: {formatarPreco(imovel.condominio, 'aluguel')}</div>
+                    <div>Condomínio: {formatarPreco(imovel.condominio)}</div>
                   )}
-                  <div>IPTU: {formatarPreco(imovel.iptu, 'aluguel')}</div>
+                  <div>IPTU: {formatarPreco(imovel.iptu)}</div>
                 </div>
               )}
 

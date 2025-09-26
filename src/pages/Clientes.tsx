@@ -3,7 +3,7 @@ import { Search, Filter, Download, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card"; // Removido CardTitle
 import { ClientFilters } from "@/components/clients/ClientFilters";
 import { ClientList } from "@/components/clients/ClientList";
 

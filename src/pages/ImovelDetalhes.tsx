@@ -22,9 +22,7 @@ import {
   TrendingUp,
   Home,
   DollarSign,
-  Calendar,
-  User,
-  Loader2
+  Loader2 // Removido Calendar e User
 } from "lucide-react";
 import { useImovel } from "@/hooks/use-imoveis";
 
@@ -275,11 +273,12 @@ export default function ImovelDetalhes() {
     .sort((a, b) => b.compatibilidade - a.compatibilidade);
 
   const formatarPreco = (preco: number, status: string) => {
-    return new Intl.NumberFormat('pt-BR', { 
+    const formatted = new Intl.NumberFormat('pt-BR', { 
       style: 'currency', 
       currency: 'BRL',
       minimumFractionDigits: 0
     }).format(preco);
+    return status === 'aluguel' ? `${formatted}/mês` : formatted;
   };
 
   const getStatusColor = (status: string) => {
@@ -358,7 +357,6 @@ export default function ImovelDetalhes() {
             <CardHeader>
               <CardTitle className="text-3xl text-primary">
                 {formatarPreco(imovel.preco, imovel.status)}
-                {imovel.status === 'aluguel' && <span className="text-lg font-normal">/mês</span>}
               </CardTitle>
               <div className="text-muted-foreground">
                 {formatarPreco(imovel.valor_m2, imovel.status)}/m²

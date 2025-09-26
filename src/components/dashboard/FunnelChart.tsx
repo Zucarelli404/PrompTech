@@ -21,7 +21,7 @@ export function FunnelChart({ data, title }: FunnelChartProps) {
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          {data.map((item, index) => (
+          {data.map((item) => (
             <div key={item.stage} className="flex items-center justify-between">
               <div className="flex items-center space-x-3 flex-1">
                 <div className="w-4 h-4 rounded" style={{ backgroundColor: item.color }} />

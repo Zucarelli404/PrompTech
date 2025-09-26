@@ -9,8 +9,7 @@ import {
   FileText, 
   Mail, 
   Calendar,
-  TrendingUp,
-  Users,
+  Users, // Removido TrendingUp
   Building2,
   DollarSign,
   Clock,
@@ -274,31 +273,31 @@ const Relatorios = () => {
                   <SelectTrigger className="w-full transition-all duration-200 hover:border-primary">
                     <SelectValue placeholder="Selecione o formato" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="pdf">PDF</SelectItem>
-                    <SelectItem value="excel">Excel (.xlsx)</SelectItem>
-                    <SelectItem value="csv">CSV</SelectItem>
-                    <SelectItem value="powerpoint">PowerPoint (.pptx)</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+                    <SelectContent>
+                      <SelectItem value="pdf">PDF</SelectItem>
+                      <SelectItem value="excel">Excel (.xlsx)</SelectItem>
+                      <SelectItem value="csv">CSV</SelectItem>
+                      <SelectItem value="powerpoint">PowerPoint (.pptx)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
 
-              <div className="flex gap-2">
-                <Button className="flex items-center gap-2">
-                  <Download className="h-4 w-4" />
-                  Gerar Relatório
-                </Button>
-                <Button variant="outline" className="flex items-center gap-2">
-                  <Mail className="h-4 w-4" />
-                  Enviar por Email
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-    </div>
-  );
-};
+                <div className="flex gap-2">
+                  <Button className="flex items-center gap-2">
+                    <Download className="h-4 w-4" />
+                    Gerar Relatório
+                  </Button>
+                  <Button variant="outline" className="flex items-center gap-2">
+                    <Mail className="h-4 w-4" />
+                    Enviar por Email
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    );
+  };
 
 export default Relatorios;
