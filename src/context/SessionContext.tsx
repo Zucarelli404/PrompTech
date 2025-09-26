@@ -23,8 +23,17 @@ interface SessionContextType {
 const SessionContext = createContext<SessionContextType | undefined>(undefined);
 
 const fetchProfile = async (userId: string): Promise<Profile | null> => {
+  console.log("Fetching profile for userId:", userId); // Log adicionado
   const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).single();
-  if (error && error.code !== 'PGRST116') throw new Error(error.message);
+  if (error) {
+    if (error.code === 'PGRST116') {
+      console.warn("Profile not found for userId:", userId); // Log para perfil não encontrado
+      return null;
+    }
+    console.error("Error fetching profile:", error.message); // Log de erro detalhado
+    throw new Error(error.message);
+  }
+  console.log("Profile fetched successfully:", data); // Log de sucesso
   return data;
 };
 
@@ -33,10 +42,16 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
   const [user, setUser] = useState<User | null>(null);
   const [isLoadingSession, setIsLoadingSession] = useState(true);
 
-  const { data: profileData, isLoading: isLoadingProfile } = useQuery<Profile | null, Error>({
+  const { 
+    data: profileData, 
+    isLoading: isLoadingProfile, 
+    isError: isErrorProfile, // Adicionado
+    error: profileError // Adicionado
+  } = useQuery<Profile | null, Error>({
     queryKey: ['profile', user?.id],
     queryFn: () => fetchProfile(user?.id!),
     enabled: !!user?.id,
+    retry: false, // Desabilitar retry para ver erros imediatamente
   });
 
   useEffect(() => {
@@ -68,7 +83,10 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
     console.log("SessionContext - Profile:", profile);
     console.log("SessionContext - Company ID:", companyId);
     console.log("SessionContext - Is Loading:", isLoading);
-  }, [session, user, profile, companyId, isLoading]);
+    if (isErrorProfile) { // Log de erro da query
+      console.error("SessionContext - Profile Query Error:", profileError);
+    }
+  }, [session, user, profile, companyId, isLoading, isErrorProfile, profileError]);
 
   return (
     <SessionContext.Provider value={{ session, user, profile, companyId, isLoading }}>
