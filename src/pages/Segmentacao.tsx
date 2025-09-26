@@ -11,104 +11,54 @@ import {
   PieChart,
   Filter,
   Plus,
-  ChevronRight
+  ChevronRight,
+  Loader2
 } from "lucide-react";
 import { cn } from "@/lib/utils"; // Importando cn para combinar classes
+import { useSegmentos } from "@/hooks/use-segmentos"; // Importando o hook useSegmentos
+import { Segmento } from "@/types/segmento"; // Importando o tipo Segmento
 
 export default function Segmentacao() {
   const [segmentoAtivo, setSegmentoAtivo] = useState("todos");
 
+  const { data: segmentos, isLoading, isError, error } = useSegmentos();
+
+  // Usar um array vazio como fallback para 'segmentos' para cálculos seguros
+  const safeSegmentos = segmentos || [];
+
   const metricas = [
     {
       title: "Total de Segmentos",
-      value: "12",
+      value: isLoading ? "..." : (safeSegmentos.length || 0).toString(),
       description: "ativos no sistema",
       trend: "up" as const,
-      trendValue: "+2",
+      trendValue: "+2", // Este valor pode ser dinâmico se houver dados históricos
       icon: <PieChart className="h-4 w-4" />,
     },
     {
       title: "Leads Segmentados",
-      value: "2,847",
-      description: "dos 3,120 totais",
+      value: isLoading ? "..." : (safeSegmentos.reduce((acc, s) => acc + (s.leads_count || 0), 0) || 0).toLocaleString(),
+      description: "dos 3,120 totais", // Total de leads pode vir de outra fonte
       trend: "up" as const,
-      trendValue: "91.2%",
+      trendValue: "91.2%", // Este valor pode ser dinâmico
       variant: "success" as const,
       icon: <Users className="h-4 w-4" />,
     },
     {
       title: "Conversão Média",
-      value: "23.8%",
+      value: isLoading ? "..." : `${(safeSegmentos.reduce((acc, s) => acc + (s.taxa_conversao || 0), 0) / (safeSegmentos.length || 1) || 0).toFixed(1)}%`,
       description: "entre segmentos",
       trend: "up" as const,
-      trendValue: "+4.1%",
+      trendValue: "+4.1%", // Este valor pode ser dinâmico
       icon: <Target className="h-4 w-4" />,
     },
     {
       title: "ROI Médio",
-      value: "340%",
+      value: isLoading ? "..." : `${(safeSegmentos.reduce((acc, s) => acc + (s.roi || 0), 0) / (safeSegmentos.length || 1) || 0).toFixed(0)}%`,
       description: "retorno por segmento",
       trend: "up" as const,
-      trendValue: "+18.5%",
+      trendValue: "+18.5%", // Este valor pode ser dinâmico
       icon: <TrendingUp className="h-4 w-4" />,
-    },
-  ];
-
-  const segmentos = [
-    {
-      id: "jovens-profissionais",
-      nome: "Jovens Profissionais",
-      descricao: "25-35 anos, renda 8-15k, primeiro imóvel",
-      leads: 487,
-      conversao: 28.5,
-      ticketMedio: 450000,
-      roi: 385,
-      crescimento: 24.3,
-      cor: "bg-primary",
-    },
-    {
-      id: "familias-classe-media",
-      nome: "Famílias Classe Média",
-      descricao: "30-45 anos, renda 15-25k, casa/apartamento",
-      leads: 623,
-      conversao: 31.2,
-      ticketMedio: 720000,
-      roi: 420,
-      crescimento: 18.7,
-      cor: "bg-success",
-    },
-    {
-      id: "investidores-iniciantes",
-      nome: "Investidores Iniciantes",
-      descricao: "28-50 anos, buscam rentabilidade",
-      leads: 234,
-      conversao: 19.8,
-      ticketMedio: 380000,
-      roi: 280,
-      crescimento: 45.2,
-      cor: "bg-warning",
-    },
-    {
-      id: "empty-nesters",
-      nome: "Empty Nesters",
-      descricao: "50+ anos, filhos independentes, downsizing",
-      leads: 189,
-      conversao: 35.7,
-      ticketMedio: 850000,
-      roi: 495,
-      crescimento: 12.1,
-      cor: "bg-muted",
-    },
-    {
-      id: "high-end",
-      nome: "Alto Padrão",
-      descricao: "35+ anos, renda 50k+, imóveis de luxo",
-      leads: 156,
-      conversao: 42.3,
-      ticketMedio: 1500000,
-      roi: 680,
-      crescimento: 8.9,
-      cor: "bg-accent",
     },
   ];
 
@@ -119,6 +69,26 @@ export default function Segmentacao() {
     { nome: "Tipo de Imóvel", peso: 15, ativo: true },
     { nome: "Finalidade", peso: 10, ativo: false },
   ];
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando segmentos...</p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] text-center text-destructive">
+        <PieChart className="h-12 w-12 mb-4" />
+        <h2 className="text-2xl font-bold mb-2">Erro ao carregar segmentos</h2>
+        <p className="text-muted-foreground mb-4">{error?.message || "Ocorreu um erro inesperado."}</p>
+        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background p-4 lg:p-8">
@@ -193,7 +163,7 @@ export default function Segmentacao() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {segmentos.map((segmento) => (
+              {safeSegmentos.map((segmento: Segmento) => (
                 <div 
                   key={segmento.id}
                   className={cn(
@@ -212,15 +182,15 @@ export default function Segmentacao() {
                   
                   <div className="flex items-center gap-8">
                     <div className="text-center">
-                      <p className="text-sm font-medium">{segmento.leads}</p>
+                      <p className="text-sm font-medium">{segmento.leads_count}</p>
                       <p className="text-xs text-muted-foreground">Leads</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-sm font-medium">{segmento.conversao}%</p>
+                      <p className="text-sm font-medium">{segmento.taxa_conversao}%</p>
                       <p className="text-xs text-muted-foreground">Conversão</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-sm font-medium">R$ {(segmento.ticketMedio / 1000).toFixed(0)}k</p>
+                      <p className="text-sm font-medium">R$ {((segmento.ticket_medio || 0) / 1000).toFixed(0)}k</p>
                       <p className="text-xs text-muted-foreground">Ticket Médio</p>
                     </div>
                     <div className="text-center">
