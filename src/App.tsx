@@ -1,4 +1,3 @@
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -17,7 +16,7 @@ import Relatorios from "./pages/Relatorios";
 import ApiPage from "./pages/ApiPage";
 import Configuracoes from "./pages/Configuracoes";
 import CompanyManagement from "./pages/CompanyManagement";
-import UserManagement from "./pages/UserManagement"; // Importando a nova página
+import UserManagement from "./pages/UserManagement";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "next-themes";
@@ -187,8 +186,8 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider defaultTheme="dark" attribute="class">
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
+        {/* Removido o Toaster do shadcn/ui */}
+        <Sonner /> {/* Mantido apenas o Sonner */}
         <BrowserRouter>
           <SessionProvider>
             <SidebarProvider>
