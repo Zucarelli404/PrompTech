@@ -1,23 +1,23 @@
 import { Auth } from '@supabase/auth-ui-react';
 import { ThemeSupa } from '@supabase/auth-ui-shared';
 import { supabase } from '@/integrations/supabase/client';
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+// import { useEffect } from 'react'; // Removido
+// import { useNavigate } from 'react-router-dom'; // Removido
 
 export default function Login() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate(); // Removido
 
-  useEffect(() => {
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session) {
-        navigate('/'); // Redireciona para o dashboard após o login
-      }
-    });
+  // useEffect(() => { // Removido o useEffect
+  //   const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+  //     if (session) {
+  //       navigate('/'); // Redireciona para o dashboard após o login
+  //     }
+  //   });
 
-    return () => {
-      authListener.subscription.unsubscribe(); // Acessando .subscription antes de .unsubscribe
-    };
-  }, [navigate]);
+  //   return () => {
+  //     authListener.subscription.unsubscribe(); // Acessando .subscription antes de .unsubscribe
+  //   };
+  // }, [navigate]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
