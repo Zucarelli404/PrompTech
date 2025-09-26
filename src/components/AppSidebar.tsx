@@ -9,7 +9,8 @@ import {
   Target,
   TrendingUp,
   Building2,
-  Code, // Importando o ícone Code para a API
+  Code,
+  LogOut, // Importando o ícone LogOut
 } from "lucide-react";
 
 import {
@@ -25,6 +26,9 @@ import {
   SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { useSession } from "@/context/SessionContext"; // Importando useSession
+import { supabase } from "@/integrations/supabase/client"; // Importando supabase para logout
+import { Button } from "@/components/ui/button"; // Importando Button para o logout
 
 const navigationItems = [
   {
@@ -82,7 +86,7 @@ const settingsItems = [
     description: "Exportar dados",
   },
   {
-    title: "API", // Novo item para a API
+    title: "API",
     url: "/api",
     icon: Code,
     description: "Documentação e gerenciamento da API",
@@ -97,11 +101,21 @@ const settingsItems = [
 
 export function AppSidebar() {
   const { state } = useSidebar();
+  const { session } = useSession(); // Usando o hook useSession
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
       ? "bg-primary-light/20 text-primary font-medium border-r-2 border-primary"
       : "text-foreground hover:bg-muted/70 hover:text-foreground";
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    // O redirecionamento será tratado pelo SessionProvider e ProtectedRoute
+  };
+
+  if (!session) {
+    return null; // Não renderiza o sidebar se não houver sessão
+  }
 
   return (
     <Sidebar className="border-r border-border/50 bg-background">
@@ -176,6 +190,14 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border/50 p-4">
+        <Button 
+          variant="ghost" 
+          className="w-full justify-start text-foreground hover:bg-muted/70 hover:text-foreground"
+          onClick={handleLogout}
+        >
+          <LogOut className="h-4 w-4 mr-2" />
+          {state !== "collapsed" && <span>Sair</span>}
+        </Button>
         {state !== "collapsed" && (
           <div className="text-xs text-muted-foreground mt-4">
             © 2024 PropTech Dashboard

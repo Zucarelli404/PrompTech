@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import Dashboard from "./pages/Dashboard";
@@ -14,11 +14,148 @@ import Segmentacao from "./pages/Segmentacao";
 import Previsoes from "./pages/Previsoes";
 import Analises from "./pages/Analises";
 import Relatorios from "./pages/Relatorios";
-import ApiPage from "./pages/ApiPage"; // Importando a nova página da API
+import ApiPage from "./pages/ApiPage";
+import Login from "./pages/Login"; // Importando a página de Login
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "next-themes";
+import { SessionProvider, useSession } from "./context/SessionContext"; // Importando SessionProvider e useSession
+import { Loader2 } from "lucide-react"; // Importando Loader2 para o estado de carregamento
 
 const queryClient = new QueryClient();
+
+// Componente para proteger rotas
+const ProtectedRoute = ({ children }: { children: React.ReactReactNode }) => {
+  const { session, isLoading } = useSession();
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen w-full">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando sessão...</p>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+};
+
+const AppContent = () => {
+  const { session, isLoading } = useSession();
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen w-full">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando sessão...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex w-full bg-background">
+      {session && <AppSidebar />} {/* Renderiza o Sidebar apenas se houver sessão */}
+      <SidebarInset className="bg-background">
+        {session && ( // Renderiza o header apenas se houver sessão
+          <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 px-4">
+            <SidebarTrigger />
+            <div className="flex-1" />
+          </header>
+        )}
+        <main className="flex-1 p-6 bg-background">
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/clientes"
+              element={
+                <ProtectedRoute>
+                  <Clientes />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/imoveis"
+              element={
+                <ProtectedRoute>
+                  <Imoveis />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/imovel/:id"
+              element={
+                <ProtectedRoute>
+                  <ImovelDetalhes />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/mapa"
+              element={
+                <ProtectedRoute>
+                  <MapaDemanda />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/segmentos"
+              element={
+                <ProtectedRoute>
+                  <Segmentacao />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/previsoes"
+              element={
+                <ProtectedRoute>
+                  <Previsoes />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/analises"
+              element={
+                <ProtectedRoute>
+                  <Analises />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/relatorios"
+              element={
+                <ProtectedRoute>
+                  <Relatorios />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/api"
+              element={
+                <ProtectedRoute>
+                  <ApiPage />
+                </ProtectedRoute>
+              }
+            />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+      </SidebarInset>
+    </div>
+  );
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -27,33 +164,11 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <SidebarProvider>
-            <div className="min-h-screen flex w-full bg-background">
-              <AppSidebar />
-              <SidebarInset className="bg-background">
-                <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 px-4">
-                  <SidebarTrigger />
-                  <div className="flex-1" />
-                </header>
-                <main className="flex-1 p-6 bg-background">
-                  <Routes>
-                    <Route path="/" element={<Dashboard />} />
-                    <Route path="/clientes" element={<Clientes />} />
-                    <Route path="/imoveis" element={<Imoveis />} />
-                    <Route path="/imovel/:id" element={<ImovelDetalhes />} />
-                    <Route path="/mapa" element={<MapaDemanda />} />
-                    <Route path="/segmentos" element={<Segmentacao />} />
-                    <Route path="/previsoes" element={<Previsoes />} />
-                    <Route path="/analises" element={<Analises />} />
-                    <Route path="/relatorios" element={<Relatorios />} />
-                    <Route path="/api" element={<ApiPage />} /> {/* Nova rota para a página da API */}
-                    {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </main>
-              </SidebarInset>
-            </div>
-          </SidebarProvider>
+          <SessionProvider> {/* Envolvendo a aplicação com o SessionProvider */}
+            <SidebarProvider>
+              <AppContent />
+            </SidebarProvider>
+          </SessionProvider>
         </BrowserRouter>
       </TooltipProvider>
     </ThemeProvider>
