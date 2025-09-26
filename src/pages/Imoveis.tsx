@@ -5,7 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Building2, 
   MapPin, 
@@ -17,146 +16,11 @@ import {
   Heart,
   Filter,
   Search,
-  DollarSign
+  DollarSign,
+  Loader2
 } from "lucide-react";
-
-const imoveis = [
-  {
-    id: 1,
-    titulo: "Apartamento Moderno no Centro",
-    preco: 850000,
-    area: 120,
-    quartos: 3,
-    banheiros: 2,
-    vagas: 2,
-    endereco: "Rua das Palmeiras, 123 - Centro",
-    tipo: "apartamento",
-    status: "venda",
-    categoria: "luxo",
-    valorM2: 7083,
-    condominio: 680,
-    iptu: 320,
-    visitas: 156,
-    interessados: 23,
-    diasOnline: 15,
-    rentabilidade: 0.85,
-    image: "/placeholder.svg"
-  },
-  {
-    id: 2,
-    titulo: "Casa Térrea com Piscina",
-    preco: 1200000,
-    area: 250,
-    quartos: 4,
-    banheiros: 3,
-    vagas: 3,
-    endereco: "Av. dos Jardins, 456 - Bairro Nobre",
-    tipo: "casa",
-    status: "venda",
-    categoria: "premium",
-    valorM2: 4800,
-    condominio: 0,
-    iptu: 580,
-    visitas: 89,
-    interessados: 12,
-    diasOnline: 32,
-    rentabilidade: 0.72,
-    image: "/placeholder.svg"
-  },
-  {
-    id: 3,
-    titulo: "Loft Industrial Reformado",
-    preco: 4500,
-    area: 80,
-    quartos: 1,
-    banheiros: 1,
-    vagas: 1,
-    endereco: "Rua do Comércio, 789 - Vila Criativa",
-    tipo: "loft",
-    status: "aluguel",
-    categoria: "moderno",
-    valorM2: 56.25,
-    condominio: 380,
-    iptu: 150,
-    visitas: 234,
-    interessados: 45,
-    diasOnline: 8,
-    rentabilidade: 1.2,
-    image: "/placeholder.svg"
-  },
-  {
-    id: 4,
-    titulo: "Cobertura Duplex Vista Mar",
-    preco: 2500000,
-    area: 300,
-    quartos: 5,
-    banheiros: 4,
-    vagas: 4,
-    endereco: "Av. Atlântica, 1000 - Beira Mar",
-    tipo: "cobertura",
-    status: "venda",
-    categoria: "luxo",
-    valorM2: 8333,
-    condominio: 1200,
-    iptu: 890,
-    visitas: 78,
-    interessados: 18,
-    diasOnline: 45,
-    rentabilidade: 0.65,
-    image: "/placeholder.svg"
-  },
-  {
-    id: 5,
-    titulo: "Sala Comercial Corporate",
-    preco: 6800,
-    area: 150,
-    quartos: 0,
-    banheiros: 2,
-    vagas: 2,
-    endereco: "Ed. Business Center, 2000 - Centro Empresarial",
-    tipo: "comercial",
-    status: "aluguel",
-    categoria: "corporativo",
-    valorM2: 45.33,
-    condominio: 580,
-    iptu: 280,
-    visitas: 112,
-    interessados: 31,
-    diasOnline: 22,
-    rentabilidade: 1.1,
-    image: "/placeholder.svg"
-  },
-  {
-    id: 6,
-    titulo: "Kitnet Estudantil Mobiliada",
-    preco: 1800,
-    area: 35,
-    quartos: 1,
-    banheiros: 1,
-    vagas: 0,
-    endereco: "Rua Universitária, 300 - Campus",
-    tipo: "kitnet",
-    status: "aluguel",
-    categoria: "estudantil",
-    valorM2: 51.43,
-    condominio: 220,
-    iptu: 80,
-    visitas: 189,
-    interessados: 67,
-    diasOnline: 5,
-    rentabilidade: 1.8,
-    image: "/placeholder.svg"
-  }
-];
-
-const estatisticas = {
-  totalImoveis: imoveis.length,
-  valorTotalPortfolio: imoveis.filter(i => i.status === 'venda').reduce((acc, i) => acc + i.preco, 0),
-  receitaMensalAluguel: imoveis.filter(i => i.status === 'aluguel').reduce((acc, i) => acc + i.preco, 0),
-  taxaOcupacao: 85.5,
-  tempoMedioVenda: 42,
-  rentabilidadeMedia: 0.92
-};
+import { useImoveis } from "@/hooks/use-imoveis";
+import { Imovel } from "@/types/imovel";
 
 export default function Imoveis() {
   const navigate = useNavigate();
@@ -164,22 +28,53 @@ export default function Imoveis() {
   const [filtroStatus, setFiltroStatus] = useState("todos");
   const [busca, setBusca] = useState("");
 
-  const imoveisFiltrados = imoveis.filter(imovel => {
+  const { data: imoveis, isLoading, isError, error } = useImoveis();
+
+  const imoveisFiltrados = imoveis?.filter(imovel => {
     const correspondeTexto = imovel.titulo.toLowerCase().includes(busca.toLowerCase()) ||
                             imovel.endereco.toLowerCase().includes(busca.toLowerCase());
     const correspondeTipo = filtroTipo === "todos" || imovel.tipo === filtroTipo;
     const correspondeStatus = filtroStatus === "todos" || imovel.status === filtroStatus;
     
     return correspondeTexto && correspondeTipo && correspondeStatus;
-  });
+  }) || [];
+
+  const estatisticas = {
+    totalImoveis: imoveis?.length || 0,
+    valorTotalPortfolio: imoveis?.filter(i => i.status === 'venda').reduce((acc, i) => acc + i.preco, 0) || 0,
+    receitaMensalAluguel: imoveis?.filter(i => i.status === 'aluguel').reduce((acc, i) => acc + i.preco, 0) || 0,
+    taxaOcupacao: 85.5, // Mocked for now
+    tempoMedioVenda: 42, // Mocked for now
+    rentabilidadeMedia: 0.92 // Mocked for now
+  };
 
   const formatarPreco = (preco: number, status: string) => {
     return new Intl.NumberFormat('pt-BR', { 
       style: 'currency', 
       currency: 'BRL',
-      minimumFractionDigits: status === 'aluguel' ? 0 : 0
+      minimumFractionDigits: 0
     }).format(preco);
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando imóveis...</p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
+        <Building2 className="h-12 w-12 text-destructive mb-4" />
+        <h2 className="text-2xl font-bold mb-2">Erro ao carregar imóveis</h2>
+        <p className="text-muted-foreground mb-4">{error?.message || "Ocorreu um erro inesperado."}</p>
+        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -303,7 +198,7 @@ export default function Imoveis() {
           <Card key={imovel.id} className="overflow-hidden hover:shadow-lg transition-shadow hover:scale-[1.01]"> {/* Adicionado hover:scale-[1.01] */}
             <div className="aspect-video bg-muted relative">
               <img 
-                src={imovel.image} 
+                src={imovel.image_url || "/placeholder.svg"} 
                 alt={imovel.titulo}
                 className="w-full h-full object-cover"
               />
@@ -342,7 +237,7 @@ export default function Imoveis() {
                   {imovel.status === 'aluguel' && <span className="text-sm font-normal">/mês</span>}
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  {formatarPreco(imovel.valorM2, imovel.status)}/m²
+                  {formatarPreco(imovel.valor_m2, imovel.status)}/m²
                 </div>
               </div>
 
@@ -378,7 +273,7 @@ export default function Imoveis() {
                 </div>
                 <div>
                   <span className="text-muted-foreground">Online:</span>
-                  <span className="ml-1 font-medium">{imovel.diasOnline} dias</span>
+                  <span className="ml-1 font-medium">{imovel.dias_online} dias</span>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Rentabilidade:</span>

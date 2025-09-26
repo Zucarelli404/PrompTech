@@ -23,131 +23,12 @@ import {
   Home,
   DollarSign,
   Calendar,
-  User
+  User,
+  Loader2
 } from "lucide-react";
+import { useImovel } from "@/hooks/use-imoveis";
 
-// Dados dos imóveis (mesmo da página Imoveis.tsx)
-const imoveis = [
-  {
-    id: 1,
-    titulo: "Apartamento Moderno no Centro",
-    preco: 850000,
-    area: 120,
-    quartos: 3,
-    banheiros: 2,
-    vagas: 2,
-    endereco: "Rua das Palmeiras, 123 - Centro",
-    bairro: "Centro",
-    tipo: "apartamento",
-    status: "venda",
-    categoria: "luxo",
-    valorM2: 7083,
-    condominio: 680,
-    iptu: 320,
-    visitas: 156,
-    interessados: 23,
-    diasOnline: 15,
-    rentabilidade: 0.85,
-    image: "/placeholder.svg",
-    descricao: "Apartamento completamente reformado com acabamentos de primeira linha. Localizado em uma das regiões mais valorizadas da cidade, oferece fácil acesso a comércios, restaurantes e transporte público.",
-    caracteristicas: [
-      "Cozinha gourmet com ilha",
-      "Varanda com vista panorâmica",
-      "Suíte master com closet",
-      "2 vagas de garagem cobertas",
-      "Portaria 24h",
-      "Academia no condomínio",
-      "Piscina aquecida",
-      "Salão de festas"
-    ],
-    financiamento: {
-      entrada: 170000,
-      parcelas60x: 11333,
-      parcelas120x: 6800,
-      rendaMinima: 22666
-    }
-  },
-  {
-    id: 2,
-    titulo: "Casa Térrea com Piscina",
-    preco: 1200000,
-    area: 250,
-    quartos: 4,
-    banheiros: 3,
-    vagas: 3,
-    endereco: "Av. dos Jardins, 456 - Bairro Nobre",
-    bairro: "Bairro Nobre",
-    tipo: "casa",
-    status: "venda",
-    categoria: "premium",
-    valorM2: 4800,
-    condominio: 0,
-    iptu: 580,
-    visitas: 89,
-    interessados: 12,
-    diasOnline: 32,
-    rentabilidade: 0.72,
-    image: "/placeholder.svg",
-    descricao: "Casa térrea em condomínio fechado com amplo terreno e área de lazer completa. Perfeita para famílias que buscam conforto, segurança e qualidade de vida.",
-    caracteristicas: [
-      "Piscina com deck",
-      "Churrasqueira gourmet",
-      "Jardim paisagístico",
-      "4 suítes com closet",
-      "Escritório/home office",
-      "Cozinha americana",
-      "Garagem para 3 carros",
-      "Sistema de segurança"
-    ],
-    financiamento: {
-      entrada: 240000,
-      parcelas60x: 16000,
-      parcelas120x: 9600,
-      rendaMinima: 32000
-    }
-  },
-  {
-    id: 3,
-    titulo: "Loft Industrial Reformado",
-    preco: 4500,
-    area: 80,
-    quartos: 1,
-    banheiros: 1,
-    vagas: 1,
-    endereco: "Rua do Comércio, 789 - Vila Criativa",
-    bairro: "Vila Criativa",
-    tipo: "loft",
-    status: "aluguel",
-    categoria: "moderno",
-    valorM2: 56.25,
-    condominio: 380,
-    iptu: 150,
-    visitas: 234,
-    interessados: 45,
-    diasOnline: 8,
-    rentabilidade: 1.2,
-    image: "/placeholder.svg",
-    descricao: "Loft único em antigo galpão industrial totalmente reformado. Ambiente amplo e moderno, ideal para jovens profissionais que valorizam design e praticidade.",
-    caracteristicas: [
-      "Pé direito alto (4m)",
-      "Estrutura aparente",
-      "Cozinha integrada",
-      "Mezanino para escritório",
-      "Vaga de garagem",
-      "Portaria eletrônica",
-      "Pet friendly",
-      "Mobiliado"
-    ],
-    financiamento: {
-      entrada: 0,
-      parcelas60x: 4500,
-      parcelas120x: 4500,
-      rendaMinima: 13500
-    }
-  }
-];
-
-// Dados dos clientes (baseado na página Clientes.tsx)
+// Dados dos clientes (baseado na página Clientes.tsx) - Mantidos mockados por enquanto
 const clientes = [
   {
     id: 1,
@@ -304,11 +185,31 @@ const clientes = [
 ];
 
 export default function ImovelDetalhes() {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [abaSelecionada, setAbaSelecionada] = useState("detalhes");
 
-  const imovel = imoveis.find(i => i.id === parseInt(id || "0"));
+  const { data: imovel, isLoading, isError, error } = useImovel(id || "");
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando detalhes do imóvel...</p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
+        <Building2 className="h-12 w-12 text-destructive mb-4" />
+        <h2 className="text-2xl font-bold mb-2">Erro ao carregar imóvel</h2>
+        <p className="text-muted-foreground mb-4">{error?.message || "Ocorreu um erro inesperado."}</p>
+        <Button onClick={() => navigate("/imoveis")}>Voltar para Imóveis</Button>
+      </div>
+    );
+  }
 
   if (!imovel) {
     return (
@@ -429,7 +330,7 @@ export default function ImovelDetalhes() {
           <Card>
             <div className="aspect-video bg-muted relative overflow-hidden rounded-t-lg">
               <img 
-                src={imovel.image} 
+                src={imovel.image_url || "/placeholder.svg"} 
                 alt={imovel.titulo}
                 className="w-full h-full object-cover"
               />
@@ -460,7 +361,7 @@ export default function ImovelDetalhes() {
                 {imovel.status === 'aluguel' && <span className="text-lg font-normal">/mês</span>}
               </CardTitle>
               <div className="text-muted-foreground">
-                {formatarPreco(imovel.valorM2, imovel.status)}/m²
+                {formatarPreco(imovel.valor_m2, imovel.status)}/m²
               </div>
             </CardHeader>
             <CardContent>
@@ -491,15 +392,15 @@ export default function ImovelDetalhes() {
                 <div className="space-y-2 text-sm border-t pt-4">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Entrada (20%):</span>
-                    <span className="font-medium">{formatarPreco(imovel.financiamento.entrada, 'venda')}</span>
+                    <span className="font-medium">{formatarPreco(imovel.financiamento_entrada, 'venda')}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">120x de:</span>
-                    <span className="font-medium">{formatarPreco(imovel.financiamento.parcelas120x, 'aluguel')}</span>
+                    <span className="font-medium">{formatarPreco(imovel.financiamento_parcelas_120x, 'aluguel')}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Renda mínima:</span>
-                    <span className="font-medium">{formatarPreco(imovel.financiamento.rendaMinima, 'aluguel')}</span>
+                    <span className="font-medium">{formatarPreco(imovel.financiamento_renda_minima, 'aluguel')}</span>
                   </div>
                 </div>
               )}
@@ -536,7 +437,7 @@ export default function ImovelDetalhes() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Online há:</span>
-                <span className="font-medium">{imovel.diasOnline} dias</span>
+                <span className="font-medium">{imovel.dias_online} dias</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Rentabilidade:</span>
@@ -578,7 +479,7 @@ export default function ImovelDetalhes() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {imovel.caracteristicas.map((caracteristica, index) => (
+                {imovel.caracteristicas?.map((caracteristica, index) => (
                   <div key={index} className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-primary rounded-full"></div>
                     <span className="text-sm">{caracteristica}</span>
@@ -707,10 +608,10 @@ export default function ImovelDetalhes() {
                         </div>
                         <div className="space-y-1">
                           <div className="text-lg font-semibold">
-                            Entrada: {formatarPreco(imovel.financiamento.entrada, 'venda')}
+                            Entrada: {formatarPreco(imovel.financiamento_entrada, 'venda')}
                           </div>
                           <div className="text-lg font-semibold">
-                            + 60x de {formatarPreco(imovel.financiamento.parcelas60x, 'aluguel')}
+                            + 60x de {formatarPreco(imovel.financiamento_parcelas_60x, 'aluguel')}
                           </div>
                         </div>
                       </div>
@@ -721,10 +622,10 @@ export default function ImovelDetalhes() {
                         </div>
                         <div className="space-y-1">
                           <div className="text-lg font-semibold">
-                            Entrada: {formatarPreco(imovel.financiamento.entrada, 'venda')}
+                            Entrada: {formatarPreco(imovel.financiamento_entrada, 'venda')}
                           </div>
                           <div className="text-lg font-semibold">
-                            + 120x de {formatarPreco(imovel.financiamento.parcelas120x, 'aluguel')}
+                            + 120x de {formatarPreco(imovel.financiamento_parcelas_120x, 'aluguel')}
                           </div>
                         </div>
                       </div>
@@ -735,7 +636,7 @@ export default function ImovelDetalhes() {
                     <div className="space-y-3">
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Renda mínima comprovada:</span>
-                        <span className="font-medium">{formatarPreco(imovel.financiamento.rendaMinima, 'aluguel')}</span>
+                        <span className="font-medium">{formatarPreco(imovel.financiamento_renda_minima, 'aluguel')}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Entrada mínima:</span>
