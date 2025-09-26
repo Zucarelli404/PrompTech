@@ -62,7 +62,7 @@ export default function Clientes() {
       </div>
 
       {/* Search and Filters */}
-      <Card>
+      <Card className="transition-all duration-200 hover:scale-[1.005]">
         <CardHeader className="pb-4">
           <div className="flex items-center gap-4">
             <div className="relative flex-1">

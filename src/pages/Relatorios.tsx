@@ -109,7 +109,7 @@ const Relatorios = () => {
       {/* Quick Stats */}
       <div className="grid gap-4 md:grid-cols-4">
         {quickReports.map((report) => (
-          <Card key={report.name}>
+          <Card key={report.name} className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
                 {report.name}
@@ -125,15 +125,15 @@ const Relatorios = () => {
 
       <Tabs defaultValue="templates" className="space-y-6">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="templates">Modelos</TabsTrigger>
-          <TabsTrigger value="scheduled">Agendados</TabsTrigger>
-          <TabsTrigger value="custom">Personalizado</TabsTrigger>
+          <TabsTrigger value="templates" className="transition-colors hover:text-primary">Modelos</TabsTrigger>
+          <TabsTrigger value="scheduled" className="transition-colors hover:text-primary">Agendados</TabsTrigger>
+          <TabsTrigger value="custom" className="transition-colors hover:text-primary">Personalizado</TabsTrigger>
         </TabsList>
 
         <TabsContent value="templates" className="space-y-6">
           <div className="grid gap-4">
             {reportTemplates.map((template) => (
-              <Card key={template.id}>
+              <Card key={template.id} className="transition-all duration-200 hover:scale-[1.005]">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <div className="space-y-1">
@@ -175,7 +175,7 @@ const Relatorios = () => {
         <TabsContent value="scheduled" className="space-y-6">
           <div className="grid gap-4">
             {scheduledReports.map((report, index) => (
-              <Card key={index}>
+              <Card key={index} className="transition-all duration-200 hover:scale-[1.005]">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <div className="space-y-1">
@@ -216,7 +216,7 @@ const Relatorios = () => {
         </TabsContent>
 
         <TabsContent value="custom" className="space-y-6">
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.005]">
             <CardHeader>
               <CardTitle>Gerar Relatório Personalizado</CardTitle>
               <CardDescription>
@@ -228,7 +228,7 @@ const Relatorios = () => {
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Tipo de Relatório</label>
                   <Select>
-                    <SelectTrigger>
+                    <SelectTrigger className="transition-all duration-200 hover:border-primary">
                       <SelectValue placeholder="Selecione o tipo" />
                     </SelectTrigger>
                     <SelectContent>
@@ -260,7 +260,7 @@ const Relatorios = () => {
                     "Análise de Mercado",
                     "Satisfação do Cliente"
                   ].map((metric) => (
-                    <label key={metric} className="flex items-center space-x-2">
+                    <label key={metric} className="flex items-center space-x-2 transition-colors hover:text-primary">
                       <input type="checkbox" className="rounded border-gray-300" />
                       <span className="text-sm">{metric}</span>
                     </label>
@@ -271,7 +271,7 @@ const Relatorios = () => {
               <div className="space-y-2">
                 <label className="text-sm font-medium">Formato de Exportação</label>
                 <Select>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full transition-all duration-200 hover:border-primary">
                     <SelectValue placeholder="Selecione o formato" />
                   </SelectTrigger>
                   <SelectContent>

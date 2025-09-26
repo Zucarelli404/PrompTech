@@ -206,7 +206,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
 
       <div className="grid gap-4">
         {filteredClients.map((client) => (
-          <Card key={client.id} className="overflow-hidden hover:shadow-md transition-shadow">
+          <Card key={client.id} className="overflow-hidden transition-all duration-200 hover:shadow-lg hover:scale-[1.01]">
             <CardContent className="p-6">
               <div className="flex items-start justify-between gap-4">
                 {/* Client Info */}

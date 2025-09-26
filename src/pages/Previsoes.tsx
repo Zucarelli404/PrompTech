@@ -215,24 +215,26 @@ export default function Previsoes() {
         {/* Tabs de Previsões */}
         <Tabs value={periodoAtivo} onValueChange={setPeriodoAtivo} className="space-y-6">
           <TabsList className="grid w-full max-w-md grid-cols-3">
-            <TabsTrigger value="trimestre">Trimestre</TabsTrigger>
-            <TabsTrigger value="semestre">Semestre</TabsTrigger>
-            <TabsTrigger value="ano">Ano</TabsTrigger>
+            <TabsTrigger value="trimestre" className="transition-colors hover:text-primary">Trimestre</TabsTrigger>
+            <TabsTrigger value="semestre" className="transition-colors hover:text-primary">Semestre</TabsTrigger>
+            <TabsTrigger value="ano" className="transition-colors hover:text-primary">Ano</TabsTrigger>
           </TabsList>
 
           <TabsContent value="trimestre" className="space-y-6">
             {/* Gráfico de Previsão */}
-            <AreaChart
-              title="Previsão de Leads - Q3/Q4 2024"
-              data={previsaoTrimestral}
-              color="#3b82f6"
-              secondaryColor="#10b981"
-              valueKey="value"
-              secondaryKey="secondary"
-            />
+            <Card className="transition-all duration-200 hover:scale-[1.005]">
+              <AreaChart
+                title="Previsão de Leads - Q3/Q4 2024"
+                data={previsaoTrimestral}
+                color="#3b82f6"
+                secondaryColor="#10b981"
+                valueKey="value"
+                secondaryKey="secondary"
+              />
+            </Card>
 
             {/* Cenários */}
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.005]">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <TrendingUp className="h-5 w-5" />
@@ -245,7 +247,7 @@ export default function Previsoes() {
               <CardContent>
                 <div className="grid gap-4 md:grid-cols-3">
                   {cenarios.map((cenario, index) => (
-                    <div key={index} className="p-4 rounded-lg border space-y-3">
+                    <div key={index} className="p-4 rounded-lg border space-y-3 transition-all duration-200 hover:shadow-md">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold">{cenario.nome}</h3>
                         <Badge className={cenario.cor}>
@@ -275,7 +277,7 @@ export default function Previsoes() {
           </TabsContent>
 
           <TabsContent value="semestre">
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.005]">
               <CardContent className="p-6">
                 <div className="text-center space-y-2">
                   <Calendar className="h-12 w-12 mx-auto text-muted-foreground" />
@@ -287,7 +289,7 @@ export default function Previsoes() {
           </TabsContent>
 
           <TabsContent value="ano">
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.005]">
               <CardContent className="p-6">
                 <div className="text-center space-y-2">
                   <Calendar className="h-12 w-12 mx-auto text-muted-foreground" />
@@ -302,7 +304,7 @@ export default function Previsoes() {
         {/* Modelos e Alertas */}
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Modelos Ativos */}
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.005]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Brain className="h-5 w-5" />
@@ -314,7 +316,7 @@ export default function Previsoes() {
             </CardHeader>
             <CardContent className="space-y-4">
               {modelos.map((modelo, index) => (
-                <div key={index} className="flex items-center justify-between p-3 rounded-lg border">
+                <div key={index} className="flex items-center justify-between p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                   <div className="flex items-center gap-3">
                     {getStatusIcon(modelo.status)}
                     <div className="space-y-1">
@@ -340,7 +342,7 @@ export default function Previsoes() {
           </Card>
 
           {/* Alertas e Insights */}
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.005]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5" />
@@ -352,7 +354,7 @@ export default function Previsoes() {
             </CardHeader>
             <CardContent className="space-y-4">
               {alertasPrevisao.map((alerta, index) => (
-                <div key={index} className="p-3 rounded-lg border space-y-2">
+                <div key={index} className="p-3 rounded-lg border space-y-2 transition-all duration-200 hover:shadow-md">
                   <div className="flex items-start gap-3">
                     {getAlertIcon(alerta.tipo)}
                     <div className="flex-1 space-y-1">

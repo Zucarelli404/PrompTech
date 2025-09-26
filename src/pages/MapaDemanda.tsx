@@ -216,7 +216,7 @@ export default function MapaDemanda() {
 
         {/* Estatísticas Gerais */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Demanda Média</CardTitle>
               <Target className="h-4 w-4 text-muted-foreground" />
@@ -229,7 +229,7 @@ export default function MapaDemanda() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Valorização Média</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
@@ -242,7 +242,7 @@ export default function MapaDemanda() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Procuras Totais</CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
@@ -255,7 +255,7 @@ export default function MapaDemanda() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Oportunidades</CardTitle>
               <Zap className="h-4 w-4 text-muted-foreground" />
@@ -270,7 +270,7 @@ export default function MapaDemanda() {
         </div>
 
         {/* Insights Principais */}
-        <Card>
+        <Card className="transition-all duration-200 hover:scale-[1.005]">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5" />
@@ -281,7 +281,7 @@ export default function MapaDemanda() {
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {insights.map((insight, index) => (
-                <div key={index} className="p-4 border rounded-lg">
+                <div key={index} className="p-4 border rounded-lg transition-all duration-200 hover:shadow-md">
                   <div className="flex items-center justify-between mb-2">
                     <Badge 
                       variant={insight.urgencia === 'alta' ? 'destructive' : 
@@ -302,14 +302,14 @@ export default function MapaDemanda() {
         </Card>
 
         {/* Filtros */}
-        <Card>
+        <Card className="transition-all duration-200 hover:scale-[1.005]">
           <CardHeader>
             <CardTitle className="text-lg">Filtros e Ordenação</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col sm:flex-row gap-4">
               <Select value={filtroTendencia} onValueChange={setFiltroTendencia}>
-                <SelectTrigger className="w-full sm:w-48">
+                <SelectTrigger className="w-full sm:w-48 transition-all duration-200 hover:border-primary">
                   <SelectValue placeholder="Filtrar por tendência" />
                 </SelectTrigger>
                 <SelectContent>
@@ -322,7 +322,7 @@ export default function MapaDemanda() {
               </Select>
 
               <Select value={ordenacao} onValueChange={setOrdenacao}>
-                <SelectTrigger className="w-full sm:w-48">
+                <SelectTrigger className="w-full sm:w-48 transition-all duration-200 hover:border-primary">
                   <SelectValue placeholder="Ordenar por" />
                 </SelectTrigger>
                 <SelectContent>
@@ -337,7 +337,7 @@ export default function MapaDemanda() {
       </div>
 
       {/* Mapa Visual Simulado */}
-      <Card>
+      <Card className="transition-all duration-200 hover:scale-[1.005]">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MapPin className="h-5 w-5" />
@@ -393,7 +393,7 @@ export default function MapaDemanda() {
       {/* Lista Detalhada por Região */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {regioesFiltradas.map((regiao) => (
-          <Card key={regiao.id} className="hover:shadow-lg transition-shadow">
+          <Card key={regiao.id} className="hover:shadow-lg transition-shadow transition-all duration-200 hover:scale-[1.01]">
             <CardHeader>
               <div className="flex justify-between items-center">
                 <CardTitle className="flex items-center gap-2">

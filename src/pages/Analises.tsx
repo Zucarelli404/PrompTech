@@ -58,19 +58,19 @@ const Analises = () => {
 
       <Tabs defaultValue="conversion" className="space-y-6">
         <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="conversion" className="flex items-center gap-2">
+          <TabsTrigger value="conversion" className="flex items-center gap-2 transition-colors hover:text-primary">
             <BarChart3 className="h-4 w-4" />
             Conversão
           </TabsTrigger>
-          <TabsTrigger value="segments" className="flex items-center gap-2">
+          <TabsTrigger value="segments" className="flex items-center gap-2 transition-colors hover:text-primary">
             <PieChart className="h-4 w-4" />
             Segmentos
           </TabsTrigger>
-          <TabsTrigger value="properties" className="flex items-center gap-2">
+          <TabsTrigger value="properties" className="flex items-center gap-2 transition-colors hover:text-primary">
             <Building2 className="h-4 w-4" />
             Imóveis
           </TabsTrigger>
-          <TabsTrigger value="trends" className="flex items-center gap-2">
+          <TabsTrigger value="trends" className="flex items-center gap-2 transition-colors hover:text-primary">
             <LineChart className="h-4 w-4" />
             Tendências
           </TabsTrigger>
@@ -78,7 +78,7 @@ const Analises = () => {
 
         <TabsContent value="conversion" className="space-y-6">
           <div className="grid gap-6 md:grid-cols-2">
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
                 <CardTitle>Funil de Conversão</CardTitle>
                 <CardDescription>
@@ -99,7 +99,7 @@ const Analises = () => {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
                 <CardTitle>Métricas de Conversão</CardTitle>
                 <CardDescription>
@@ -108,7 +108,7 @@ const Analises = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 {conversionMetrics.map((metric, index) => (
-                  <div key={metric.stage} className="flex items-center justify-between">
+                  <div key={metric.stage} className="flex items-center justify-between transition-all duration-200 hover:bg-muted/50 p-2 rounded-md">
                     <div className="flex items-center gap-3">
                       <div className={`w-3 h-3 rounded-full ${metric.color}`} />
                       <span className="font-medium">{metric.stage}</span>
@@ -128,7 +128,7 @@ const Analises = () => {
 
         <TabsContent value="segments" className="space-y-6">
           <div className="grid gap-6 md:grid-cols-2">
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
                 <CardTitle>Análise de Segmentos</CardTitle>
                 <CardDescription>
@@ -137,7 +137,7 @@ const Analises = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 {segmentAnalysis.map((segment) => (
-                  <div key={segment.segment} className="space-y-2">
+                  <div key={segment.segment} className="space-y-2 transition-all duration-200 hover:bg-muted/50 p-2 rounded-md">
                     <div className="flex items-center justify-between">
                       <span className="font-medium">{segment.segment}</span>
                       <div className="flex items-center gap-2">
@@ -162,7 +162,7 @@ const Analises = () => {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
                 <CardTitle>Crescimento por Segmento</CardTitle>
                 <CardDescription>
@@ -186,7 +186,7 @@ const Analises = () => {
 
         <TabsContent value="properties" className="space-y-6">
           <div className="grid gap-6">
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
                 <CardTitle>Performance por Tipo de Imóvel</CardTitle>
                 <CardDescription>
@@ -196,7 +196,7 @@ const Analises = () => {
               <CardContent>
                 <div className="space-y-4">
                   {propertyPerformance.map((property) => (
-                    <div key={property.type} className="grid grid-cols-4 gap-4 items-center">
+                    <div key={property.type} className="grid grid-cols-4 gap-4 items-center transition-all duration-200 hover:bg-muted/50 p-2 rounded-md">
                       <div className="font-medium">{property.type}</div>
                       <div className="text-center">
                         <div className="font-bold">{property.sales}</div>
@@ -220,7 +220,7 @@ const Analises = () => {
 
         <TabsContent value="trends" className="space-y-6">
           <div className="grid gap-6 md:grid-cols-3">
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
                   Crescimento Mensal
@@ -235,7 +235,7 @@ const Analises = () => {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
                   Ticket Médio
@@ -250,7 +250,7 @@ const Analises = () => {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
                   Tempo de Venda
@@ -266,7 +266,7 @@ const Analises = () => {
             </Card>
           </div>
 
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader>
               <CardTitle>Tendências do Mercado</CardTitle>
               <CardDescription>
@@ -275,7 +275,7 @@ const Analises = () => {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-3">
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 p-2 rounded-md transition-all duration-200 hover:bg-muted/50">
                   <Badge variant="secondary">Tendência</Badge>
                   <div>
                     <div className="font-medium">Crescimento em apartamentos compactos</div>
@@ -284,7 +284,7 @@ const Analises = () => {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 p-2 rounded-md transition-all duration-200 hover:bg-muted/50">
                   <Badge variant="secondary">Oportunidade</Badge>
                   <div>
                     <div className="font-medium">Segmento de investidores em expansão</div>
@@ -293,7 +293,7 @@ const Analises = () => {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 p-2 rounded-md transition-all duration-200 hover:bg-muted/50">
                   <Badge variant="secondary">Alerta</Badge>
                   <div>
                     <div className="font-medium">Queda na conversão de leads orgânicos</div>

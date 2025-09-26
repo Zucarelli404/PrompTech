@@ -155,7 +155,7 @@ export default function Segmentacao() {
         </div>
 
         {/* Critérios de Segmentação */}
-        <Card>
+        <Card className="transition-all duration-200 hover:scale-[1.005]">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5" />
@@ -168,7 +168,7 @@ export default function Segmentacao() {
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {criteriosSegmentacao.map((criterio, index) => (
-                <div key={index} className="flex items-center justify-between p-3 rounded-lg border">
+                <div key={index} className="flex items-center justify-between p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <p className="font-medium">{criterio.nome}</p>
@@ -186,7 +186,7 @@ export default function Segmentacao() {
         </Card>
 
         {/* Lista de Segmentos */}
-        <Card>
+        <Card className="transition-all duration-200 hover:scale-[1.005]">
           <CardHeader>
             <CardTitle>Segmentos Ativos</CardTitle>
             <CardDescription>
@@ -198,7 +198,7 @@ export default function Segmentacao() {
               {segmentos.map((segmento) => (
                 <div 
                   key={segmento.id}
-                  className="flex items-center justify-between p-4 rounded-lg border hover:bg-muted/50 transition-colors cursor-pointer"
+                  className="flex items-center justify-between p-4 rounded-lg border hover:bg-muted/50 transition-colors cursor-pointer transition-all duration-200 hover:shadow-md"
                   onClick={() => setSegmentoAtivo(segmento.id)}
                 >
                   <div className="flex items-center gap-4">
@@ -240,7 +240,7 @@ export default function Segmentacao() {
 
         {/* Insights e Recomendações */}
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.005]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
@@ -248,19 +248,19 @@ export default function Segmentacao() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="p-3 rounded-lg bg-success/10 border border-success/20">
+              <div className="p-3 rounded-lg bg-success/10 border border-success/20 transition-all duration-200 hover:shadow-md">
                 <h4 className="font-medium text-success">Oportunidade Identificada</h4>
                 <p className="text-sm text-muted-foreground mt-1">
                   Segmento "Investidores Iniciantes" com crescimento de 45% - considere aumentar investimento em marketing.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-warning/10 border border-warning/20">
+              <div className="p-3 rounded-lg bg-warning/10 border border-warning/20 transition-all duration-200 hover:shadow-md">
                 <h4 className="font-medium text-warning">Atenção Necessária</h4>
                 <p className="text-sm text-muted-foreground mt-1">
                   Conversão do segmento "Investidores" está 8% abaixo da média - revisar abordagem de vendas.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-primary/10 border border-primary/20">
+              <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 transition-all duration-200 hover:shadow-md">
                 <h4 className="font-medium text-primary">Alta Performance</h4>
                 <p className="text-sm text-muted-foreground mt-1">
                   "Alto Padrão" mantém conversão de 42% - replicar estratégias para outros segmentos.
@@ -269,7 +269,7 @@ export default function Segmentacao() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="transition-all duration-200 hover:scale-[1.005]">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Target className="h-5 w-5" />
@@ -277,7 +277,7 @@ export default function Segmentacao() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="flex items-center gap-3 p-3 rounded-lg border">
+              <div className="flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                 <div className="w-2 h-2 rounded-full bg-primary" />
                 <div className="flex-1">
                   <p className="font-medium text-sm">Criar sub-segmento "Jovens Investidores"</p>
@@ -285,7 +285,7 @@ export default function Segmentacao() {
                 </div>
                 <Button size="sm" variant="outline">Executar</Button>
               </div>
-              <div className="flex items-center gap-3 p-3 rounded-lg border">
+              <div className="flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                 <div className="w-2 h-2 rounded-full bg-warning" />
                 <div className="flex-1">
                   <p className="font-medium text-sm">Ajustar campanha "Famílias"</p>
@@ -293,7 +293,7 @@ export default function Segmentacao() {
                 </div>
                 <Button size="sm" variant="outline">Executar</Button>
               </div>
-              <div className="flex items-center gap-3 p-3 rounded-lg border">
+              <div className="flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                 <div className="w-2 h-2 rounded-full bg-success" />
                 <div className="flex-1">
                   <p className="font-medium text-sm">Expandir segmento "Alto Padrão"</p>
