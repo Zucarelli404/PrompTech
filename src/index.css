@@ -30,9 +30,9 @@ All colors MUST be HSL.
     --success-foreground: 0 0% 100%;
     --success-light: 142 76% 90%;
 
-    --warning: 38 92% 50%;
+    --warning: 25 85% 50%; /* Ajustado para um laranja mais neutro */
     --warning-foreground: 0 0% 100%;
-    --warning-light: 38 92% 90%;
+    --warning-light: 25 85% 90%; /* Ajustado para um laranja claro mais neutro */
 
     --danger: 0 84% 60%;
     --danger-foreground: 0 0% 100%;
