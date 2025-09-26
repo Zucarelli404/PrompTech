@@ -1,0 +1,304 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { DatePickerWithRange } from "@/components/ui/date-picker";
+import { 
+  Download, 
+  FileText, 
+  Mail, 
+  Calendar,
+  TrendingUp,
+  Users,
+  Building2,
+  DollarSign,
+  Clock,
+  Filter
+} from "lucide-react";
+
+const Relatorios = () => {
+  const reportTemplates = [
+    {
+      id: 1,
+      name: "Relatório de Vendas Mensal",
+      description: "Análise completa das vendas do mês",
+      type: "Vendas",
+      frequency: "Mensal",
+      lastGenerated: "15/03/2024",
+      status: "Ativo"
+    },
+    {
+      id: 2,
+      name: "Performance de Leads",
+      description: "Acompanhamento da qualidade e conversão de leads",
+      type: "Marketing",
+      frequency: "Semanal",
+      lastGenerated: "18/03/2024",
+      status: "Ativo"
+    },
+    {
+      id: 3,
+      name: "Análise de Portfólio",
+      description: "Relatório detalhado dos imóveis em carteira",
+      type: "Imóveis",
+      frequency: "Quinzenal",
+      lastGenerated: "10/03/2024",
+      status: "Ativo"
+    },
+    {
+      id: 4,
+      name: "ROI por Canal",
+      description: "Retorno sobre investimento por canal de marketing",
+      type: "Financeiro",
+      frequency: "Mensal",
+      lastGenerated: "01/03/2024",
+      status: "Pendente"
+    }
+  ];
+
+  const quickReports = [
+    { name: "Vendas Hoje", value: "12", icon: DollarSign, color: "text-green-500" },
+    { name: "Novos Leads", value: "48", icon: Users, color: "text-blue-500" },
+    { name: "Visitas Agendadas", value: "23", icon: Calendar, color: "text-purple-500" },
+    { name: "Imóveis Ativos", value: "156", icon: Building2, color: "text-orange-500" }
+  ];
+
+  const scheduledReports = [
+    {
+      name: "Relatório Semanal de Performance",
+      nextRun: "Segunda-feira, 09:00",
+      recipients: ["admin@proptech.com", "vendas@proptech.com"],
+      status: "Ativo"
+    },
+    {
+      name: "Análise Mensal de Mercado",
+      nextRun: "1º do mês, 08:00",
+      recipients: ["diretoria@proptech.com"],
+      status: "Ativo"
+    },
+    {
+      name: "Dashboard Executivo",
+      nextRun: "Diário, 07:30",
+      recipients: ["ceo@proptech.com", "cfo@proptech.com"],
+      status: "Pausado"
+    }
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-foreground">Relatórios</h1>
+          <p className="text-muted-foreground mt-2">
+            Gere e agende relatórios personalizados para sua equipe
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" className="flex items-center gap-2">
+            <Filter className="h-4 w-4" />
+            Filtros
+          </Button>
+          <Button className="flex items-center gap-2">
+            <FileText className="h-4 w-4" />
+            Novo Relatório
+          </Button>
+        </div>
+      </div>
+
+      {/* Quick Stats */}
+      <div className="grid gap-4 md:grid-cols-4">
+        {quickReports.map((report) => (
+          <Card key={report.name}>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                {report.name}
+              </CardTitle>
+              <report.icon className={`h-4 w-4 ${report.color}`} />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{report.value}</div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Tabs defaultValue="templates" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="templates">Modelos</TabsTrigger>
+          <TabsTrigger value="scheduled">Agendados</TabsTrigger>
+          <TabsTrigger value="custom">Personalizado</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="templates" className="space-y-6">
+          <div className="grid gap-4">
+            {reportTemplates.map((template) => (
+              <Card key={template.id}>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-1">
+                      <CardTitle className="text-lg">{template.name}</CardTitle>
+                      <CardDescription>{template.description}</CardDescription>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge variant={template.status === "Ativo" ? "default" : "secondary"}>
+                        {template.status}
+                      </Badge>
+                      <Button size="sm" className="flex items-center gap-1">
+                        <Download className="h-3 w-3" />
+                        Gerar
+                      </Button>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-3 gap-4 text-sm">
+                    <div>
+                      <span className="text-muted-foreground">Tipo:</span>
+                      <div className="font-medium">{template.type}</div>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Frequência:</span>
+                      <div className="font-medium">{template.frequency}</div>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Última geração:</span>
+                      <div className="font-medium">{template.lastGenerated}</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="scheduled" className="space-y-6">
+          <div className="grid gap-4">
+            {scheduledReports.map((report, index) => (
+              <Card key={index}>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-1">
+                      <CardTitle className="text-lg">{report.name}</CardTitle>
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Clock className="h-4 w-4" />
+                        Próxima execução: {report.nextRun}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge variant={report.status === "Ativo" ? "default" : "secondary"}>
+                        {report.status}
+                      </Badge>
+                      <Button size="sm" variant="outline">
+                        Editar
+                      </Button>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    <div className="text-sm">
+                      <span className="text-muted-foreground">Destinatários:</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {report.recipients.map((email, emailIndex) => (
+                        <Badge key={emailIndex} variant="outline" className="flex items-center gap-1">
+                          <Mail className="h-3 w-3" />
+                          {email}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="custom" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Gerar Relatório Personalizado</CardTitle>
+              <CardDescription>
+                Configure um relatório sob medida com os dados que você precisa
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Tipo de Relatório</label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Selecione o tipo" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="sales">Vendas</SelectItem>
+                      <SelectItem value="marketing">Marketing</SelectItem>
+                      <SelectItem value="properties">Imóveis</SelectItem>
+                      <SelectItem value="financial">Financeiro</SelectItem>
+                      <SelectItem value="clients">Clientes</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Período</label>
+                  <DatePickerWithRange />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Métricas a Incluir</label>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    "Vendas Realizadas",
+                    "Leads Gerados",
+                    "Taxa de Conversão",
+                    "Ticket Médio",
+                    "ROI por Canal",
+                    "Performance de Vendedores",
+                    "Análise de Mercado",
+                    "Satisfação do Cliente"
+                  ].map((metric) => (
+                    <label key={metric} className="flex items-center space-x-2">
+                      <input type="checkbox" className="rounded border-gray-300" />
+                      <span className="text-sm">{metric}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Formato de Exportação</label>
+                <Select>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Selecione o formato" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="pdf">PDF</SelectItem>
+                    <SelectItem value="excel">Excel (.xlsx)</SelectItem>
+                    <SelectItem value="csv">CSV</SelectItem>
+                    <SelectItem value="powerpoint">PowerPoint (.pptx)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex gap-2">
+                <Button className="flex items-center gap-2">
+                  <Download className="h-4 w-4" />
+                  Gerar Relatório
+                </Button>
+                <Button variant="outline" className="flex items-center gap-2">
+                  <Mail className="h-4 w-4" />
+                  Enviar por Email
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+};
+
+export default Relatorios;
