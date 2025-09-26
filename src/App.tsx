@@ -24,7 +24,7 @@ import { Loader2 } from "lucide-react"; // Importando Loader2 para o estado de c
 const queryClient = new QueryClient();
 
 // Componente para proteger rotas
-const ProtectedRoute = ({ children }: { children: React.ReactReactNode }) => {
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { session, isLoading } = useSession();
 
   if (isLoading) {

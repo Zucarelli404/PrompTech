@@ -8,14 +8,14 @@ export default function Login() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session) {
         navigate('/'); // Redireciona para o dashboard após o login
       }
     });
 
     return () => {
-      authListener.unsubscribe();
+      authListener.subscription.unsubscribe(); // Acessando .subscription antes de .unsubscribe
     };
   }, [navigate]);
 

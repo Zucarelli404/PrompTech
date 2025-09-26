@@ -33,7 +33,7 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
   const [user, setUser] = useState<User | null>(null);
   const [isLoadingSession, setIsLoadingSession] = useState(true);
 
-  const { data: profile, isLoading: isLoadingProfile } = useQuery<Profile | null, Error>({
+  const { data: profileData, isLoading: isLoadingProfile } = useQuery<Profile | null, Error>({
     queryKey: ['profile', user?.id],
     queryFn: () => fetchProfile(user?.id!),
     enabled: !!user?.id,
@@ -55,8 +55,11 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
     return () => subscription.unsubscribe();
   }, []);
 
-  const companyId = profile?.company_id || null;
+  const companyId = profileData?.company_id || null;
   const isLoading = isLoadingSession || isLoadingProfile;
+
+  // Garante que profile seja Profile | null
+  const profile = profileData === undefined ? null : profileData;
 
   return (
     <SessionContext.Provider value={{ session, user, profile, companyId, isLoading }}>
