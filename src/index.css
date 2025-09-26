@@ -38,19 +38,25 @@ All colors MUST be HSL.
     --danger-foreground: 0 0% 100%; /* Manter para compatibilidade se usado em outros lugares */
     --danger-light: 0 84% 90%; /* Manter para compatibilidade se usado em outros lugares */
 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
 
     --accent: 217.2 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 0 0% 8%;
+    --sidebar-background: var(--background); /* Alterado para usar a mesma cor de --background */
     --sidebar-foreground: 0 0% 95%;
     --sidebar-primary: 0 0% 5%;
     --sidebar-primary-foreground: 0 0% 98%;
