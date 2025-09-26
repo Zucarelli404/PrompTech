@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"; // Importar useEffect
+import { useState, useEffect, useRef } from "react"; // Importar useRef
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,10 +21,12 @@ import { useSession } from "@/context/SessionContext";
 import { useCompany } from "@/hooks/use-company";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner"; // Usando sonner para notificações
+import { useQueryClient } from "@tanstack/react-query"; // Importar useQueryClient
 
 export default function Configuracoes() {
   const { user, profile, isLoading: isLoadingSession } = useSession();
   const { data: company, isLoading: isLoadingCompany } = useCompany();
+  const queryClient = useQueryClient(); // Inicializar queryClient
 
   const [firstName, setFirstName] = useState(profile?.first_name || "");
   const [lastName, setLastName] = useState(profile?.last_name || "");
@@ -34,9 +36,12 @@ export default function Configuracoes() {
   const [language, setLanguage] = useState("pt-BR");
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [inAppNotifications, setInAppNotifications] = useState(true);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false); // Estado para upload de avatar
+
+  const fileInputRef = useRef<HTMLInputElement>(null); // Referência para o input de arquivo
 
   // Atualiza os estados locais quando o perfil ou a empresa são carregados/alterados
-  useEffect(() => { // Alterado de useState para useEffect
+  useEffect(() => {
     if (profile) {
       setFirstName(profile.first_name || "");
       setLastName(profile.last_name || "");
@@ -63,8 +68,7 @@ export default function Configuracoes() {
       toast.error(`Erro ao atualizar perfil: ${error.message}`);
     } else {
       toast.success("Perfil atualizado com sucesso!");
-      // Invalidate query para rebuscar o perfil atualizado
-      // queryClient.invalidateQueries(['profile', user.id]); // Se você tiver acesso ao queryClient
+      queryClient.invalidateQueries({ queryKey: ['profile', user.id] }); // Invalidate query para rebuscar o perfil atualizado
     }
   };
 
@@ -82,8 +86,66 @@ export default function Configuracoes() {
       toast.error(`Erro ao atualizar empresa: ${error.message}`);
     } else {
       toast.success("Nome da empresa atualizado com sucesso!");
-      // Invalidate query para rebuscar a empresa atualizada
-      // queryClient.invalidateQueries(['company', company.id]);
+      queryClient.invalidateQueries({ queryKey: ['company', company.id] }); // Invalidate query para rebuscar a empresa atualizada
+    }
+  };
+
+  const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      handleAvatarUpload(file);
+    }
+  };
+
+  const handleAvatarUpload = async (file: File) => {
+    if (!user) {
+      toast.error("Você precisa estar logado para fazer upload de avatar.");
+      return;
+    }
+
+    setIsUploadingAvatar(true);
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${user.id}.${fileExt}`;
+    const filePath = `${fileName}`;
+
+    try {
+      // Upload da imagem para o Supabase Storage
+      const { error: uploadError } = await supabase.storage
+        .from('avatars')
+        .upload(filePath, file, {
+          cacheControl: '3600',
+          upsert: true, // Sobrescreve se o arquivo já existir
+        });
+
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      // Obtém a URL pública da imagem
+      const { data: publicUrlData } = supabase.storage
+        .from('avatars')
+        .getPublicUrl(filePath);
+      
+      const newAvatarUrl = publicUrlData.publicUrl;
+
+      // Atualiza a URL do avatar no perfil do usuário
+      const { error: updateProfileError } = await supabase
+        .from('profiles')
+        .update({ avatar_url: newAvatarUrl })
+        .eq('id', user.id);
+
+      if (updateProfileError) {
+        throw updateProfileError;
+      }
+
+      setAvatarUrl(newAvatarUrl);
+      toast.success("Avatar atualizado com sucesso!");
+      queryClient.invalidateQueries({ queryKey: ['profile', user.id] }); // Invalidate query para rebuscar o perfil atualizado
+
+    } catch (error: any) {
+      toast.error(`Erro ao fazer upload do avatar: ${error.message}`);
+    } finally {
+      setIsUploadingAvatar(false);
     }
   };
 
@@ -127,9 +189,26 @@ export default function Configuracoes() {
                   {profile?.first_name ? profile.first_name[0] : ""}{profile?.last_name ? profile.last_name[0] : ""}
                 </AvatarFallback>
               </Avatar>
-              <Button variant="outline" size="sm">
-                <Upload className="h-4 w-4 mr-2" />
-                Alterar Avatar
+              <Input
+                type="file"
+                ref={fileInputRef}
+                onChange={handleAvatarChange}
+                className="hidden"
+                accept="image/*"
+                disabled={isUploadingAvatar}
+              />
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploadingAvatar}
+              >
+                {isUploadingAvatar ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <Upload className="h-4 w-4 mr-2" />
+                )}
+                {isUploadingAvatar ? "Enviando..." : "Alterar Avatar"}
               </Button>
             </div>
             <div className="space-y-2">
