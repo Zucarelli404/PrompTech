@@ -20,15 +20,65 @@ import { FunnelChart } from "@/components/dashboard/FunnelChart";
 import { useFunilConversaoMetricas } from "@/hooks/use-funil-conversao_metricas";
 import { useSegmentos } from "@/hooks/use-segmentos";
 import { usePerformanceImovelTipo } from "@/hooks/use-performance_imovel_tipo";
+import { useAnalisesTimeSeriesData } from "@/hooks/use-analises-time-series-data";
+import { useAnalisesTendenciasMercado } from "@/hooks/use-analises-tendencias-mercado";
+import { useAnalisesSummaryMetrics } from "@/hooks/use-analises-summary-metrics";
+import { useMemo } from "react";
 
 const Analises = () => {
   const { data: conversionMetricsData, isLoading: isLoadingConversion, isError: isErrorConversion, error: errorConversion } = useFunilConversaoMetricas();
   const { data: segmentosData, isLoading: isLoadingSegmentos, isError: isErrorSegmentos, error: errorSegmentos } = useSegmentos();
   const { data: propertyPerformanceData, isLoading: isLoadingProperty, isError: isErrorProperty, error: errorProperty } = usePerformanceImovelTipo();
+  const { data: analisesTimeSeriesData, isLoading: isLoadingAnalisesTimeSeries, isError: isErrorAnalisesTimeSeries, error: errorAnalisesTimeSeries } = useAnalisesTimeSeriesData();
+  const { data: analisesTendenciasMercado, isLoading: isLoadingAnalisesTendencias, isError: isErrorAnalisesTendencias, error: errorAnalisesTendencias } = useAnalisesTendenciasMercado();
+  const { data: analisesSummaryMetrics, isLoading: isLoadingAnalisesSummary, isError: isErrorAnalisesSummary, error: errorAnalisesSummary } = useAnalisesSummaryMetrics();
 
-  const allLoading = isLoadingConversion || isLoadingSegmentos || isLoadingProperty;
-  const anyError = isErrorConversion || isErrorSegmentos || isErrorProperty;
-  const errorMessage = errorConversion?.message || errorSegmentos?.message || errorProperty?.message || "Ocorreu um erro inesperado.";
+
+  const allLoading = isLoadingConversion || isLoadingSegmentos || isLoadingProperty || isLoadingAnalisesTimeSeries || isLoadingAnalisesTendencias || isLoadingAnalisesSummary;
+  const anyError = isErrorConversion || isErrorSegmentos || isErrorProperty || isErrorAnalisesTimeSeries || isErrorAnalisesTendencias || isErrorAnalisesSummary;
+  const errorMessage = errorConversion?.message || errorSegmentos?.message || errorProperty?.message || errorAnalisesTimeSeries?.message || errorAnalisesTendencias?.message || errorAnalisesSummary?.message || "Ocorreu um erro inesperado.";
+
+  // Prepare data for FunnelChart
+  const funnelChartData = useMemo(() => {
+    return (conversionMetricsData || []).map(metric => ({
+      stage: metric.stage,
+      count: metric.total,
+      percentage: metric.conversion_rate,
+      color: metric.color,
+    }));
+  }, [conversionMetricsData]);
+
+  // Calculate total leads for segment analysis percentage
+  const totalLeadsSegmented = useMemo(() => {
+    return (segmentosData || []).reduce((acc, s) => acc + (s.leads_count || 0), 0);
+  }, [segmentosData]);
+
+  // Prepare data for Segment Analysis
+  const segmentAnalysis = useMemo(() => {
+    return (segmentosData || []).map(segment => ({
+      segment: segment.nome,
+      percentage: totalLeadsSegmented > 0 ? parseFloat(((segment.leads_count || 0) / totalLeadsSegmented * 100).toFixed(1)) : 0,
+      growth: segment.crescimento || 0,
+      trend: (segment.crescimento || 0) > 0 ? "up" : (segment.crescimento || 0) < 0 ? "down" : "neutral",
+    }));
+  }, [segmentosData, totalLeadsSegmented]);
+
+  const mappedAnalisesSummaryMetrics = useMemo(() => {
+    if (!analisesSummaryMetrics) return [];
+    const iconMap: { [key: string]: React.ReactNode } = {
+      TrendingUp: <TrendingUp className="h-4 w-4" />,
+      DollarSign: <DollarSign className="h-4 w-4" />,
+      Calendar: <Calendar className="h-4 w-4" />,
+    };
+    return analisesSummaryMetrics.map(metric => ({
+      title: metric.title,
+      value: metric.value,
+      description: metric.description,
+      trend: metric.trend as 'up' | 'down' | 'neutral',
+      trendValue: metric.trend_value,
+      icon: iconMap[metric.icon_name || ''] || null,
+    }));
+  }, [analisesSummaryMetrics]);
 
   if (allLoading) {
     return (
@@ -49,25 +99,6 @@ const Analises = () => {
       </div>
     );
   }
-
-  // Prepare data for FunnelChart
-  const funnelChartData = (conversionMetricsData || []).map(metric => ({
-    stage: metric.stage,
-    count: metric.total,
-    percentage: metric.conversion_rate,
-    color: metric.color,
-  }));
-
-  // Calculate total leads for segment analysis percentage
-  const totalLeadsSegmented = (segmentosData || []).reduce((acc, s) => acc + (s.leads_count || 0), 0);
-
-  // Prepare data for Segment Analysis
-  const segmentAnalysis = (segmentosData || []).map(segment => ({
-    segment: segment.nome,
-    percentage: totalLeadsSegmented > 0 ? parseFloat(((segment.leads_count || 0) / totalLeadsSegmented * 100).toFixed(1)) : 0,
-    growth: segment.crescimento || 0,
-    trend: (segment.crescimento || 0) > 0 ? "up" : (segment.crescimento || 0) < 0 ? "down" : "neutral",
-  }));
 
   return (
     <div className="space-y-6">
@@ -194,12 +225,12 @@ const Analises = () => {
               <CardContent>
                 <AreaChart 
                   title="Crescimento por Segmento"
-                  data={[
-                    { date: "Jan", value: 1200, secondary: 980 },
-                    { date: "Fev", value: 1350, secondary: 1020 },
-                    { date: "Mar", value: 1450, secondary: 1100 },
-                    { date: "Abr", value: 1580, secondary: 1180 }
-                  ]}
+                  data={analisesTimeSeriesData || []}
+                  color="#3b82f6"
+                  secondaryColor="#10b981"
+                  valueKey="value"
+                  secondaryKey="secondary_value"
+                  dateKey="date_label"
                 />
               </CardContent>
             </Card>
@@ -242,50 +273,22 @@ const Analises = () => {
 
         <TabsContent value="trends" className="space-y-6">
           <div className="grid gap-6 md:grid-cols-3">
-            <Card className="transition-all duration-200 hover:scale-[1.01]">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  Crescimento Mensal
-                </CardTitle>
-                <TrendingUp className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">+12.5%</div>
-                <p className="text-xs text-muted-foreground">
-                  vs. mês anterior
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="transition-all duration-200 hover:scale-[1.01]">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  Ticket Médio
-                </CardTitle>
-                <DollarSign className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">R$ 385K</div>
-                <p className="text-xs text-muted-foreground">
-                  +8.2% vs. trimestre anterior
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="transition-all duration-200 hover:scale-[1.01]">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  Tempo de Venda
-                </CardTitle>
-                <Calendar className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">28 dias</div>
-                <p className="text-xs text-muted-foreground">
-                  -5 dias vs. média histórica
-                </p>
-              </CardContent>
-            </Card>
+            {mappedAnalisesSummaryMetrics.map((metric, index) => (
+              <Card key={index} className="transition-all duration-200 hover:scale-[1.01]">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">
+                    {metric.title}
+                  </CardTitle>
+                  {metric.icon}
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{metric.value}</div>
+                  <p className="text-xs text-muted-foreground">
+                    {metric.trendValue}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
 
           <Card className="transition-all duration-200 hover:scale-[1.01]">
@@ -297,33 +300,17 @@ const Analises = () => {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-3">
-                <div className="flex items-start gap-3 p-2 rounded-md transition-all duration-200 hover:bg-muted/50">
-                  <Badge variant="secondary">Tendência</Badge>
-                  <div>
-                    <div className="font-medium">Crescimento em apartamentos compactos</div>
-                    <div className="text-sm text-muted-foreground">
-                      Imóveis de 1-2 quartos têm maior procura entre jovens profissionais
+                {(analisesTendenciasMercado || []).map((tendencia) => (
+                  <div key={tendencia.id} className="flex items-start gap-3 p-2 rounded-md transition-all duration-200 hover:bg-muted/50">
+                    <Badge variant="secondary">{tendencia.type}</Badge>
+                    <div>
+                      <div className="font-medium">{tendencia.title}</div>
+                      <div className="text-sm text-muted-foreground">
+                        {tendencia.description}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3 p-2 rounded-md transition-all duration-200 hover:bg-muted/50">
-                  <Badge variant="secondary">Oportunidade</Badge>
-                  <div>
-                    <div className="font-medium">Segmento de investidores em expansão</div>
-                    <div className="text-sm text-muted-foreground">
-                      Crescimento de 15% na procura por imóveis para investimento
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-2 rounded-md transition-all duration-200 hover:bg-muted/50">
-                  <Badge variant="secondary">Alerta</Badge>
-                  <div>
-                    <div className="font-medium">Queda na conversão de leads orgânicos</div>
-                    <div className="text-sm text-muted-foreground">
-                      Necessário revisar estratégia de marketing digital
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </CardContent>
           </Card>

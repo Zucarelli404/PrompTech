@@ -19,7 +19,9 @@ import {
   Loader2
 } from "lucide-react";
 import { useImoveis } from "@/hooks/use-imoveis";
+import { useImoveisSummaryStats } from "@/hooks/use-imoveis-summary-stats"; // Importar o novo hook
 import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco
+import { useMemo } from "react"; // Importar useMemo
 
 export default function Imoveis() {
   const navigate = useNavigate();
@@ -27,27 +29,35 @@ export default function Imoveis() {
   const [filtroStatus, setFiltroStatus] = useState("todos");
   const [busca, setBusca] = useState("");
 
-  const { data: imoveis, isLoading, isError, error } = useImoveis();
+  const { data: imoveis, isLoading: isLoadingImoveis, isError: isErrorImoveis, error: errorImoveis } = useImoveis();
+  const { data: summaryStats, isLoading: isLoadingSummaryStats, isError: isErrorSummaryStats, error: errorSummaryStats } = useImoveisSummaryStats();
 
-  const imoveisFiltrados = imoveis?.filter(imovel => {
-    const correspondeTexto = imovel.titulo.toLowerCase().includes(busca.toLowerCase()) ||
-                            imovel.endereco.toLowerCase().includes(busca.toLowerCase());
-    const correspondeTipo = filtroTipo === "todos" || imovel.tipo === filtroTipo;
-    const correspondeStatus = filtroStatus === "todos" || imovel.status === filtroStatus;
-    
-    return correspondeTexto && correspondeTipo && correspondeStatus;
-  }) || [];
+  const allLoading = isLoadingImoveis || isLoadingSummaryStats;
+  const anyError = isErrorImoveis || isErrorSummaryStats;
+  const errorMessage = errorImoveis?.message || errorSummaryStats?.message || "Ocorreu um erro inesperado ao carregar os imóveis.";
 
+  const imoveisFiltrados = useMemo(() => {
+    return imoveis?.filter(imovel => {
+      const correspondeTexto = imovel.titulo.toLowerCase().includes(busca.toLowerCase()) ||
+                              imovel.endereco.toLowerCase().includes(busca.toLowerCase());
+      const correspondeTipo = filtroTipo === "todos" || imovel.tipo === filtroTipo;
+      const correspondeStatus = filtroStatus === "todos" || imovel.status === filtroStatus;
+      
+      return correspondeTexto && correspondeTipo && correspondeStatus;
+    }) || [];
+  }, [imoveis, busca, filtroTipo, filtroStatus]);
+
+  // Usar os dados do summaryStats ou valores padrão se não carregados
   const estatisticas = {
-    totalImoveis: imoveis?.length || 0,
-    valorTotalPortfolio: imoveis?.filter(i => i.status === 'venda').reduce((acc, i) => acc + i.preco, 0) || 0,
-    receitaMensalAluguel: imoveis?.filter(i => i.status === 'aluguel').reduce((acc, i) => acc + i.preco, 0) || 0,
-    taxaOcupacao: 85.5, // Mocked for now
-    tempoMedioVenda: 42, // Mocked for now
-    rentabilidadeMedia: 0.92 // Mocked for now
+    totalImoveis: summaryStats?.total_imoveis || 0,
+    valorTotalPortfolio: summaryStats?.valor_total_portfolio || 0,
+    receitaMensalAluguel: summaryStats?.receita_mensal_aluguel || 0,
+    taxaOcupacao: summaryStats?.taxa_ocupacao || 0,
+    tempoMedioVenda: summaryStats?.tempo_medio_venda || 0,
+    rentabilidadeMedia: summaryStats?.rentabilidade_media || 0
   };
 
-  if (isLoading) {
+  if (allLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -56,12 +66,12 @@ export default function Imoveis() {
     );
   }
 
-  if (isError) {
+  if (anyError) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <Building2 className="h-12 w-12 text-destructive mb-4" />
         <h2 className="text-2xl font-bold mb-2">Erro ao carregar imóveis</h2>
-        <p className="text-muted-foreground mb-4">{error?.message || "Ocorreu um erro inesperado."}</p>
+        <p className="text-muted-foreground mb-4">{errorMessage}</p>
         <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
       </div>
     );

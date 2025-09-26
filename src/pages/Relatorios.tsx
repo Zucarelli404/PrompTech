@@ -18,22 +18,43 @@ import {
 } from "lucide-react";
 import { useRelatorios } from "@/hooks/use-relatorios"; // Importando o hook useRelatorios
 import { Relatorio } from "@/types/relatorio"; // Importando o tipo Relatorio
+import { useRelatoriosQuickStats } from "@/hooks/use-relatorios-quick-stats"; // Importando o novo hook
+import { useMemo } from "react"; // Importar useMemo
 
 const Relatorios = () => {
-  const { data: relatorios, isLoading, isError, error } = useRelatorios();
+  const { data: relatorios, isLoading: isLoadingRelatorios, isError: isErrorRelatorios, error: errorRelatorios } = useRelatorios();
+  const { data: quickStatsData, isLoading: isLoadingQuickStats, isError: isErrorQuickStats, error: errorQuickStats } = useRelatoriosQuickStats();
+
+  const allLoading = isLoadingRelatorios || isLoadingQuickStats;
+  const anyError = isErrorRelatorios || isErrorQuickStats;
+  const errorMessage = errorRelatorios?.message || errorQuickStats?.message || "Ocorreu um erro inesperado ao carregar os relatórios.";
 
   // Filtrar relatórios para templates e agendados
-  const reportTemplates = relatorios?.filter(r => r.type !== 'Geral' && r.type !== 'Mercado' && r.type !== 'Executivo') || [];
-  const scheduledReports = relatorios?.filter(r => r.type === 'Geral' || r.type === 'Mercado' || r.type === 'Executivo') || [];
+  const reportTemplates = useMemo(() => {
+    return relatorios?.filter(r => r.type !== 'Geral' && r.type !== 'Mercado' && r.type !== 'Executivo') || [];
+  }, [relatorios]);
 
-  const quickReports = [
-    { name: "Vendas Hoje", value: "12", icon: DollarSign, color: "text-green-500" },
-    { name: "Novos Leads", value: "48", icon: Users, color: "text-blue-500" },
-    { name: "Visitas Agendadas", value: "23", icon: Calendar, color: "text-purple-500" },
-    { name: "Imóveis Ativos", value: "156", icon: Building2, color: "text-orange-500" }
-  ];
+  const scheduledReports = useMemo(() => {
+    return relatorios?.filter(r => r.type === 'Geral' || r.type === 'Mercado' || r.type === 'Executivo') || [];
+  }, [relatorios]);
 
-  if (isLoading) {
+  const mappedQuickReports = useMemo(() => {
+    if (!quickStatsData) return [];
+    const iconMap: { [key: string]: React.ElementType } = {
+      DollarSign: DollarSign,
+      Users: Users,
+      Calendar: Calendar,
+      Building2: Building2,
+    };
+    return quickStatsData.map(stat => ({
+      name: stat.name,
+      value: stat.value,
+      icon: iconMap[stat.icon_name || ''] || FileText, // Fallback para FileText
+      color: stat.color,
+    }));
+  }, [quickStatsData]);
+
+  if (allLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -42,12 +63,12 @@ const Relatorios = () => {
     );
   }
 
-  if (isError) {
+  if (anyError) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center text-destructive">
         <FileText className="h-12 w-12 mb-4" />
         <h2 className="text-2xl font-bold mb-2">Erro ao carregar relatórios</h2>
-        <p className="text-muted-foreground mb-4">{error?.message || "Ocorreu um erro inesperado."}</p>
+        <p className="text-muted-foreground mb-4">{errorMessage}</p>
         <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
       </div>
     );
@@ -86,8 +107,8 @@ const Relatorios = () => {
 
       {/* Quick Stats */}
       <div className="grid gap-4 md:grid-cols-4">
-        {quickReports.map((report) => (
-          <Card key={report.name} className="transition-all duration-200 hover:scale-[1.01]">
+        {mappedQuickReports.map((report, index) => (
+          <Card key={index} className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
                 {report.name}
