@@ -1,8 +1,14 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Code, ExternalLink, BookOpen, ChevronRight, Settings, CheckCircle } from "lucide-react"; // Adicionado ChevronRight, Settings, CheckCircle
+import { Code, ExternalLink, BookOpen, ChevronRight, Settings, CheckCircle } from "lucide-react";
 
 export default function ApiPage() {
+  const supabaseProjectId = "kuklwvzchylgjoodktfn"; // Seu ID de projeto Supabase
+
+  const openExternalLink = (url: string) => {
+    window.open(url, "_blank");
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -12,7 +18,10 @@ export default function ApiPage() {
             Gerencie e explore as funcionalidades da API do seu sistema.
           </p>
         </div>
-        <Button className="flex items-center gap-2">
+        <Button 
+          className="flex items-center gap-2"
+          onClick={() => openExternalLink("https://supabase.com/docs/reference/javascript")}
+        >
           <ExternalLink className="h-4 w-4" />
           Documentação da API
         </Button>
@@ -33,7 +42,11 @@ export default function ApiPage() {
             <p className="text-sm text-muted-foreground">
               Explore os recursos para clientes, imóveis, segmentos e muito mais.
             </p>
-            <Button variant="link" className="px-0 mt-2">
+            <Button 
+              variant="link" 
+              className="px-0 mt-2"
+              onClick={() => openExternalLink("https://supabase.com/docs/reference/javascript")}
+            >
               Ver Endpoints <ChevronRight className="h-4 w-4 ml-1" />
             </Button>
           </CardContent>
@@ -53,7 +66,11 @@ export default function ApiPage() {
             <p className="text-sm text-muted-foreground">
               Exemplos de código e melhores práticas para começar rapidamente.
             </p>
-            <Button variant="link" className="px-0 mt-2">
+            <Button 
+              variant="link" 
+              className="px-0 mt-2"
+              onClick={() => openExternalLink("https://supabase.com/docs/guides/client-libraries")}
+            >
               Ler Guia <ChevronRight className="h-4 w-4 ml-1" />
             </Button>
           </CardContent>
@@ -73,7 +90,11 @@ export default function ApiPage() {
             <p className="text-sm text-muted-foreground">
               Crie, revogue e monitore o uso das suas chaves de API.
             </p>
-            <Button variant="link" className="px-0 mt-2">
+            <Button 
+              variant="link" 
+              className="px-0 mt-2"
+              onClick={() => openExternalLink(`https://app.supabase.com/project/${supabaseProjectId}/settings/api`)}
+            >
               Gerenciar Chaves <ChevronRight className="h-4 w-4 ml-1" />
             </Button>
           </CardContent>
@@ -95,7 +116,11 @@ export default function ApiPage() {
             </div>
             <span className="text-sm text-muted-foreground">Última atualização: agora</span>
           </div>
-          <Button variant="link" className="px-0 mt-4">
+          <Button 
+            variant="link" 
+            className="px-0 mt-4"
+            onClick={() => openExternalLink("https://status.supabase.com/")}
+          >
             Ver Status Page <ExternalLink className="h-4 w-4 ml-1" />
           </Button>
         </CardContent>
