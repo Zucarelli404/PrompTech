@@ -11,7 +11,8 @@ import {
   Building2,
   Code,
   LogOut,
-  UserCog, // Novo ícone para gerenciamento de usuários
+  UserCog,
+  ShieldCheck, 
 } from "lucide-react";
 
 import {
@@ -30,6 +31,7 @@ import {
 import { useSession } from "@/context/SessionContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { CompanySwitcher } from "@/components/layout/CompanySwitcher"; // Importando o CompanySwitcher
 
 const navigationItems = [
   {
@@ -187,29 +189,39 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
-              {isSuperadmin && (
-                <>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild tooltip="Gerenciar empresas">
-                      <NavLink to="/companies" className={getNavClass}>
-                        <Building2 className="h-4 w-4" />
-                        <span>Gerenciar Empresas</span>
-                      </NavLink>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild tooltip="Gerenciar usuários">
-                      <NavLink to="/users" className={getNavClass}>
-                        <UserCog className="h-4 w-4" />
-                        <span>Gerenciar Usuários</span>
-                      </NavLink>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </>
-              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {isSuperadmin && (
+          <SidebarGroup>
+            <SidebarGroupLabel className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4" />
+              Administração
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <CompanySwitcher /> {/* Adicionando o CompanySwitcher aqui */}
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Gerenciar empresas">
+                    <NavLink to="/companies" className={getNavClass}>
+                      <Building2 className="h-4 w-4" />
+                      <span>Gerenciar Empresas</span>
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Gerenciar usuários">
+                    <NavLink to="/users" className={getNavClass}>
+                      <UserCog className="h-4 w-4" />
+                      <span>Gerenciar Usuários</span>
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border/50 p-4">
