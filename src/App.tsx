@@ -15,7 +15,8 @@ import Previsoes from "./pages/Previsoes";
 import Analises from "./pages/Analises";
 import Relatorios from "./pages/Relatorios";
 import ApiPage from "./pages/ApiPage";
-import Configuracoes from "./pages/Configuracoes"; // Importando a página de Configuracoes
+import Configuracoes from "./pages/Configuracoes";
+import CompanyManagement from "./pages/CompanyManagement"; // Importando a nova página
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "next-themes";
@@ -153,6 +154,14 @@ const AppContent = () => {
               element={
                 <ProtectedRoute>
                   <Configuracoes />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/companies"
+              element={
+                <ProtectedRoute>
+                  <CompanyManagement />
                 </ProtectedRoute>
               }
             />

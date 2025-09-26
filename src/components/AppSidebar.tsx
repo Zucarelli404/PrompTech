@@ -10,7 +10,7 @@ import {
   TrendingUp,
   Building2,
   Code,
-  LogOut, // Importando o ícone LogOut
+  LogOut,
 } from "lucide-react";
 
 import {
@@ -26,9 +26,9 @@ import {
   SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { useSession } from "@/context/SessionContext"; // Importando useSession
-import { supabase } from "@/integrations/supabase/client"; // Importando supabase para logout
-import { Button } from "@/components/ui/button"; // Importando Button para o logout
+import { useSession } from "@/context/SessionContext";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 
 const navigationItems = [
   {
@@ -101,7 +101,7 @@ const settingsItems = [
 
 export function AppSidebar() {
   const { state } = useSidebar();
-  const { session } = useSession(); // Usando o hook useSession
+  const { session, profile } = useSession(); // Usando o hook useSession para acessar o perfil
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
@@ -116,6 +116,8 @@ export function AppSidebar() {
   if (!session) {
     return null; // Não renderiza o sidebar se não houver sessão
   }
+
+  const isSuperadmin = profile?.role === 'superadmin';
 
   return (
     <Sidebar className="border-r border-border/50 bg-background">
@@ -184,6 +186,16 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
+              {isSuperadmin && ( // Apenas superadmins veem este link
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Gerenciar empresas">
+                    <NavLink to="/companies" className={getNavClass}>
+                      <Building2 className="h-4 w-4" />
+                      <span>Gerenciar Empresas</span>
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
