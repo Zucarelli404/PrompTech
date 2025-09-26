@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, Filter, Download, MessageCircle } from "lucide-react"; // Loader2 e Users removidos
+import { Search, Filter, Download, MessageCircle } from "lucide-react"; 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
