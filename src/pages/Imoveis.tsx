@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"; // Removido CardDescription
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,12 +14,12 @@ import {
   TrendingUp, 
   Eye,
   Heart,
-  Search, // Removido Filter
+  Search,
   DollarSign,
   Loader2
 } from "lucide-react";
 import { useImoveis } from "@/hooks/use-imoveis";
-// import { Imovel } from "@/types/imovel"; // Removido pois o tipo é usado indiretamente pelo hook
+import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco
 
 export default function Imoveis() {
   const navigate = useNavigate();
@@ -45,14 +45,6 @@ export default function Imoveis() {
     taxaOcupacao: 85.5, // Mocked for now
     tempoMedioVenda: 42, // Mocked for now
     rentabilidadeMedia: 0.92 // Mocked for now
-  };
-
-  const formatarPreco = (preco: number) => { // Removido 'status' pois não é usado na função
-    return new Intl.NumberFormat('pt-BR', { 
-      style: 'currency', 
-      currency: 'BRL',
-      minimumFractionDigits: 0
-    }).format(preco);
   };
 
   if (isLoading) {
@@ -107,7 +99,7 @@ export default function Imoveis() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                {formatarPreco(estatisticas.valorTotalPortfolio)}
+                {formatarPreco(estatisticas.valorTotalPortfolio, 'venda')}
               </div>
               <p className="text-xs text-muted-foreground">
                 Portfolio em vendas
@@ -122,7 +114,7 @@ export default function Imoveis() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                {formatarPreco(estatisticas.receitaMensalAluguel)}
+                {formatarPreco(estatisticas.receitaMensalAluguel, 'aluguel')}
               </div>
               <p className="text-xs text-muted-foreground">
                 Receita de aluguéis
@@ -194,7 +186,7 @@ export default function Imoveis() {
       {/* Lista de Imóveis */}
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {imoveisFiltrados.map((imovel) => (
-          <Card key={imovel.id} className="overflow-hidden hover:shadow-lg transition-shadow hover:scale-[1.01]"> {/* Adicionado hover:scale-[1.01] */}
+          <Card key={imovel.id} className="overflow-hidden hover:shadow-lg transition-shadow hover:scale-[1.01]">
             <div className="aspect-video bg-muted relative">
               <img 
                 src={imovel.image_url || "/placeholder.svg"} 
@@ -232,11 +224,10 @@ export default function Imoveis() {
             <CardContent className="space-y-4">
               <div className="flex justify-between items-center">
                 <div className="text-2xl font-bold text-primary">
-                  {formatarPreco(imovel.preco)}
-                  {imovel.status === 'aluguel' && <span className="text-sm font-normal">/mês</span>}
+                  {formatarPreco(imovel.preco, imovel.status)}
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  {formatarPreco(imovel.valor_m2)}/m²
+                  {formatarPreco(imovel.valor_m2, imovel.status)}/m²
                 </div>
               </div>
 
@@ -283,9 +274,9 @@ export default function Imoveis() {
               {(imovel.condominio > 0 || imovel.iptu > 0) && (
                 <div className="text-xs text-muted-foreground border-t pt-2">
                   {imovel.condominio > 0 && (
-                    <div>Condomínio: {formatarPreco(imovel.condominio)}</div>
+                    <div>Condomínio: {formatarPreco(imovel.condominio, 'aluguel')}</div>
                   )}
-                  <div>IPTU: {formatarPreco(imovel.iptu)}</div>
+                  <div>IPTU: {formatarPreco(imovel.iptu, 'aluguel')}</div>
                 </div>
               )}
 

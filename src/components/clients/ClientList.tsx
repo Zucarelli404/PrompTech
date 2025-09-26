@@ -12,8 +12,11 @@ import {
   Home,
   Clock,
   Star,
-  Users
+  Users,
+  Loader2
 } from "lucide-react";
+import { useClientes } from "@/hooks/use-clientes";
+import { Cliente } from "@/types/cliente";
 
 interface ClientListProps {
   searchTerm: string;
@@ -27,105 +30,6 @@ interface ClientListProps {
   };
 }
 
-// Mock data for clients
-const mockClients = [
-  {
-    id: 1,
-    nome: "Ana Silva",
-    email: "ana.silva@email.com",
-    telefone: "(11) 99999-1234",
-    cidade: "São Paulo",
-    bairro: "Vila Madalena",
-    status: "qualificado",
-    tipologia: "2-quartos",
-    faixaRenda: "10k-20k",
-    origem: "meta",
-    timeframe: "3-meses",
-    parcela: "R$ 3.500",
-    entrada: "R$ 50.000",
-    score: 85,
-    ultimoContato: "2024-01-15",
-    visitas: 2,
-    propensao: "alta",
-  },
-  {
-    id: 2,
-    nome: "Carlos Santos",
-    email: "carlos@email.com",
-    telefone: "(11) 98888-5678",
-    cidade: "São Paulo",
-    bairro: "Pinheiros",
-    status: "visita",
-    tipologia: "3-quartos",
-    faixaRenda: "20k-50k",
-    origem: "google",
-    timeframe: "imediato",
-    parcela: "R$ 5.200",
-    entrada: "R$ 80.000",
-    score: 92,
-    ultimoContato: "2024-01-16",
-    visitas: 1,
-    propensao: "muito-alta",
-  },
-  {
-    id: 3,
-    nome: "Mariana Costa",
-    email: "mariana.costa@email.com",
-    telefone: "(11) 97777-9012",
-    cidade: "São Paulo",
-    bairro: "Moema",
-    status: "proposta",
-    tipologia: "1-quarto",
-    faixaRenda: "5k-10k",
-    origem: "instagram",
-    timeframe: "6-meses",
-    parcela: "R$ 2.800",
-    entrada: "R$ 35.000",
-    score: 78,
-    ultimoContato: "2024-01-14",
-    visitas: 3,
-    propensao: "media",
-  },
-  {
-    id: 4,
-    nome: "Roberto Lima",
-    email: "roberto.lima@email.com",
-    telefone: "(11) 96666-3456",
-    cidade: "Rio de Janeiro",
-    bairro: "Copacabana",
-    status: "novo",
-    tipologia: "studio",
-    faixaRenda: "ate-5k",
-    origem: "olx",
-    timeframe: "mais-6",
-    parcela: "R$ 1.800",
-    entrada: "R$ 25.000",
-    score: 65,
-    ultimoContato: "2024-01-16",
-    visitas: 0,
-    propensao: "baixa",
-  },
-  {
-    id: 5,
-    nome: "Julia Oliveira",
-    email: "julia@email.com",
-    telefone: "(11) 95555-7890",
-    cidade: "São Paulo",
-    bairro: "Itaim Bibi",
-    status: "ganho",
-    tipologia: "cobertura",
-    faixaRenda: "acima-50k",
-    origem: "indicacao",
-    timeframe: "imediato",
-    parcela: "R$ 12.000",
-    entrada: "R$ 200.000",
-    score: 98,
-    ultimoContato: "2024-01-10",
-    visitas: 4,
-    propensao: "convertido",
-  },
-];
-
 const statusColors = {
   novo: "bg-blue-500/10 text-blue-700 border-blue-200",
   qualificado: "bg-green-500/10 text-green-700 border-green-200",
@@ -133,6 +37,9 @@ const statusColors = {
   proposta: "bg-purple-500/10 text-purple-700 border-purple-200",
   ganho: "bg-emerald-500/10 text-emerald-700 border-emerald-200",
   perdido: "bg-red-500/10 text-red-700 border-red-200",
+  lead_quente: "bg-yellow-500/10 text-yellow-700 border-yellow-200",
+  lead_morno: "bg-indigo-500/10 text-indigo-700 border-indigo-200",
+  cliente: "bg-blue-500/10 text-blue-700 border-blue-200",
 };
 
 const propensaoColors = {
@@ -144,54 +51,89 @@ const propensaoColors = {
 };
 
 export function ClientList({ searchTerm, filters }: ClientListProps) {
-  // const [expandedClient, setExpandedClient] = useState<number | null>(null); // Removido pois não é utilizado
+  const { data: clients, isLoading, isError, error } = useClientes();
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[200px]">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando clientes...</p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[200px] text-center text-destructive">
+        <Users className="h-12 w-12 mb-4" />
+        <h3 className="text-lg font-semibold mb-2">Erro ao carregar clientes</h3>
+        <p className="text-muted-foreground">{error?.message || "Ocorreu um erro inesperado."}</p>
+      </div>
+    );
+  }
 
   // Filter clients based on search term and filters
-  const filteredClients = mockClients.filter((client) => {
+  const filteredClients: Cliente[] = clients?.filter((client) => {
     const matchesSearch = 
       client.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
       client.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      client.telefone.includes(searchTerm);
+      (client.telefone && client.telefone.includes(searchTerm));
 
     const matchesFilters = 
       (filters.status === "all" || client.status === filters.status) &&
-      (filters.cidade === "all" || client.cidade.toLowerCase().replace(" ", "-") === filters.cidade) &&
+      (filters.cidade === "all" || (client.cidade && client.cidade.toLowerCase().replace(" ", "-") === filters.cidade)) &&
       (filters.tipologia === "all" || client.tipologia === filters.tipologia) &&
-      (filters.faixaRenda === "all" || client.faixaRenda === filters.faixaRenda) &&
+      (filters.faixaRenda === "all" || client.faixa_renda === filters.faixaRenda) &&
       (filters.origem === "all" || client.origem === filters.origem) &&
       (filters.timeframe === "all" || client.timeframe === filters.timeframe);
 
     return matchesSearch && matchesFilters;
-  });
+  }) || [];
 
-  const handleWhatsAppClick = (telefone: string, nome: string) => {
+  const handleWhatsAppClick = (telefone: string | undefined, nome: string) => {
+    if (!telefone) return;
     const cleanPhone = telefone.replace(/\D/g, "");
     const message = `Olá ${nome}! Entrando em contato sobre sua busca por imóveis. Como posso ajudar?`;
     const whatsappUrl = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 
-  const getStatusLabel = (status: string) => {
-    const labels = {
+  const getStatusLabel = (status: string | undefined) => {
+    if (!status) return "-";
+    const labels: { [key: string]: string } = {
       novo: "Novo",
       qualificado: "Qualificado",
       visita: "Visita Agendada",
       proposta: "Proposta Enviada",
       ganho: "Ganho",
       perdido: "Perdido",
+      lead_quente: "Lead Quente",
+      lead_morno: "Lead Morno",
+      cliente: "Cliente",
     };
-    return labels[status as keyof typeof labels] || status;
+    return labels[status] || status;
   };
 
-  const getPropensaoLabel = (propensao: string) => {
-    const labels = {
+  const getPropensaoLabel = (propensao: string | undefined) => {
+    if (!propensao) return "-";
+    const labels: { [key: string]: string } = {
       "muito-alta": "Muito Alta",
       alta: "Alta",
       media: "Média",
       baixa: "Baixa",
       convertido: "Convertido",
     };
-    return labels[propensao as keyof typeof labels] || propensao;
+    return labels[propensao] || propensao;
+  };
+
+  const formatCurrency = (value: number | undefined) => {
+    if (value === undefined || value === null) return "-";
+    return new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(value);
   };
 
   return (
@@ -223,65 +165,89 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                           {client.nome}
                         </h3>
                         <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
-                          <span className="flex items-center gap-1">
-                            <Mail className="h-3 w-3" />
-                            {client.email}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Phone className="h-3 w-3" />
-                            {client.telefone}
-                          </span>
+                          {client.email && (
+                            <span className="flex items-center gap-1">
+                              <Mail className="h-3 w-3" />
+                              {client.email}
+                            </span>
+                          )}
+                          {client.telefone && (
+                            <span className="flex items-center gap-1">
+                              <Phone className="h-3 w-3" />
+                              {client.telefone}
+                            </span>
+                          )}
                         </div>
                       </div>
                       
                       <div className="flex items-center gap-2">
-                        <Badge className={statusColors[client.status as keyof typeof statusColors]}>
-                          {getStatusLabel(client.status)}
-                        </Badge>
-                        <div className="flex items-center gap-1 text-sm">
-                          <Star className="h-3 w-3 text-yellow-500" />
-                          <span className="font-medium">{client.score}</span>
-                        </div>
+                        {client.status && (
+                          <Badge className={statusColors[client.status as keyof typeof statusColors]}>
+                            {getStatusLabel(client.status)}
+                          </Badge>
+                        )}
+                        {client.score !== undefined && (
+                          <div className="flex items-center gap-1 text-sm">
+                            <Star className="h-3 w-3 text-yellow-500" />
+                            <span className="font-medium">{client.score}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
 
                     {/* Details Grid */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                      <div className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-muted-foreground" />
-                        <span>{client.bairro}, {client.cidade}</span>
-                      </div>
+                      {(client.bairro || client.cidade) && (
+                        <div className="flex items-center gap-2">
+                          <MapPin className="h-4 w-4 text-muted-foreground" />
+                          <span>{client.bairro}{client.bairro && client.cidade && ", "}{client.cidade}</span>
+                        </div>
+                      )}
                       
-                      <div className="flex items-center gap-2">
-                        <Home className="h-4 w-4 text-muted-foreground" />
-                        <span>{client.tipologia.replace("-", " ")}</span>
-                      </div>
+                      {client.tipologia && (
+                        <div className="flex items-center gap-2">
+                          <Home className="h-4 w-4 text-muted-foreground" />
+                          <span>{client.tipologia.replace("-", " ")}</span>
+                        </div>
+                      )}
                       
-                      <div className="flex items-center gap-2">
-                        <DollarSign className="h-4 w-4 text-muted-foreground" />
-                        <span>{client.parcela}/mês</span>
-                      </div>
+                      {client.parcela_estimada !== undefined && (
+                        <div className="flex items-center gap-2">
+                          <DollarSign className="h-4 w-4 text-muted-foreground" />
+                          <span>{formatCurrency(client.parcela_estimada)}/mês</span>
+                        </div>
+                      )}
                       
-                      <div className="flex items-center gap-2">
-                        <Clock className="h-4 w-4 text-muted-foreground" />
-                        <span>Última: {new Date(client.ultimoContato).toLocaleDateString()}</span>
-                      </div>
+                      {client.ultimo_contato && (
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-4 w-4 text-muted-foreground" />
+                          <span>Última: {new Date(client.ultimo_contato).toLocaleDateString()}</span>
+                        </div>
+                      )}
                     </div>
 
                     {/* Metrics Row */}
                     <div className="flex items-center gap-6 text-sm">
-                      <span className="text-muted-foreground">
-                        <strong>{client.visitas}</strong> visita{client.visitas !== 1 ? "s" : ""}
-                      </span>
-                      <span className="text-muted-foreground">
-                        Entrada: <strong>{client.entrada}</strong>
-                      </span>
-                      <span className="text-muted-foreground">
-                        Canal: <strong className="capitalize">{client.origem}</strong>
-                      </span>
-                      <span className={`font-medium ${propensaoColors[client.propensao as keyof typeof propensaoColors]}`}>
-                        Propensão: {getPropensaoLabel(client.propensao)}
-                      </span>
+                      {client.visitas_agendadas !== undefined && (
+                        <span className="text-muted-foreground">
+                          <strong>{client.visitas_agendadas}</strong> visita{client.visitas_agendadas !== 1 ? "s" : ""}
+                        </span>
+                      )}
+                      {client.entrada_estimada !== undefined && (
+                        <span className="text-muted-foreground">
+                          Entrada: <strong>{formatCurrency(client.entrada_estimada)}</strong>
+                        </span>
+                      )}
+                      {client.origem && (
+                        <span className="text-muted-foreground">
+                          Canal: <strong className="capitalize">{client.origem}</strong>
+                        </span>
+                      )}
+                      {client.propensao && (
+                        <span className={`font-medium ${propensaoColors[client.propensao as keyof typeof propensaoColors]}`}>
+                          Propensão: {getPropensaoLabel(client.propensao)}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>

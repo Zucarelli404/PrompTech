@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Search, Filter, Download, MessageCircle } from "lucide-react";
+import { Search, Filter, Download, MessageCircle } from "lucide-react"; // Loader2 e Users removidos
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader } from "@/components/ui/card"; // Removido CardTitle
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ClientFilters } from "@/components/clients/ClientFilters";
 import { ClientList } from "@/components/clients/ClientList";
+// import { useClientes } from "@/hooks/use-clientes"; // Removido: ClientList já busca os dados
 
 export default function Clientes() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -18,6 +19,9 @@ export default function Clientes() {
     origem: "all",
     timeframe: "all",
   });
+
+  // Removido: ClientList agora é responsável por buscar e filtrar seus próprios dados
+  // const { data: clients, isLoading, isError, error } = useClientes(); 
 
   const handleFilterChange = (key: string, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
@@ -38,6 +42,11 @@ export default function Clientes() {
   const activeFiltersCount = Object.values(filters).filter(
     (value) => value !== "all"
   ).length;
+
+  // isLoading, isError e error agora são gerenciados dentro de ClientList
+  // Para a página Clientes, podemos simular um estado de carregamento/erro se necessário,
+  // mas para a lista, o ClientList já cuida disso.
+  // Por enquanto, vamos assumir que ClientList gerencia seu próprio estado.
 
   return (
     <div className="space-y-6">
@@ -106,6 +115,7 @@ export default function Clientes() {
       </Card>
 
       {/* Client List */}
+      {/* ClientList agora gerencia seu próprio estado de carregamento/erro */}
       <ClientList searchTerm={searchTerm} filters={filters} />
     </div>
   );

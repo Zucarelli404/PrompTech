@@ -3,34 +3,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Users, Phone, Mail, Star, TrendingUp } from "lucide-react";
+import { Cliente } from "@/types/cliente"; // Importar o tipo Cliente
+import { Imovel } from "@/types/imovel"; // Importar o tipo Imovel
 
-interface Client {
-  id: number;
-  nome: string;
-  email: string;
-  telefone: string;
-  status: string;
-  score: number;
-  ultimoContato: string;
-  tipoInteresse: string;
-  orcamento: { min: number; max: number };
-  preferencias: {
-    tipo: string[];
-    bairros: string[];
-    quartos: { min: number; max: number };
-    area: { min: number; max: number };
-  };
-  perfil: string;
-  avatar: string;
-  compatibilidade: number;
+interface ClientWithCompatibility extends Cliente {
+  compatibilidade?: number;
 }
 
 interface ImovelCompatibleClientsProps {
-  clientesCompativeis: Client[];
+  clientesCompativeis: ClientWithCompatibility[];
 }
 
 export function ImovelCompatibleClients({ clientesCompativeis }: ImovelCompatibleClientsProps) {
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status: string | undefined) => {
+    if (!status) return "bg-muted text-muted-foreground";
     switch (status) {
       case "cliente":
         return "bg-success text-success-foreground";
@@ -43,7 +29,8 @@ export function ImovelCompatibleClients({ clientesCompativeis }: ImovelCompatibl
     }
   };
 
-  const getCompatibilidadeColor = (score: number) => {
+  const getCompatibilidadeColor = (score: number | undefined) => {
+    if (score === undefined) return "text-muted-foreground";
     if (score >= 80) return "text-success";
     if (score >= 60) return "text-warning";
     return "text-primary";
@@ -84,7 +71,7 @@ export function ImovelCompatibleClients({ clientesCompativeis }: ImovelCompatibl
               <div key={cliente.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50 transition-colors">
                 <div className="flex items-center gap-4">
                   <Avatar>
-                    <AvatarImage src={cliente.avatar} alt={cliente.nome} />
+                    <AvatarImage src={cliente.avatar_url || "/placeholder.svg"} alt={cliente.nome} />
                     <AvatarFallback>
                       {cliente.nome.split(' ').map(n => n[0]).join('')}
                     </AvatarFallback>
@@ -99,22 +86,28 @@ export function ImovelCompatibleClients({ clientesCompativeis }: ImovelCompatibl
                     </div>
                     <p className="text-sm text-muted-foreground">{cliente.perfil}</p>
                     <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                      <span className="flex items-center gap-1">
-                        <Phone className="h-3 w-3" />
-                        {cliente.telefone}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Mail className="h-3 w-3" />
-                        {cliente.email}
-                      </span>
+                      {cliente.telefone && (
+                        <span className="flex items-center gap-1">
+                          <Phone className="h-3 w-3" />
+                          {cliente.telefone}
+                        </span>
+                      )}
+                      {cliente.email && (
+                        <span className="flex items-center gap-1">
+                          <Mail className="h-3 w-3" />
+                          {cliente.email}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
                 <div className="text-right space-y-2">
-                  <div className="flex items-center gap-2">
-                    <Star className="h-4 w-4 text-warning" />
-                    <span className="text-sm font-medium">Score: {cliente.score}</span>
-                  </div>
+                  {cliente.score !== undefined && (
+                    <div className="flex items-center gap-2">
+                      <Star className="h-4 w-4 text-warning" />
+                      <span className="text-sm font-medium">Score: {cliente.score}</span>
+                    </div>
+                  )}
                   <div className={`text-lg font-bold ${getCompatibilidadeColor(cliente.compatibilidade)}`}>
                     {cliente.compatibilidade}% compatível
                   </div>
