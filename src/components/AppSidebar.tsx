@@ -11,6 +11,7 @@ import {
   Building2,
   Code,
   LogOut,
+  UserCog, // Novo ícone para gerenciamento de usuários
 } from "lucide-react";
 
 import {
@@ -101,7 +102,7 @@ const settingsItems = [
 
 export function AppSidebar() {
   const { state } = useSidebar();
-  const { session, profile } = useSession(); // Usando o hook useSession para acessar o perfil
+  const { session, profile } = useSession();
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
@@ -186,15 +187,25 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
-              {isSuperadmin && ( // Apenas superadmins veem este link
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Gerenciar empresas">
-                    <NavLink to="/companies" className={getNavClass}>
-                      <Building2 className="h-4 w-4" />
-                      <span>Gerenciar Empresas</span>
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+              {isSuperadmin && (
+                <>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild tooltip="Gerenciar empresas">
+                      <NavLink to="/companies" className={getNavClass}>
+                        <Building2 className="h-4 w-4" />
+                        <span>Gerenciar Empresas</span>
+                      </NavLink>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild tooltip="Gerenciar usuários">
+                      <NavLink to="/users" className={getNavClass}>
+                        <UserCog className="h-4 w-4" />
+                        <span>Gerenciar Usuários</span>
+                      </NavLink>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </>
               )}
             </SidebarMenu>
           </SidebarGroupContent>
