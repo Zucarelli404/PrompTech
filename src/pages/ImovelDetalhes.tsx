@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Loader2, Building2 } from "lucide-react"; // Building2 para estados de erro
-import { Button } from "@/components/ui/button"; // Button para estados de erro
+import { Loader2, Building2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useImovel } from "@/hooks/use-imoveis";
-import { ImovelHeader } from "@/components/imovel-detalhes/ImovelHeader";
+import { ImovelHeader } from "@/components/imovel-detalhes/ImovelHeader"; // Importação corrigida
 import { ImovelMainInfo } from "@/components/imoveis/ImovelMainInfo";
-import { ImovelStatsCard } from "@/components/imovel-detalhes/ImovelStatsCard";
+import { ImovelStatsCard } from "@/components/imovel-detalhes/ImovelStatsCard"; // Importação corrigida
 import { ImovelDetailsTab } from "@/components/imoveis/ImovelDetailsTab";
 import { ImovelCompatibleClientsTab } from "@/components/imoveis/ImovelCompatibleClientsTab";
 import { ImovelFinancingTab } from "@/components/imoveis/ImovelFinancingTab";
