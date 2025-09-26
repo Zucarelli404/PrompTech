@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Imovel } from "@/types/imovel";
-// import { TrendingUp } from "lucide-react"; // Removido pois não é utilizado
 
 interface ImovelStatsCardProps {
   imovel: Imovel;

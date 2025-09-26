@@ -1,4 +1,4 @@
-import { useState } from "react"; // Adicionado import de useState
+import { useState } from "react";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,13 +12,11 @@ import {
   Filter,
   Plus,
   ChevronRight
-} from "lucide-react"; // Removido MapPin, DollarSign, Calendar
+} from "lucide-react";
+import { cn } from "@/lib/utils"; // Importando cn para combinar classes
 
 export default function Segmentacao() {
-  const [segmentoAtivo, setSegmentoAtivo] = useState("todos"); // 'segmentoAtivo' é usado no onClick
-
-  // Adicionado um console.log para 'ler' a variável e evitar o erro TS6133
-  console.log("Segmento Ativo:", segmentoAtivo);
+  const [segmentoAtivo, setSegmentoAtivo] = useState("todos");
 
   const metricas = [
     {
@@ -198,7 +196,10 @@ export default function Segmentacao() {
               {segmentos.map((segmento) => (
                 <div 
                   key={segmento.id}
-                  className="flex items-center justify-between p-4 rounded-lg border hover:bg-muted/50 transition-colors cursor-pointer transition-all duration-200 hover:shadow-md"
+                  className={cn(
+                    "flex items-center justify-between p-4 rounded-lg border hover:bg-muted/50 transition-colors cursor-pointer transition-all duration-200 hover:shadow-md",
+                    segmentoAtivo === segmento.id && "bg-accent border-primary" // Destaca o segmento ativo
+                  )}
                   onClick={() => setSegmentoAtivo(segmento.id)}
                 >
                   <div className="flex items-center gap-4">

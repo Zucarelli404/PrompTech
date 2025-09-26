@@ -3,10 +3,10 @@ import { ArrowLeft, Share2, Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 interface ImovelHeaderProps {
-  // imovelId: string; // Removido pois não é utilizado
+  // title: string; // Not directly used in this header, but good to have for context if needed
 }
 
-export function ImovelHeader({ /* imovelId */ }: ImovelHeaderProps) {
+export function ImovelHeader({}: ImovelHeaderProps) {
   const navigate = useNavigate();
 
   return (
