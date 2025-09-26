@@ -3,6 +3,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   User,
   Building2,
@@ -11,7 +13,8 @@ import {
   Mail,
   Edit,
   XCircle,
-  CheckCircle
+  CheckCircle,
+  Plus,
 } from "lucide-react";
 import { useSession } from "@/context/SessionContext";
 import { useProfiles } from "@/hooks/use-profiles";
@@ -20,6 +23,37 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { Profile } from "@/types/profile";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+
+// Schema de validação para o novo usuário
+const newUserSchema = z.object({
+  first_name: z.string().min(1, "Primeiro nome é obrigatório"),
+  last_name: z.string().min(1, "Sobrenome é obrigatório"),
+  email: z.string().email("Email inválido"),
+  password: z.string().min(6, "A senha deve ter no mínimo 6 caracteres"),
+  role: z.enum(["user", "admin", "superadmin"], {
+    required_error: "O papel é obrigatório",
+  }),
+  company_id: z.string().optional().nullable(),
+});
 
 export default function UserManagement() {
   const { profile: currentUserProfile, isLoading: isLoadingSession } = useSession();
@@ -31,11 +65,24 @@ export default function UserManagement() {
   const [selectedRole, setSelectedRole] = useState<Profile['role'] | undefined>(undefined);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | undefined>(undefined);
   const [isSaving, setIsSaving] = useState(false);
+  const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false); // Estado para o modal de adicionar usuário
 
   const isSuperadmin = currentUserProfile?.role === 'superadmin';
   const isLoading = isLoadingSession || isLoadingUsers || isLoadingCompanies;
   const anyError = isErrorUsers || isErrorCompanies;
   const errorMessage = errorUsers?.message || errorCompanies?.message || "Ocorreu um erro inesperado.";
+
+  const form = useForm<z.infer<typeof newUserSchema>>({
+    resolver: zodResolver(newUserSchema),
+    defaultValues: {
+      first_name: "",
+      last_name: "",
+      email: "",
+      password: "",
+      role: "user",
+      company_id: isSuperadmin ? undefined : currentUserProfile?.company_id, // Default para a empresa do admin, se não for superadmin
+    },
+  });
 
   useEffect(() => {
     if (editingUser) {
@@ -43,6 +90,15 @@ export default function UserManagement() {
       setSelectedCompanyId(editingUser.company_id);
     }
   }, [editingUser]);
+
+  useEffect(() => {
+    // Reset company_id default value when currentUserProfile changes for non-superadmins
+    if (!isSuperadmin && currentUserProfile?.company_id) {
+      form.setValue("company_id", currentUserProfile.company_id);
+    } else if (isSuperadmin) {
+      form.setValue("company_id", undefined);
+    }
+  }, [currentUserProfile, isSuperadmin, form]);
 
   const handleEditClick = (userProfile: Profile) => {
     setEditingUser(userProfile);
@@ -61,9 +117,9 @@ export default function UserManagement() {
     try {
       const { error } = await supabase
         .from("profiles")
-        .update({ 
-          role: selectedRole, 
-          company_id: selectedCompanyId === "null" ? null : selectedCompanyId 
+        .update({
+          role: selectedRole,
+          company_id: selectedCompanyId === "null" ? null : selectedCompanyId
         })
         .eq("id", editingUser.id);
 
@@ -81,6 +137,39 @@ export default function UserManagement() {
     }
   };
 
+  const onSubmitNewUser = async (values: z.infer<typeof newUserSchema>) => {
+    setIsSaving(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('create-user', {
+        body: JSON.stringify({
+          email: values.email,
+          password: values.password,
+          first_name: values.first_name,
+          last_name: values.last_name,
+          role: values.role,
+          company_id: values.company_id,
+        }),
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      if (data.error) {
+        throw new Error(data.error);
+      }
+
+      toast.success("Novo usuário criado com sucesso!");
+      queryClient.invalidateQueries({ queryKey: ['profiles'] });
+      setIsAddUserDialogOpen(false);
+      form.reset();
+    } catch (error: any) {
+      toast.error(`Erro ao criar usuário: ${error.message}`);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
@@ -90,13 +179,13 @@ export default function UserManagement() {
     );
   }
 
-  if (!isSuperadmin) {
+  if (!isSuperadmin && currentUserProfile?.role !== 'admin') { // Admins também podem gerenciar usuários da sua empresa
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <AlertTriangle className="h-12 w-12 text-destructive mb-4" />
         <h2 className="text-2xl font-bold mb-2">Acesso Negado</h2>
         <p className="text-muted-foreground mb-4">
-          Você não tem permissão para acessar esta página. Apenas superadministradores podem gerenciar usuários.
+          Você não tem permissão para acessar esta página. Apenas administradores e superadministradores podem gerenciar usuários.
         </p>
       </div>
     );
@@ -113,6 +202,11 @@ export default function UserManagement() {
     );
   }
 
+  // Filter users based on current user's company_id if not superadmin
+  const filteredUsers = isSuperadmin
+    ? users
+    : users?.filter(user => user.company_id === currentUserProfile?.company_id);
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -122,6 +216,10 @@ export default function UserManagement() {
             Visualize e gerencie os perfis de todos os usuários do sistema.
           </p>
         </div>
+        <Button onClick={() => setIsAddUserDialogOpen(true)} className="flex items-center gap-2">
+          <Plus className="h-4 w-4" />
+          Adicionar Novo Usuário
+        </Button>
       </div>
 
       <Card className="transition-all duration-200 hover:scale-[1.005]">
@@ -135,9 +233,9 @@ export default function UserManagement() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {users && users.length > 0 ? (
+          {filteredUsers && filteredUsers.length > 0 ? (
             <div className="space-y-4">
-              {users.map((userProfile) => (
+              {filteredUsers.map((userProfile) => (
                 <div key={userProfile.id} className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors">
                   <div className="flex items-center gap-4 flex-1">
                     <Avatar className="h-10 w-10">
@@ -171,22 +269,24 @@ export default function UserManagement() {
                           <SelectContent>
                             <SelectItem value="user">Usuário</SelectItem>
                             <SelectItem value="admin">Administrador</SelectItem>
-                            <SelectItem value="superadmin">Superadministrador</SelectItem>
+                            {isSuperadmin && <SelectItem value="superadmin">Superadministrador</SelectItem>}
                           </SelectContent>
                         </Select>
-                        <Select value={selectedCompanyId || "null"} onValueChange={(value) => setSelectedCompanyId(value)}>
-                          <SelectTrigger className="w-[180px]">
-                            <SelectValue placeholder="Selecionar Empresa" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="null">Nenhuma Empresa</SelectItem>
-                            {(companies || []).map(companyItem => (
-                              <SelectItem key={companyItem.id} value={companyItem.id}>
-                                {companyItem.name}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
+                        {isSuperadmin && (
+                          <Select value={selectedCompanyId || "null"} onValueChange={(value) => setSelectedCompanyId(value)}>
+                            <SelectTrigger className="w-[180px]">
+                              <SelectValue placeholder="Selecionar Empresa" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="null">Nenhuma Empresa</SelectItem>
+                              {(companies || []).map(companyItem => (
+                                <SelectItem key={companyItem.id} value={companyItem.id}>
+                                  {companyItem.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        )}
                         <Button size="sm" onClick={handleSaveUser} disabled={isSaving}>
                           {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle className="h-4 w-4" />}
                           <span className="ml-2">Salvar</span>
@@ -217,6 +317,136 @@ export default function UserManagement() {
           )}
         </CardContent>
       </Card>
+
+      {/* Dialog para Adicionar Novo Usuário */}
+      <Dialog open={isAddUserDialogOpen} onOpenChange={setIsAddUserDialogOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Adicionar Novo Usuário</DialogTitle>
+            <DialogDescription>
+              Preencha os detalhes para criar uma nova conta de usuário.
+            </DialogDescription>
+          </DialogHeader>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmitNewUser)} className="grid gap-4 py-4">
+              <FormField
+                control={form.control}
+                name="first_name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Primeiro Nome</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Primeiro Nome" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="last_name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Sobrenome</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Sobrenome" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input type="email" placeholder="email@exemplo.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Senha Temporária</FormLabel>
+                    <FormControl>
+                      <Input type="password" placeholder="********" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="role"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Papel</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Selecionar Papel" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="user">Usuário</SelectItem>
+                        <SelectItem value="admin">Administrador</SelectItem>
+                        {isSuperadmin && <SelectItem value="superadmin">Superadministrador</SelectItem>}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              {(isSuperadmin || currentUserProfile?.role === 'admin') && (
+                <FormField
+                  control={form.control}
+                  name="company_id"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Empresa</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value || "null"}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecionar Empresa" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="null">Nenhuma Empresa</SelectItem>
+                          {(companies || []).map(companyItem => (
+                            <SelectItem key={companyItem.id} value={companyItem.id}>
+                              {companyItem.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setIsAddUserDialogOpen(false)}>
+                  Cancelar
+                </Button>
+                <Button type="submit" disabled={isSaving}>
+                  {isSaving ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
+                    <Plus className="h-4 w-4 mr-2" />
+                  )}
+                  Criar Usuário
+                </Button>
+              </DialogFooter>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
