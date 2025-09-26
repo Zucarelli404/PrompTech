@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react"; // Importar useRef
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,25 +20,26 @@ import {
 import { useSession } from "@/context/SessionContext";
 import { useCompany } from "@/hooks/use-company";
 import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner"; // Usando sonner para notificações
-import { useQueryClient } from "@tanstack/react-query"; // Importar useQueryClient
+import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import { useTheme } from "next-themes"; // Importar useTheme
 
 export default function Configuracoes() {
   const { user, profile, isLoading: isLoadingSession } = useSession();
   const { data: company, isLoading: isLoadingCompany } = useCompany();
-  const queryClient = useQueryClient(); // Inicializar queryClient
+  const queryClient = useQueryClient();
+  const { theme, setTheme } = useTheme(); // Usar o hook useTheme
 
   const [firstName, setFirstName] = useState(profile?.first_name || "");
   const [lastName, setLastName] = useState(profile?.last_name || "");
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || "");
   const [companyName, setCompanyName] = useState(company?.name || "");
-  const [theme, setTheme] = useState("dark"); // Assumindo tema dark como padrão
   const [language, setLanguage] = useState("pt-BR");
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [inAppNotifications, setInAppNotifications] = useState(true);
-  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false); // Estado para upload de avatar
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
 
-  const fileInputRef = useRef<HTMLInputElement>(null); // Referência para o input de arquivo
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Atualiza os estados locais quando o perfil ou a empresa são carregados/alterados
   useEffect(() => {
@@ -68,7 +69,7 @@ export default function Configuracoes() {
       toast.error(`Erro ao atualizar perfil: ${error.message}`);
     } else {
       toast.success("Perfil atualizado com sucesso!");
-      queryClient.invalidateQueries({ queryKey: ['profile', user.id] }); // Invalidate query para rebuscar o perfil atualizado
+      queryClient.invalidateQueries({ queryKey: ['profile', user.id] });
     }
   };
 
@@ -86,7 +87,7 @@ export default function Configuracoes() {
       toast.error(`Erro ao atualizar empresa: ${error.message}`);
     } else {
       toast.success("Nome da empresa atualizado com sucesso!");
-      queryClient.invalidateQueries({ queryKey: ['company', company.id] }); // Invalidate query para rebuscar a empresa atualizada
+      queryClient.invalidateQueries({ queryKey: ['company', company.id] });
     }
   };
 
@@ -109,26 +110,23 @@ export default function Configuracoes() {
     const filePath = `${fileName}`;
 
     try {
-      // Upload da imagem para o Supabase Storage
       const { error: uploadError } = await supabase.storage
         .from('avatars')
         .upload(filePath, file, {
           cacheControl: '3600',
-          upsert: true, // Sobrescreve se o arquivo já existir
+          upsert: true,
         });
 
       if (uploadError) {
         throw uploadError;
       }
 
-      // Obtém a URL pública da imagem
       const { data: publicUrlData } = supabase.storage
         .from('avatars')
         .getPublicUrl(filePath);
       
       const newAvatarUrl = publicUrlData.publicUrl;
 
-      // Atualiza a URL do avatar no perfil do usuário
       const { error: updateProfileError } = await supabase
         .from('profiles')
         .update({ avatar_url: newAvatarUrl })
@@ -140,7 +138,7 @@ export default function Configuracoes() {
 
       setAvatarUrl(newAvatarUrl);
       toast.success("Avatar atualizado com sucesso!");
-      queryClient.invalidateQueries({ queryKey: ['profile', user.id] }); // Invalidate query para rebuscar o perfil atualizado
+      queryClient.invalidateQueries({ queryKey: ['profile', user.id] });
 
     } catch (error: any) {
       toast.error(`Erro ao fazer upload do avatar: ${error.message}`);
@@ -256,7 +254,7 @@ export default function Configuracoes() {
                 id="companyName"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                disabled={profile?.role !== 'superadmin'} // Apenas superadmins podem alterar
+                disabled={profile?.role !== 'superadmin'}
               />
               {profile?.role !== 'superadmin' && (
                 <p className="text-xs text-muted-foreground flex items-center gap-1">
@@ -294,7 +292,6 @@ export default function Configuracoes() {
                 id="theme-switch"
                 checked={theme === "dark"}
                 onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
-                disabled // Desabilitado por enquanto, pois o tema é fixo como dark
               />
             </div>
             <div className="space-y-2">
