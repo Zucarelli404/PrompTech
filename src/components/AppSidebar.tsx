@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom"; // Removido useLocation
+import { NavLink } from "react-router-dom";
 import {
   Home,
   Users,
@@ -24,7 +24,7 @@ import {
   SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
+// import { ThemeToggle } from "@/components/ui/ThemeToggle"; // Removido ThemeToggle
 
 const navigationItems = [
   {
@@ -91,8 +91,6 @@ const settingsItems = [
 
 export function AppSidebar() {
   const { state } = useSidebar();
-  // const location = useLocation(); // Removido: não utilizado
-  // const currentPath = location.pathname; // Removido: não utilizado
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
@@ -172,7 +170,7 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border/50 p-4">
-        <ThemeToggle />
+        {/* ThemeToggle removido */}
         {state !== "collapsed" && (
           <div className="text-xs text-muted-foreground mt-4">
             © 2024 PropTech Dashboard

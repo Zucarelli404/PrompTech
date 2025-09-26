@@ -15,26 +15,26 @@ import Previsoes from "./pages/Previsoes";
 import Analises from "./pages/Analises";
 import Relatorios from "./pages/Relatorios";
 import NotFound from "./pages/NotFound";
-import { ThemeProvider } from "next-themes"; // Importando ThemeProvider
+import { ThemeProvider } from "next-themes";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider defaultTheme="light" attribute="class"> {/* Adicionado ThemeProvider */}
+    <ThemeProvider defaultTheme="dark" attribute="class"> {/* Alterado defaultTheme para "dark" */}
       <TooltipProvider>
         <Toaster />
         <Sonner />
         <BrowserRouter>
           <SidebarProvider>
-            <div className="min-h-screen flex w-full bg-background"> {/* Alterado bg-white para bg-background */}
+            <div className="min-h-screen flex w-full bg-background">
               <AppSidebar />
-              <SidebarInset className="bg-background"> {/* Alterado bg-white para bg-background */}
+              <SidebarInset className="bg-background">
                 <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 px-4">
                   <SidebarTrigger />
                   <div className="flex-1" />
                 </header>
-                <main className="flex-1 p-6 bg-background"> {/* Alterado bg-white para bg-background */}
+                <main className="flex-1 p-6 bg-background">
                   <Routes>
                     <Route path="/" element={<Dashboard />} />
                     <Route path="/clientes" element={<Clientes />} />
@@ -54,7 +54,7 @@ const App = () => (
           </SidebarProvider>
         </BrowserRouter>
       </TooltipProvider>
-    </ThemeProvider> {/* Fechando ThemeProvider */}
+    </ThemeProvider>
   </QueryClientProvider>
 );
 
