@@ -128,4 +128,9 @@ All colors MUST be HSL.
     @apply h-full w-full;
     background-color: white !important; /* Força o fundo para branco */
   }
+
+  /* Força o fundo de inputs e botões para branco */
+  input, button {
+    background-color: white !important;
+  }
 }
