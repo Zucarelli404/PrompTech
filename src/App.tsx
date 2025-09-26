@@ -25,14 +25,14 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <SidebarProvider>
-          <div className="min-h-screen flex w-full bg-background">
+          <div className="min-h-screen flex w-full bg-white"> {/* Alterado de bg-background para bg-white */}
             <AppSidebar />
-            <SidebarInset className="bg-background">
+            <SidebarInset className="bg-white"> {/* Alterado de bg-background para bg-white */}
               <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4">
                 <SidebarTrigger />
                 <div className="flex-1" />
               </header>
-              <main className="flex-1 p-6 bg-white"> {/* Alterado de bg-background para bg-white */}
+              <main className="flex-1 p-6 bg-white">
                 <Routes>
                   <Route path="/" element={<Dashboard />} />
                   <Route path="/clientes" element={<Clientes />} />
