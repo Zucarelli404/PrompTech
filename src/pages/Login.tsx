@@ -49,7 +49,6 @@ export default function Login() {
               },
             },
           }}
-          theme="dark" // Usando o tema dark para combinar com o app
           redirectTo={window.location.origin}
         />
       </div>
