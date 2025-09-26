@@ -9,52 +9,22 @@ import {
   FileText, 
   Mail, 
   Calendar,
-  Users, // Removido TrendingUp
+  Users, 
   Building2,
   DollarSign,
   Clock,
-  Filter
+  Filter,
+  Loader2
 } from "lucide-react";
+import { useRelatorios } from "@/hooks/use-relatorios"; // Importando o hook useRelatorios
+import { Relatorio } from "@/types/relatorio"; // Importando o tipo Relatorio
 
 const Relatorios = () => {
-  const reportTemplates = [
-    {
-      id: 1,
-      name: "Relatório de Vendas Mensal",
-      description: "Análise completa das vendas do mês",
-      type: "Vendas",
-      frequency: "Mensal",
-      lastGenerated: "15/03/2024",
-      status: "Ativo"
-    },
-    {
-      id: 2,
-      name: "Performance de Leads",
-      description: "Acompanhamento da qualidade e conversão de leads",
-      type: "Marketing",
-      frequency: "Semanal",
-      lastGenerated: "18/03/2024",
-      status: "Ativo"
-    },
-    {
-      id: 3,
-      name: "Análise de Portfólio",
-      description: "Relatório detalhado dos imóveis em carteira",
-      type: "Imóveis",
-      frequency: "Quinzenal",
-      lastGenerated: "10/03/2024",
-      status: "Ativo"
-    },
-    {
-      id: 4,
-      name: "ROI por Canal",
-      description: "Retorno sobre investimento por canal de marketing",
-      type: "Financeiro",
-      frequency: "Mensal",
-      lastGenerated: "01/03/2024",
-      status: "Pendente"
-    }
-  ];
+  const { data: relatorios, isLoading, isError, error } = useRelatorios();
+
+  // Filtrar relatórios para templates e agendados
+  const reportTemplates = relatorios?.filter(r => r.type !== 'Geral' && r.type !== 'Mercado' && r.type !== 'Executivo') || [];
+  const scheduledReports = relatorios?.filter(r => r.type === 'Geral' || r.type === 'Mercado' || r.type === 'Executivo') || [];
 
   const quickReports = [
     { name: "Vendas Hoje", value: "12", icon: DollarSign, color: "text-green-500" },
@@ -63,26 +33,35 @@ const Relatorios = () => {
     { name: "Imóveis Ativos", value: "156", icon: Building2, color: "text-orange-500" }
   ];
 
-  const scheduledReports = [
-    {
-      name: "Relatório Semanal de Performance",
-      nextRun: "Segunda-feira, 09:00",
-      recipients: ["admin@proptech.com", "vendas@proptech.com"],
-      status: "Ativo"
-    },
-    {
-      name: "Análise Mensal de Mercado",
-      nextRun: "1º do mês, 08:00",
-      recipients: ["diretoria@proptech.com"],
-      status: "Ativo"
-    },
-    {
-      name: "Dashboard Executivo",
-      nextRun: "Diário, 07:30",
-      recipients: ["ceo@proptech.com", "cfo@proptech.com"],
-      status: "Pausado"
-    }
-  ];
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando relatórios...</p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] text-center text-destructive">
+        <FileText className="h-12 w-12 mb-4" />
+        <h2 className="text-2xl font-bold mb-2">Erro ao carregar relatórios</h2>
+        <p className="text-muted-foreground mb-4">{error?.message || "Ocorreu um erro inesperado."}</p>
+        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+      </div>
+    );
+  }
+
+  const formatDate = (dateString: string | undefined) => {
+    if (!dateString) return 'N/A';
+    return new Date(dateString).toLocaleDateString('pt-BR');
+  };
+
+  const formatDateTime = (dateString: string | undefined) => {
+    if (!dateString) return 'N/A';
+    return new Date(dateString).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  };
 
   return (
     <div className="space-y-6">
@@ -131,7 +110,7 @@ const Relatorios = () => {
 
         <TabsContent value="templates" className="space-y-6">
           <div className="grid gap-4">
-            {reportTemplates.map((template) => (
+            {reportTemplates.map((template: Relatorio) => (
               <Card key={template.id} className="transition-all duration-200 hover:scale-[1.005]">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
@@ -162,7 +141,7 @@ const Relatorios = () => {
                     </div>
                     <div>
                       <span className="text-muted-foreground">Última geração:</span>
-                      <div className="font-medium">{template.lastGenerated}</div>
+                      <div className="font-medium">{formatDate(template.last_generated)}</div>
                     </div>
                   </div>
                 </CardContent>
@@ -173,15 +152,15 @@ const Relatorios = () => {
 
         <TabsContent value="scheduled" className="space-y-6">
           <div className="grid gap-4">
-            {scheduledReports.map((report, index) => (
-              <Card key={index} className="transition-all duration-200 hover:scale-[1.005]">
+            {scheduledReports.map((report: Relatorio) => (
+              <Card key={report.id} className="transition-all duration-200 hover:scale-[1.005]">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <div className="space-y-1">
                       <CardTitle className="text-lg">{report.name}</CardTitle>
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <Clock className="h-4 w-4" />
-                        Próxima execução: {report.nextRun}
+                        Próxima execução: {formatDateTime(report.next_run)}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -200,7 +179,7 @@ const Relatorios = () => {
                       <span className="text-muted-foreground">Destinatários:</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {report.recipients.map((email, emailIndex) => (
+                      {report.recipients?.map((email, emailIndex) => (
                         <Badge key={emailIndex} variant="outline" className="flex items-center gap-1">
                           <Mail className="h-3 w-3" />
                           {email}
