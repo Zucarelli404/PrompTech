@@ -6,39 +6,68 @@ import { Progress } from "@/components/ui/progress";
 import { 
   TrendingUp, 
   TrendingDown, 
-  Building2, // Removido Users
+  Building2, 
   DollarSign, 
   Calendar,
   BarChart3,
   PieChart,
   LineChart,
-  Download
+  Download,
+  Loader2
 } from "lucide-react";
 import { AreaChart } from "@/components/dashboard/AreaChart";
 import { FunnelChart } from "@/components/dashboard/FunnelChart";
+import { useFunilConversaoMetricas } from "@/hooks/use-funil-conversao_metricas";
+import { useSegmentos } from "@/hooks/use-segmentos";
+import { usePerformanceImovelTipo } from "@/hooks/use-performance_imovel_tipo";
 
 const Analises = () => {
-  const conversionMetrics = [
-    { stage: "Visitantes", total: 12450, conversion: 100, color: "bg-blue-500" },
-    { stage: "Leads", total: 3890, conversion: 31.2, color: "bg-green-500" },
-    { stage: "Qualificados", total: 1245, conversion: 32.0, color: "bg-yellow-500" },
-    { stage: "Propostas", total: 456, conversion: 36.6, color: "bg-orange-500" },
-    { stage: "Vendas", total: 89, conversion: 19.5, color: "bg-red-500" }
-  ];
+  const { data: conversionMetricsData, isLoading: isLoadingConversion, isError: isErrorConversion, error: errorConversion } = useFunilConversaoMetricas();
+  const { data: segmentosData, isLoading: isLoadingSegmentos, isError: isErrorSegmentos, error: errorSegmentos } = useSegmentos();
+  const { data: propertyPerformanceData, isLoading: isLoadingProperty, isError: isErrorProperty, error: errorProperty } = usePerformanceImovelTipo();
 
-  const segmentAnalysis = [
-    { segment: "Jovens Profissionais", percentage: 35, growth: 12.5, trend: "up" },
-    { segment: "Famílias", percentage: 28, growth: 8.2, trend: "up" },
-    { segment: "Investidores", percentage: 22, growth: -3.1, trend: "down" },
-    { segment: "Aposentados", percentage: 15, growth: 5.7, trend: "up" }
-  ];
+  const allLoading = isLoadingConversion || isLoadingSegmentos || isLoadingProperty;
+  const anyError = isErrorConversion || isErrorSegmentos || isErrorProperty;
+  const errorMessage = errorConversion?.message || errorSegmentos?.message || errorProperty?.message || "Ocorreu um erro inesperado.";
 
-  const propertyPerformance = [
-    { type: "Apartamentos", sales: 156, avgPrice: "R$ 320K", performance: 92 },
-    { type: "Casas", sales: 89, avgPrice: "R$ 480K", performance: 78 },
-    { type: "Comerciais", sales: 34, avgPrice: "R$ 650K", performance: 85 },
-    { type: "Terrenos", sales: 23, avgPrice: "R$ 180K", performance: 65 }
-  ];
+  if (allLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-2 text-muted-foreground">Carregando análises...</p>
+      </div>
+    );
+  }
+
+  if (anyError) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
+        <Building2 className="h-12 w-12 text-destructive mb-4" />
+        <h2 className="text-2xl font-bold mb-2">Erro ao carregar análises</h2>
+        <p className="text-muted-foreground mb-4">{errorMessage}</p>
+        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+      </div>
+    );
+  }
+
+  // Prepare data for FunnelChart
+  const funnelChartData = (conversionMetricsData || []).map(metric => ({
+    stage: metric.stage,
+    count: metric.total,
+    percentage: metric.conversion_rate,
+    color: metric.color,
+  }));
+
+  // Calculate total leads for segment analysis percentage
+  const totalLeadsSegmented = (segmentosData || []).reduce((acc, s) => acc + (s.leads_count || 0), 0);
+
+  // Prepare data for Segment Analysis
+  const segmentAnalysis = (segmentosData || []).map(segment => ({
+    segment: segment.nome,
+    percentage: totalLeadsSegmented > 0 ? parseFloat(((segment.leads_count || 0) / totalLeadsSegmented * 100).toFixed(1)) : 0,
+    growth: segment.crescimento || 0,
+    trend: (segment.crescimento || 0) > 0 ? "up" : (segment.crescimento || 0) < 0 ? "down" : "neutral",
+  }));
 
   return (
     <div className="space-y-6">
@@ -87,13 +116,7 @@ const Analises = () => {
               <CardContent>
                 <FunnelChart 
                   title="Funil de Conversão"
-                  data={[
-                    { stage: "Visitantes", count: 12450, percentage: 100, color: "#3b82f6" },
-                    { stage: "Leads", count: 3890, percentage: 31.2, color: "#10b981" },
-                    { stage: "Qualificados", count: 1245, percentage: 32.0, color: "#f59e0b" },
-                    { stage: "Propostas", count: 456, percentage: 36.6, color: "#f97316" },
-                    { stage: "Vendas", count: 89, percentage: 19.5, color: "#ef4444" }
-                  ]}
+                  data={funnelChartData}
                 />
               </CardContent>
             </Card>
@@ -106,16 +129,16 @@ const Analises = () => {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                {conversionMetrics.map((metric) => ( // Removido 'index'
-                  <div key={metric.stage} className="flex items-center justify-between transition-all duration-200 hover:bg-muted/50 p-2 rounded-md">
+                {(conversionMetricsData || []).map((metric) => (
+                  <div key={metric.id} className="flex items-center justify-between transition-all duration-200 hover:bg-muted/50 p-2 rounded-md">
                     <div className="flex items-center gap-3">
-                      <div className={`w-3 h-3 rounded-full ${metric.color}`} />
+                      <div className={`w-3 h-3 rounded-full`} style={{ backgroundColor: metric.color }} />
                       <span className="font-medium">{metric.stage}</span>
                     </div>
                     <div className="text-right">
                       <div className="font-bold">{metric.total.toLocaleString()}</div>
                       <div className="text-sm text-muted-foreground">
-                        {metric.conversion}%
+                        {metric.conversion_rate}%
                       </div>
                     </div>
                   </div>
@@ -194,20 +217,20 @@ const Analises = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {propertyPerformance.map((property) => (
-                    <div key={property.type} className="grid grid-cols-4 gap-4 items-center transition-all duration-200 hover:bg-muted/50 p-2 rounded-md">
+                  {(propertyPerformanceData || []).map((property) => (
+                    <div key={property.id} className="grid grid-cols-4 gap-4 items-center transition-all duration-200 hover:bg-muted/50 p-2 rounded-md">
                       <div className="font-medium">{property.type}</div>
                       <div className="text-center">
                         <div className="font-bold">{property.sales}</div>
                         <div className="text-sm text-muted-foreground">vendas</div>
                       </div>
                       <div className="text-center">
-                        <div className="font-bold">{property.avgPrice}</div>
+                        <div className="font-bold">R$ {property.avg_price.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</div>
                         <div className="text-sm text-muted-foreground">preço médio</div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Progress value={property.performance} className="flex-1" />
-                        <span className="text-sm">{property.performance}%</span>
+                        <Progress value={property.performance_score} className="flex-1" />
+                        <span className="text-sm">{property.performance_score}%</span>
                       </div>
                     </div>
                   ))}
