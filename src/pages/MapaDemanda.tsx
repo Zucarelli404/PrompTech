@@ -20,7 +20,7 @@ import { useInsightsMercado } from "@/hooks/use-insights-mercado";
 import { useEstatisticasGeraisDemanda } from "@/hooks/use-estatisticas-gerais-demanda";
 import { RegiaoDemanda } from "@/types/regiao_demanda";
 import { InsightMercado } from "@/types/insight_mercado";
-// import { EstatisticasGeraisDemanda } from "@/types/estatisticas_gerais_demanda"; // Removido: tipo não utilizado diretamente
+import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco
 
 export default function MapaDemanda() {
   const [filtroTendencia, setFiltroTendencia] = useState("todas");
@@ -74,14 +74,6 @@ export default function MapaDemanda() {
       default:
         return <Activity className="h-4 w-4" />;
     }
-  };
-
-  const formatarPreco = (preco: number) => {
-    return new Intl.NumberFormat('pt-BR', { 
-      style: 'currency', 
-      currency: 'BRL',
-      minimumFractionDigits: 0
-    }).format(preco);
   };
 
   if (allLoading) {
@@ -319,7 +311,7 @@ export default function MapaDemanda() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm text-muted-foreground">Preço Médio</p>
-                  <div className="text-xl font-semibold">{formatarPreco(regiao.preco_medio)}</div>
+                  <div className="text-xl font-semibold">{formatarPreco(regiao.preco_medio, 'venda')}</div>
                 </div>
               </div>
 
@@ -339,7 +331,7 @@ export default function MapaDemanda() {
                 </div>
                 <div>
                   <span className="text-muted-foreground">Renda média:</span>
-                  <span className="ml-2 font-medium">{formatarPreco(regiao.renda_media)}</span>
+                  <span className="ml-2 font-medium">{formatarPreco(regiao.renda_media, 'aluguel')}</span>
                 </div>
               </div>
 

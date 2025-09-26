@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useClientes } from "@/hooks/use-clientes";
 import { Cliente } from "@/types/cliente";
+import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco
 
 interface ClientListProps {
   searchTerm: string;
@@ -126,16 +127,6 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
     return labels[propensao] || propensao;
   };
 
-  const formatCurrency = (value: number | undefined) => {
-    if (value === undefined || value === null) return "-";
-    return new Intl.NumberFormat("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(value);
-  };
-
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -214,7 +205,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                       {client.parcela_estimada !== undefined && (
                         <div className="flex items-center gap-2">
                           <DollarSign className="h-4 w-4 text-muted-foreground" />
-                          <span>{formatCurrency(client.parcela_estimada)}/mês</span>
+                          <span>{formatarPreco(client.parcela_estimada, 'aluguel')}</span>
                         </div>
                       )}
                       
@@ -235,7 +226,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                       )}
                       {client.entrada_estimada !== undefined && (
                         <span className="text-muted-foreground">
-                          Entrada: <strong>{formatCurrency(client.entrada_estimada)}</strong>
+                          Entrada: <strong>{formatarPreco(client.entrada_estimada, 'venda')}</strong>
                         </span>
                       )}
                       {client.origem && (
