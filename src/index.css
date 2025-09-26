@@ -114,15 +114,18 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  html, body {
-    @apply h-full; /* Garante que html e body ocupem 100% da altura */
+  html {
+    @apply h-full;
+    background-color: white !important; /* Força o fundo para branco */
   }
 
   body {
-    @apply bg-background text-foreground; /* Aplica a cor de fundo do tema e a cor do texto */
+    @apply h-full w-full text-foreground;
+    background-color: white !important; /* Força o fundo para branco */
   }
 
   #root {
-    @apply h-full w-full bg-background; /* Garante que o elemento root ocupe toda a altura e tenha a cor de fundo correta */
+    @apply h-full w-full;
+    background-color: white !important; /* Força o fundo para branco */
   }
 }
