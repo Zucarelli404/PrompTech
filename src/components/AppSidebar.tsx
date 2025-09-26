@@ -102,7 +102,7 @@ export function AppSidebar() {
       : "text-foreground hover:bg-muted/70 hover:text-foreground"; // Hover mais sutil
 
   return (
-    <Sidebar className="border-r border-border/50 bg-white">
+    <Sidebar className="border-r border-border/50 bg-background"> {/* Alterado bg-white para bg-background */}
       <SidebarHeader className="border-b border-border/50 p-4">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">

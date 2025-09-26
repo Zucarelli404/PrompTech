@@ -112,26 +112,17 @@ All colors MUST be HSL.
 @layer base {
   * {
     @apply border-border;
-    background-color: white !important; /* Adicionado para forçar o fundo branco em TUDO */
   }
 
   html {
     @apply h-full;
-    background-color: white !important; /* Força o fundo para branco */
   }
 
   body {
-    @apply h-full w-full text-foreground;
-    background-color: white !important; /* Força o fundo para branco */
+    @apply h-full w-full text-foreground bg-background; /* Adicionado bg-background aqui */
   }
 
   #root {
     @apply h-full w-full;
-    background-color: white !important; /* Força o fundo para branco */
-  }
-
-  /* Força o fundo de inputs e botões para branco */
-  input, button {
-    background-color: white !important;
   }
 }
