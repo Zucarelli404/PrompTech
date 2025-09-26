@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from "recharts";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 interface FunnelData {
   stage: string;
@@ -14,6 +15,8 @@ interface FunnelChartProps {
 }
 
 export function FunnelChart({ data, title }: FunnelChartProps) {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
+
   return (
     <Card>
       <CardHeader>

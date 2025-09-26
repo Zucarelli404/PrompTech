@@ -20,9 +20,11 @@ import { useInsightsMercado } from "@/hooks/use-insights-mercado";
 import { useEstatisticasGeraisDemanda } from "@/hooks/use-estatisticas-gerais-demanda";
 import { RegiaoDemanda } from "@/types/regiao_demanda";
 import { InsightMercado } from "@/types/insight_mercado";
-import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco
+import { formatarPreco } from "@/lib/utils";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 export default function MapaDemanda() {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const [filtroTendencia, setFiltroTendencia] = useState("todas");
   const [ordenacao, setOrdenacao] = useState("demanda");
 
@@ -32,7 +34,7 @@ export default function MapaDemanda() {
 
   const allLoading = isLoadingRegioes || isLoadingInsights || isLoadingEstatisticas;
   const anyError = isErrorRegioes || isErrorInsights || isErrorEstatisticas;
-  const errorMessage = errorRegioes?.message || errorInsights?.message || errorEstatisticas?.message || "Ocorreu um erro inesperado.";
+  const errorMessage = errorRegioes?.message || errorInsights?.message || errorEstatisticas?.message || t("unexpected_error_occurred");
 
   const regioesFiltradas = (regioesDemanda || [])
     .filter(regiao => filtroTendencia === "todas" || regiao.tendencia === filtroTendencia)
@@ -80,7 +82,7 @@ export default function MapaDemanda() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando dados do mapa de demanda...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_demand_map_data")}</p>
       </div>
     );
   }
@@ -89,9 +91,9 @@ export default function MapaDemanda() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <Building2 className="h-12 w-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Erro ao carregar dados</h2>
+        <h2 className="text-2xl font-bold mb-2">{t("error_loading_data")}</h2>
         <p className="text-muted-foreground mb-4">{errorMessage}</p>
-        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+        <Button onClick={() => window.location.reload()}>{t("try_again")}</Button>
       </div>
     );
   }
@@ -100,9 +102,9 @@ export default function MapaDemanda() {
     <div className="space-y-6">
       <div className="flex flex-col space-y-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Mapa de Demanda</h1>
+          <h1 className="text-3xl font-bold text-foreground">{t("demand_map_page")}</h1>
           <p className="text-muted-foreground">
-            Análise geográfica da demanda imobiliária por região
+            {t("geographical_analysis_demand")}
           </p>
         </div>
 
@@ -110,52 +112,52 @@ export default function MapaDemanda() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Demanda Média</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("average_demand")}</CardTitle>
               <Target className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{estatisticasGerais?.demanda_media_geral || 0}%</div>
               <p className="text-xs text-muted-foreground">
-                Todas as regiões
+                {t("all_regions")}
               </p>
             </CardContent>
           </Card>
 
           <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Valorização Média</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("average_appreciation")}</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+{estatisticasGerais?.variacao_media_precos || 0}%</div>
               <p className="text-xs text-muted-foreground">
-                Último ano
+                {t("last_year")}
               </p>
             </CardContent>
           </Card>
 
           <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Procuras Totais</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("total_searches")}</CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{(estatisticasGerais?.total_procuras || 0).toLocaleString()}</div>
               <p className="text-xs text-muted-foreground">
-                Último mês
+                {t("last_month")}
               </p>
             </CardContent>
           </Card>
 
           <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Oportunidades</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("opportunities")}</CardTitle>
               <Zap className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{estatisticasGerais?.oportunidades_detectadas || 0}</div>
               <p className="text-xs text-muted-foreground">
-                Identificadas
+                {t("identified")}
               </p>
             </CardContent>
           </Card>
@@ -166,9 +168,9 @@ export default function MapaDemanda() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5" />
-              Insights do Mercado
+              {t("market_insights")}
             </CardTitle>
-            <CardDescription>Análises e oportunidades detectadas automaticamente</CardDescription>
+            <CardDescription>{t("auto_detected_insights_opportunities")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -179,10 +181,10 @@ export default function MapaDemanda() {
                       variant={insight.urgencia === 'alta' ? 'destructive' : 
                                insight.urgencia === 'media' ? 'default' : 'secondary'}
                     >
-                      {insight.urgencia === 'alta' ? 'Urgente' : 
-                       insight.urgencia === 'media' ? 'Importante' : 'Informativo'}
+                      {insight.urgencia === 'alta' ? t("urgent") : 
+                       insight.urgencia === 'media' ? t("important") : t("informative")}
                     </Badge>
-                    <Badge variant="outline">{insight.tipo}</Badge>
+                    <Badge variant="outline">{t(insight.tipo)}</Badge>
                   </div>
                   <h4 className="font-semibold mb-1">{insight.titulo}</h4>
                   <p className="text-sm text-muted-foreground mb-2">{insight.descricao}</p>
@@ -196,31 +198,31 @@ export default function MapaDemanda() {
         {/* Filtros */}
         <Card className="transition-all duration-200 hover:scale-[1.005]">
           <CardHeader>
-            <CardTitle className="text-lg">Filtros e Ordenação</CardTitle>
+            <CardTitle className="text-lg">{t("filters_sorting")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col sm:flex-row gap-4">
               <Select value={filtroTendencia} onValueChange={setFiltroTendencia}>
                 <SelectTrigger className="w-full sm:w-48 transition-all duration-200 hover:border-primary">
-                  <SelectValue placeholder="Filtrar por tendência" />
+                  <SelectValue placeholder={t("filter_by_trend")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="todas">Todas as Tendências</SelectItem>
-                  <SelectItem value="muito_alta">Muito Alta</SelectItem>
-                  <SelectItem value="alta">Alta</SelectItem>
-                  <SelectItem value="media">Média</SelectItem>
-                  <SelectItem value="baixa">Baixa</SelectItem>
+                  <SelectItem value="todas">{t("all_trends")}</SelectItem>
+                  <SelectItem value="muito_alta">{t("very_high")}</SelectItem>
+                  <SelectItem value="alta">{t("high")}</SelectItem>
+                  <SelectItem value="media">{t("medium")}</SelectItem>
+                  <SelectItem value="baixa">{t("low")}</SelectItem>
                 </SelectContent>
               </Select>
 
               <Select value={ordenacao} onValueChange={setOrdenacao}>
                 <SelectTrigger className="w-full sm:w-48 transition-all duration-200 hover:border-primary">
-                  <SelectValue placeholder="Ordenar por" />
+                  <SelectValue placeholder={t("sort_by")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="demanda">Demanda</SelectItem>
-                  <SelectItem value="preco">Preço Médio</SelectItem>
-                  <SelectItem value="variacao">Variação %</SelectItem>
+                  <SelectItem value="demanda">{t("demand")}</SelectItem>
+                  <SelectItem value="preco">{t("average_price")}</SelectItem>
+                  <SelectItem value="variacao">{t("variation_percentage")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -233,9 +235,9 @@ export default function MapaDemanda() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MapPin className="h-5 w-5" />
-            Visualização Geográfica
+            {t("geographical_visualization_map")}
           </CardTitle>
-          <CardDescription>Mapa de calor da demanda por região</CardDescription>
+          <CardDescription>{t("demand_heat_map_by_region")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="aspect-video bg-muted rounded-lg relative overflow-hidden">
@@ -258,23 +260,23 @@ export default function MapaDemanda() {
               ))}
             </div>
             <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg p-3">
-              <h4 className="font-semibold mb-2">Legenda</h4>
+              <h4 className="font-semibold mb-2">{t("legend")}</h4>
               <div className="space-y-1 text-sm">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 bg-success rounded-full"></div>
-                  <span>90%+ (Muito Alta)</span>
+                  <span>90%+ ({t("very_high")})</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 bg-warning rounded-full"></div>
-                  <span>80-89% (Alta)</span>
+                  <span>80-89% ({t("high")})</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 bg-primary rounded-full"></div>
-                  <span>70-79% (Média)</span>
+                  <span>70-79% ({t("medium")})</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 bg-muted-foreground rounded-full"></div>
-                  <span>&lt;70% (Baixa)</span>
+                  <span>&lt;70% ({t("low")})</span>
                 </div>
               </div>
             </div>
@@ -294,7 +296,7 @@ export default function MapaDemanda() {
                 </CardTitle>
                 <Badge className={getTendenciaColor(regiao.tendencia)}>
                   {getTendenciaIcon(regiao.tendencia)}
-                  {regiao.tendencia.replace('_', ' ').toUpperCase()}
+                  {t(regiao.tendencia)}
                 </Badge>
               </div>
             </CardHeader>
@@ -303,14 +305,14 @@ export default function MapaDemanda() {
               {/* Métricas Principais */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Índice de Demanda</p>
+                  <p className="text-sm text-muted-foreground">{t("demand_index")}</p>
                   <div className="flex items-center gap-2">
                     <div className="text-2xl font-bold text-primary">{regiao.demanda}%</div>
                     <div className="text-sm text-success">+{regiao.variacao}%</div>
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">Preço Médio</p>
+                  <p className="text-sm text-muted-foreground">{t("average_price_label")}</p>
                   <div className="text-xl font-semibold">{formatarPreco(regiao.preco_medio, 'venda')}</div>
                 </div>
               </div>
@@ -318,44 +320,44 @@ export default function MapaDemanda() {
               {/* Estatísticas Detalhadas */}
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-muted-foreground">Imóveis:</span>
+                  <span className="text-muted-foreground">{t("properties_label")}</span>
                   <span className="ml-2 font-medium">{regiao.imoveis_disponiveis}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Procuras:</span>
+                  <span className="text-muted-foreground">{t("searches_label")}</span>
                   <span className="ml-2 font-medium">{regiao.procuras}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Tempo médio:</span>
-                  <span className="ml-2 font-medium">{regiao.tempo_busca} dias</span>
+                  <span className="text-muted-foreground">{t("average_time")}</span>
+                  <span className="ml-2 font-medium">{regiao.tempo_busca} {t("days")}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Renda média:</span>
+                  <span className="text-muted-foreground">{t("average_income")}</span>
                   <span className="ml-2 font-medium">{formatarPreco(regiao.renda_media, 'aluguel')}</span>
                 </div>
               </div>
 
               {/* Perfil do Cliente */}
               <div className="space-y-2 pt-2 border-t">
-                <h4 className="font-semibold text-sm">Perfil da Demanda</h4>
+                <h4 className="font-semibold text-sm">{t("demand_profile")}</h4>
                 <div className="space-y-1 text-sm">
                   <div>
-                    <span className="text-muted-foreground">Público:</span>
+                    <span className="text-muted-foreground">{t("public")}:</span>
                     <span className="ml-2">{regiao.perfil}</span>
                   </div>
                   <div>
-                    <span className="text-muted-foreground">Preferência:</span>
+                    <span className="text-muted-foreground">{t("preference")}:</span>
                     <span className="ml-2">{regiao.tipo_preferido}</span>
                   </div>
                   <div>
-                    <span className="text-muted-foreground">Faixa etária:</span>
+                    <span className="text-muted-foreground">{t("age_group")}:</span>
                     <span className="ml-2">{regiao.faixa_etaria}</span>
                   </div>
                 </div>
               </div>
 
               <div className="flex gap-2 pt-2">
-                <Button size="sm" className="flex-1">Análise Detalhada</Button>
+                <Button size="sm" className="flex-1">{t("detailed_analysis")}</Button>
                 <Button variant="outline" size="sm">
                   <Target className="h-4 w-4" />
                 </Button>
@@ -369,9 +371,9 @@ export default function MapaDemanda() {
         <Card>
           <CardContent className="text-center py-12">
             <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Nenhuma região encontrada</h3>
+            <h3 className="text-lg font-semibold mb-2">{t("no_regions_found")}</h3>
             <p className="text-muted-foreground">
-              Tente ajustar os filtros de tendência
+              {t("adjust_trend_filters")}
             </p>
           </CardContent>
         </Card>

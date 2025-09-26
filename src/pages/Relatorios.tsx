@@ -16,18 +16,20 @@ import {
   Filter,
   Loader2
 } from "lucide-react";
-import { useRelatorios } from "@/hooks/use-relatorios"; // Importando o hook useRelatorios
-import { Relatorio } from "@/types/relatorio"; // Importando o tipo Relatorio
-import { useRelatoriosQuickStats } from "@/hooks/use-relatorios-quick-stats"; // Importando o novo hook
-import { useMemo } from "react"; // Importar useMemo
+import { useRelatorios } from "@/hooks/use-relatorios";
+import { Relatorio } from "@/types/relatorio";
+import { useRelatoriosQuickStats } from "@/hooks/use-relatorios-quick-stats";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 const Relatorios = () => {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { data: relatorios, isLoading: isLoadingRelatorios, isError: isErrorRelatorios, error: errorRelatorios } = useRelatorios();
   const { data: quickStatsData, isLoading: isLoadingQuickStats, isError: isErrorQuickStats, error: errorQuickStats } = useRelatoriosQuickStats();
 
   const allLoading = isLoadingRelatorios || isLoadingQuickStats;
   const anyError = isErrorRelatorios || isErrorQuickStats;
-  const errorMessage = errorRelatorios?.message || errorQuickStats?.message || "Ocorreu um erro inesperado ao carregar os relatórios.";
+  const errorMessage = errorRelatorios?.message || errorQuickStats?.message || t("unexpected_error_occurred");
 
   // Filtrar relatórios para templates e agendados
   const reportTemplates = useMemo(() => {
@@ -49,7 +51,7 @@ const Relatorios = () => {
     return quickStatsData.map(stat => ({
       name: stat.name,
       value: stat.value,
-      icon: iconMap[stat.icon_name || ''] || FileText, // Fallback para FileText
+      icon: iconMap[stat.icon_name || ''] || FileText,
       color: stat.color,
     }));
   }, [quickStatsData]);
@@ -58,7 +60,7 @@ const Relatorios = () => {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando relatórios...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_reports")}</p>
       </div>
     );
   }
@@ -67,9 +69,9 @@ const Relatorios = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center text-destructive">
         <FileText className="h-12 w-12 mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Erro ao carregar relatórios</h2>
+        <h2 className="text-2xl font-bold mb-2">{t("error_loading_reports")}</h2>
         <p className="text-muted-foreground mb-4">{errorMessage}</p>
-        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+        <Button onClick={() => window.location.reload()}>{t("try_again")}</Button>
       </div>
     );
   }
@@ -88,19 +90,19 @@ const Relatorios = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Relatórios</h1>
+          <h1 className="text-3xl font-bold text-foreground">{t("reports_page")}</h1>
           <p className="text-muted-foreground mt-2">
-            Gere e agende relatórios personalizados para sua equipe
+            {t("generate_schedule_custom_reports")}
           </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" className="flex items-center gap-2">
-            <Filter className="h-4 w-4" />
-            Filtros
+            <Filter className="h-4 w-4 mr-2" />
+            {t("filters")}
           </Button>
           <Button className="flex items-center gap-2">
-            <FileText className="h-4 w-4" />
-            Novo Relatório
+            <FileText className="h-4 w-4 mr-2" />
+            {t("new_report")}
           </Button>
         </div>
       </div>
@@ -124,9 +126,9 @@ const Relatorios = () => {
 
       <Tabs defaultValue="templates" className="space-y-6">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="templates" className="transition-colors hover:text-primary">Modelos</TabsTrigger>
-          <TabsTrigger value="scheduled" className="transition-colors hover:text-primary">Agendados</TabsTrigger>
-          <TabsTrigger value="custom" className="transition-colors hover:text-primary">Personalizado</TabsTrigger>
+          <TabsTrigger value="templates" className="transition-colors hover:text-primary">{t("templates")}</TabsTrigger>
+          <TabsTrigger value="scheduled" className="transition-colors hover:text-primary">{t("scheduled")}</TabsTrigger>
+          <TabsTrigger value="custom" className="transition-colors hover:text-primary">{t("custom")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="templates" className="space-y-6">
@@ -145,7 +147,7 @@ const Relatorios = () => {
                       </Badge>
                       <Button size="sm" className="flex items-center gap-1">
                         <Download className="h-3 w-3" />
-                        Gerar
+                        {t("generate")}
                       </Button>
                     </div>
                   </div>
@@ -153,15 +155,15 @@ const Relatorios = () => {
                 <CardContent>
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <span className="text-muted-foreground">Tipo:</span>
+                      <span className="text-muted-foreground">{t("type")}:</span>
                       <div className="font-medium">{template.type}</div>
                     </div>
                     <div>
-                      <span className="text-muted-foreground">Frequência:</span>
+                      <span className="text-muted-foreground">{t("frequency")}:</span>
                       <div className="font-medium">{template.frequency}</div>
                     </div>
                     <div>
-                      <span className="text-muted-foreground">Última geração:</span>
+                      <span className="text-muted-foreground">{t("last_generated")}</span>
                       <div className="font-medium">{formatDate(template.last_generated)}</div>
                     </div>
                   </div>
@@ -181,7 +183,7 @@ const Relatorios = () => {
                       <CardTitle className="text-lg">{report.name}</CardTitle>
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <Clock className="h-4 w-4" />
-                        Próxima execução: {formatDateTime(report.next_run)}
+                        {t("next_run")} {formatDateTime(report.next_run)}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -189,7 +191,7 @@ const Relatorios = () => {
                         {report.status}
                       </Badge>
                       <Button size="sm" variant="outline">
-                        Editar
+                        {t("edit")}
                       </Button>
                     </div>
                   </div>
@@ -197,7 +199,7 @@ const Relatorios = () => {
                 <CardContent>
                   <div className="space-y-2">
                     <div className="text-sm">
-                      <span className="text-muted-foreground">Destinatários:</span>
+                      <span className="text-muted-foreground">{t("recipients")}:</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {report.recipients?.map((email, emailIndex) => (
@@ -217,47 +219,47 @@ const Relatorios = () => {
         <TabsContent value="custom" className="space-y-6">
           <Card className="transition-all duration-200 hover:scale-[1.005]">
             <CardHeader>
-              <CardTitle>Gerar Relatório Personalizado</CardTitle>
+              <CardTitle>{t("generate_custom_report")}</CardTitle>
               <CardDescription>
-                Configure um relatório sob medida com os dados que você precisa
+                {t("configure_tailored_report")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Tipo de Relatório</label>
+                  <label className="text-sm font-medium">{t("report_type")}</label>
                   <Select>
                     <SelectTrigger className="transition-all duration-200 hover:border-primary">
-                      <SelectValue placeholder="Selecione o tipo" />
+                      <SelectValue placeholder={t("select_type")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="sales">Vendas</SelectItem>
-                      <SelectItem value="marketing">Marketing</SelectItem>
-                      <SelectItem value="properties">Imóveis</SelectItem>
-                      <SelectItem value="financial">Financeiro</SelectItem>
-                      <SelectItem value="clients">Clientes</SelectItem>
+                      <SelectItem value="sales">{t("sales_reports")}</SelectItem>
+                      <SelectItem value="marketing">{t("marketing_reports")}</SelectItem>
+                      <SelectItem value="properties">{t("properties_reports")}</SelectItem>
+                      <SelectItem value="financial">{t("financial_reports")}</SelectItem>
+                      <SelectItem value="clients">{t("clients_reports")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Período</label>
+                  <label className="text-sm font-medium">{t("period")}</label>
                   <DatePickerWithRange />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Métricas a Incluir</label>
+                <label className="text-sm font-medium">{t("metrics_to_include")}</label>
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    "Vendas Realizadas",
-                    "Leads Gerados",
-                    "Taxa de Conversão",
-                    "Ticket Médio",
-                    "ROI por Canal",
-                    "Performance de Vendedores",
-                    "Análise de Mercado",
-                    "Satisfação do Cliente"
+                    t("sales_made"),
+                    t("leads_generated"),
+                    t("conversion_rate"),
+                    t("average_ticket_value"),
+                    t("roi_by_channel"),
+                    t("salesperson_performance"),
+                    t("market_analysis"),
+                    t("customer_satisfaction")
                   ].map((metric) => (
                     <label key={metric} className="flex items-center space-x-2 transition-colors hover:text-primary">
                       <input type="checkbox" className="rounded border-gray-300" />
@@ -268,10 +270,10 @@ const Relatorios = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Formato de Exportação</label>
+                <label className="text-sm font-medium">{t("export_format")}</label>
                 <Select>
                   <SelectTrigger className="w-full transition-all duration-200 hover:border-primary">
-                    <SelectValue placeholder="Selecione o formato" />
+                    <SelectValue placeholder={t("select_format")} />
                   </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="pdf">PDF</SelectItem>
@@ -285,11 +287,11 @@ const Relatorios = () => {
                 <div className="flex gap-2">
                   <Button className="flex items-center gap-2">
                     <Download className="h-4 w-4" />
-                    Gerar Relatório
+                    {t("generate_report")}
                   </Button>
                   <Button variant="outline" className="flex items-center gap-2">
                     <Mail className="h-4 w-4" />
-                    Enviar por Email
+                    {t("send_by_email")}
                   </Button>
                 </div>
               </CardContent>

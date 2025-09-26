@@ -20,19 +20,21 @@ import UserManagement from "./pages/UserManagement";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import { SessionProvider, useSession } from "./context/SessionContext";
-import { AdminProtectedRoute } from "@/components/auth/AdminProtectedRoute"; // Importando o novo componente
+import { AdminProtectedRoute } from "@/components/auth/AdminProtectedRoute";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 const queryClient = new QueryClient();
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { session, isLoading } = useSession();
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen w-full">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando sessão...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_session")}</p>
       </div>
     );
   }
@@ -46,12 +48,13 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
 const AppContent = () => {
   const { session, isLoading } = useSession();
+  const { t } = useTranslation('common'); // Inicializar useTranslation
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen w-full">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando sessão...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_session")}</p>
       </div>
     );
   }

@@ -8,14 +8,16 @@ import {
   Home,
 } from "lucide-react";
 import { Imovel } from "@/types/imovel";
-import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco diretamente
+import { formatarPreco } from "@/lib/utils";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 interface ImovelMainInfoProps {
   imovel: Imovel;
-  // formatarPreco: (preco: number, status: string) => string; // Removido
 }
 
-export function ImovelMainInfo({ imovel }: ImovelMainInfoProps) { // Removido formatarPreco das props
+export function ImovelMainInfo({ imovel }: ImovelMainInfoProps) {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="lg:col-span-2">
@@ -28,7 +30,7 @@ export function ImovelMainInfo({ imovel }: ImovelMainInfoProps) { // Removido fo
             />
             <div className="absolute top-4 right-4 flex gap-2">
               <Badge variant={imovel.status === 'venda' ? 'default' : 'secondary'}>
-                {imovel.status === 'venda' ? 'Venda' : 'Aluguel'}
+                {imovel.status === 'venda' ? t("sale") : t("rent")}
               </Badge>
               <Badge variant="outline" className="bg-background/80">
                 {imovel.categoria}
@@ -64,17 +66,17 @@ export function ImovelMainInfo({ imovel }: ImovelMainInfoProps) { // Removido fo
               {imovel.quartos > 0 && (
                 <div className="flex items-center gap-2">
                   <Bed className="h-4 w-4 text-muted-foreground" />
-                  <span>{imovel.quartos} quartos</span>
+                  <span>{imovel.quartos} {t("bedrooms")}</span>
                 </div>
               )}
               <div className="flex items-center gap-2">
                 <Bath className="h-4 w-4 text-muted-foreground" />
-                <span>{imovel.banheiros} banheiros</span>
+                <span>{imovel.banheiros} {t("bathrooms")}</span>
               </div>
               {imovel.vagas > 0 && (
                 <div className="flex items-center gap-2">
                   <Car className="h-4 w-4 text-muted-foreground" />
-                  <span>{imovel.vagas} vagas</span>
+                  <span>{imovel.vagas} {t("parking_spaces")}</span>
                 </div>
               )}
             </div>
@@ -82,15 +84,15 @@ export function ImovelMainInfo({ imovel }: ImovelMainInfoProps) { // Removido fo
             {imovel.status === 'venda' && (
               <div className="space-y-2 text-sm border-t pt-4">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Entrada (20%):</span>
+                  <span className="text-muted-foreground">{t("down_payment")} (20%):</span>
                   <span className="font-medium">{formatarPreco(imovel.financiamento_entrada, 'venda')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">120x de:</span>
+                  <span className="text-muted-foreground">120x {t("installments_of")}:</span>
                   <span className="font-medium">{formatarPreco(imovel.financiamento_parcelas_120x, 'aluguel')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Renda mínima:</span>
+                  <span className="text-muted-foreground">{t("minimum_income")}:</span>
                   <span className="font-medium">{formatarPreco(imovel.financiamento_renda_minima, 'aluguel')}</span>
                 </div>
               </div>
@@ -100,12 +102,12 @@ export function ImovelMainInfo({ imovel }: ImovelMainInfoProps) { // Removido fo
               <div className="space-y-1 text-sm border-t pt-4 mt-4">
                 {imovel.condominio > 0 && (
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Condomínio:</span>
+                    <span className="text-muted-foreground">{t("condominium")}:</span>
                     <span>{formatarPreco(imovel.condominio, 'aluguel')}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">IPTU:</span>
+                  <span className="text-muted-foreground">{t("iptu")}:</span>
                   <span>{formatarPreco(imovel.iptu, 'aluguel')}</span>
                 </div>
               </div>

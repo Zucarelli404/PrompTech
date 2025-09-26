@@ -19,11 +19,13 @@ import {
   Loader2
 } from "lucide-react";
 import { useImoveis } from "@/hooks/use-imoveis";
-import { useImoveisSummaryStats } from "@/hooks/use-imoveis-summary-stats"; // Importar o novo hook
-import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco
-import { useMemo } from "react"; // Importar useMemo
+import { useImoveisSummaryStats } from "@/hooks/use-imoveis-summary-stats";
+import { formatarPreco } from "@/lib/utils";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 export default function Imoveis() {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const navigate = useNavigate();
   const [filtroTipo, setFiltroTipo] = useState("todos");
   const [filtroStatus, setFiltroStatus] = useState("todos");
@@ -34,7 +36,7 @@ export default function Imoveis() {
 
   const allLoading = isLoadingImoveis || isLoadingSummaryStats;
   const anyError = isErrorImoveis || isErrorSummaryStats;
-  const errorMessage = errorImoveis?.message || errorSummaryStats?.message || "Ocorreu um erro inesperado ao carregar os imóveis.";
+  const errorMessage = errorImoveis?.message || errorSummaryStats?.message || t("unexpected_error_loading_dashboard");
 
   const imoveisFiltrados = useMemo(() => {
     return imoveis?.filter(imovel => {
@@ -47,7 +49,6 @@ export default function Imoveis() {
     }) || [];
   }, [imoveis, busca, filtroTipo, filtroStatus]);
 
-  // Usar os dados do summaryStats ou valores padrão se não carregados
   const estatisticas = {
     totalImoveis: summaryStats?.total_imoveis || 0,
     valorTotalPortfolio: summaryStats?.valor_total_portfolio || 0,
@@ -61,7 +62,7 @@ export default function Imoveis() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando imóveis...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_properties")}</p>
       </div>
     );
   }
@@ -70,9 +71,9 @@ export default function Imoveis() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <Building2 className="h-12 w-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Erro ao carregar imóveis</h2>
+        <h2 className="text-2xl font-bold mb-2">{t("error_loading_properties")}</h2>
         <p className="text-muted-foreground mb-4">{errorMessage}</p>
-        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+        <Button onClick={() => window.location.reload()}>{t("try_again")}</Button>
       </div>
     );
   }
@@ -81,9 +82,9 @@ export default function Imoveis() {
     <div className="space-y-6">
       <div className="flex flex-col space-y-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Gestão de Imóveis</h1>
+          <h1 className="text-3xl font-bold text-foreground">{t("properties")}</h1>
           <p className="text-muted-foreground">
-            Catálogo completo de propriedades com análises de mercado
+            {t("property_catalog")}
           </p>
         </div>
 
@@ -91,20 +92,20 @@ export default function Imoveis() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total de Imóveis</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("total_properties")}</CardTitle>
               <Building2 className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{estatisticas.totalImoveis}</div>
               <p className="text-xs text-muted-foreground">
-                Portfólio ativo
+                {t("active_portfolio")}
               </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Valor Total (Vendas)</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("total_value_sales")}</CardTitle>
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -112,14 +113,14 @@ export default function Imoveis() {
                 {formatarPreco(estatisticas.valorTotalPortfolio, 'venda')}
               </div>
               <p className="text-xs text-muted-foreground">
-                Portfolio em vendas
+                {t("sales_portfolio")}
               </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Receita Mensal</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("monthly_revenue")}</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -127,20 +128,20 @@ export default function Imoveis() {
                 {formatarPreco(estatisticas.receitaMensalAluguel, 'aluguel')}
               </div>
               <p className="text-xs text-muted-foreground">
-                Receita de aluguéis
+                {t("rental_revenue")}
               </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Taxa de Ocupação</CardTitle>
+              <CardTitle className="text-sm font-medium">{t("occupancy_rate")}</CardTitle>
               <Eye className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{estatisticas.taxaOcupacao}%</div>
               <p className="text-xs text-muted-foreground">
-                Imóveis ocupados
+                {t("occupied_properties")}
               </p>
             </CardContent>
           </Card>
@@ -149,14 +150,14 @@ export default function Imoveis() {
         {/* Filtros */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Filtros</CardTitle>
+            <CardTitle className="text-lg">{t("filters")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Buscar por título ou endereço..."
+                  placeholder={t("search_by_title_address")}
                   value={busca}
                   onChange={(e) => setBusca(e.target.value)}
                   className="pl-10"
@@ -165,27 +166,27 @@ export default function Imoveis() {
               
               <Select value={filtroTipo} onValueChange={setFiltroTipo}>
                 <SelectTrigger className="w-full sm:w-48">
-                  <SelectValue placeholder="Tipo de Imóvel" />
+                  <SelectValue placeholder={t("property_type")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="todos">Todos os Tipos</SelectItem>
-                  <SelectItem value="apartamento">Apartamento</SelectItem>
-                  <SelectItem value="casa">Casa</SelectItem>
-                  <SelectItem value="loft">Loft</SelectItem>
-                  <SelectItem value="cobertura">Cobertura</SelectItem>
-                  <SelectItem value="comercial">Comercial</SelectItem>
-                  <SelectItem value="kitnet">Kitnet</SelectItem>
+                  <SelectItem value="todos">{t("all_types")}</SelectItem>
+                  <SelectItem value="apartamento">{t("apartment")}</SelectItem>
+                  <SelectItem value="casa">{t("house")}</SelectItem>
+                  <SelectItem value="loft">{t("loft")}</SelectItem>
+                  <SelectItem value="cobertura">{t("penthouse")}</SelectItem>
+                  <SelectItem value="comercial">{t("commercial")}</SelectItem>
+                  <SelectItem value="kitnet">{t("studio")}</SelectItem>
                 </SelectContent>
               </Select>
 
               <Select value={filtroStatus} onValueChange={setFiltroStatus}>
                 <SelectTrigger className="w-full sm:w-48">
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder={t("status")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="todos">Todos os Status</SelectItem>
-                  <SelectItem value="venda">Venda</SelectItem>
-                  <SelectItem value="aluguel">Aluguel</SelectItem>
+                  <SelectItem value="todos">{t("all_statuses")}</SelectItem>
+                  <SelectItem value="venda">{t("sale")}</SelectItem>
+                  <SelectItem value="aluguel">{t("rent")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -205,7 +206,7 @@ export default function Imoveis() {
               />
               <div className="absolute top-3 right-3 flex gap-2">
                 <Badge variant={imovel.status === 'venda' ? 'default' : 'secondary'}>
-                  {imovel.status === 'venda' ? 'Venda' : 'Aluguel'}
+                  {imovel.status === 'venda' ? t("sale") : t("rent")}
                 </Badge>
                 <Badge variant="outline" className="bg-background/80">
                   {imovel.categoria}
@@ -264,19 +265,19 @@ export default function Imoveis() {
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div>
-                  <span className="text-muted-foreground">Visitas:</span>
+                  <span className="text-muted-foreground">{t("visits")}</span>
                   <span className="ml-1 font-medium">{imovel.visitas}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Interessados:</span>
+                  <span className="text-muted-foreground">{t("interested")}</span>
                   <span className="ml-1 font-medium">{imovel.interessados}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Online:</span>
-                  <span className="ml-1 font-medium">{imovel.dias_online} dias</span>
+                  <span className="text-muted-foreground">{t("online_for")}</span>
+                  <span className="ml-1 font-medium">{imovel.dias_online} {t("days")}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Rentabilidade:</span>
+                  <span className="text-muted-foreground">{t("profitability")}</span>
                   <span className="ml-1 font-medium text-success">{imovel.rentabilidade}%</span>
                 </div>
               </div>
@@ -284,9 +285,9 @@ export default function Imoveis() {
               {(imovel.condominio > 0 || imovel.iptu > 0) && (
                 <div className="text-xs text-muted-foreground border-t pt-2">
                   {imovel.condominio > 0 && (
-                    <div>Condomínio: {formatarPreco(imovel.condominio, 'aluguel')}</div>
+                    <div>{t("condominium")} {formatarPreco(imovel.condominio, 'aluguel')}</div>
                   )}
-                  <div>IPTU: {formatarPreco(imovel.iptu, 'aluguel')}</div>
+                  <div>{t("iptu")} {formatarPreco(imovel.iptu, 'aluguel')}</div>
                 </div>
               )}
 
@@ -296,7 +297,7 @@ export default function Imoveis() {
                   className="flex-1"
                   onClick={() => navigate(`/imovel/${imovel.id}`)}
                 >
-                  Ver Detalhes
+                  {t("property_details")}
                 </Button>
                 <Button variant="outline" size="sm">
                   <Eye className="h-4 w-4" />
@@ -311,9 +312,9 @@ export default function Imoveis() {
         <Card>
           <CardContent className="text-center py-12">
             <Building2 className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Nenhum imóvel encontrado</h3>
+            <h3 className="text-lg font-semibold mb-2">{t("no_properties_found")}</h3>
             <p className="text-muted-foreground">
-              Tente ajustar os filtros ou termos de busca
+              {t("adjust_filters_search_terms")}
             </p>
           </CardContent>
         </Card>

@@ -15,19 +15,21 @@ import {
   Phone,
   Eye,
   Loader2,
-  Building2 as BuildingIcon, // Renomeado para evitar conflito com o componente Building2
+  Building2 as BuildingIcon,
 } from "lucide-react";
-import { Button } from "@/components/ui/button"; // Importar Button para o estado de erro
+import { Button } from "@/components/ui/button";
 import { useDashboardExecutiveMetrics } from "@/hooks/use-dashboard-executive-metrics";
 import { useFunilConversaoMetricas } from "@/hooks/use-funil-conversao_metricas";
 import { useDashboardTimeSeriesData } from "@/hooks/use-dashboard-time-series-data";
-import { useRegioesDemanda } from "@/hooks/use-regioes-demanda"; // Para Bairros que Mais Crescem
+import { useRegioesDemanda } from "@/hooks/use-regioes-demanda";
 import { useDashboardCanalPerformance } from "@/hooks/use-dashboard-canal-performance";
-import { useClientes } from "@/hooks/use-clientes"; // Para Leads Recentes
+import { useClientes } from "@/hooks/use-clientes";
 import { useDashboardSummaryStats } from "@/hooks/use-dashboard-summary-stats";
-import { useMemo } from "react"; // Importar useMemo para otimização
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 export default function Dashboard() {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { data: executiveMetricsData, isLoading: isLoadingExecutiveMetrics, isError: isErrorExecutiveMetrics, error: errorExecutiveMetrics } = useDashboardExecutiveMetrics();
   const { data: funnelMetricsData, isLoading: isLoadingFunnelMetrics, isError: isErrorFunnelMetrics, error: errorFunnelMetrics } = useFunilConversaoMetricas();
   const { data: timeSeriesData, isLoading: isLoadingTimeSeries, isError: isErrorTimeSeries, error: errorTimeSeries } = useDashboardTimeSeriesData();
@@ -38,7 +40,7 @@ export default function Dashboard() {
 
   const allLoading = isLoadingExecutiveMetrics || isLoadingFunnelMetrics || isLoadingTimeSeries || isLoadingRegioesDemanda || isLoadingCanalPerformance || isLoadingClientes || isLoadingSummaryStats;
   const anyError = isErrorExecutiveMetrics || isErrorFunnelMetrics || isErrorTimeSeries || isErrorRegioesDemanda || isErrorCanalPerformance || isErrorClientes || isErrorSummaryStats;
-  const errorMessage = errorExecutiveMetrics?.message || errorFunnelMetrics?.message || errorTimeSeries?.message || errorRegioesDemanda?.message || errorCanalPerformance?.message || errorClientes?.message || errorSummaryStats?.message || "Ocorreu um erro inesperado ao carregar o dashboard.";
+  const errorMessage = errorExecutiveMetrics?.message || errorFunnelMetrics?.message || errorTimeSeries?.message || errorRegioesDemanda?.message || errorCanalPerformance?.message || errorClientes?.message || errorSummaryStats?.message || t("unexpected_error_loading_dashboard");
 
   // Mapear executiveMetricsData para o formato esperado pelo MetricCard
   const mappedExecutiveMetrics = useMemo(() => {
@@ -78,9 +80,9 @@ export default function Dashboard() {
     if (!regioesDemanda) return [];
     return regioesDemanda.slice(0, 5).map(regiao => ({
       name: regiao.bairro,
-      value: regiao.demanda, // Usando demanda como valor principal
-      change: regiao.variacao, // Usando variação como mudança percentual
-      subtitle: regiao.perfil, // Usando perfil como subtítulo
+      value: regiao.demanda,
+      change: regiao.variacao,
+      subtitle: regiao.perfil,
     }));
   }, [regioesDemanda]);
 
@@ -102,9 +104,9 @@ export default function Dashboard() {
       nome: cliente.nome,
       origem: cliente.origem,
       bairro: cliente.bairro,
-      valor: cliente.orcamento_max, // Usando orçamento máximo como valor
+      valor: cliente.orcamento_max,
       status: cliente.status,
-      sla: "N/A", // SLA não está no tipo Cliente, manter como N/A ou mockar se necessário
+      sla: "N/A",
     }));
   }, [clientesData]);
 
@@ -129,19 +131,19 @@ export default function Dashboard() {
   }, [summaryStatsData]);
 
   const tableColumns = [
-    { key: "nome", header: "Lead", type: "text" as const },
-    { key: "origem", header: "Origem", type: "text" as const },
-    { key: "bairro", header: "Bairro", type: "text" as const },
-    { key: "valor", header: "Orçamento", type: "currency" as const },
-    { key: "status", header: "Status", type: "badge" as const },
-    { key: "sla", header: "SLA", type: "text" as const },
+    { key: "nome", header: t("lead"), type: "text" as const },
+    { key: "origem", header: t("origin"), type: "text" as const },
+    { key: "bairro", header: t("neighborhood"), type: "text" as const },
+    { key: "valor", header: t("budget"), type: "currency" as const },
+    { key: "status", header: t("status"), type: "badge" as const },
+    { key: "sla", header: t("sla"), type: "text" as const },
   ];
 
   if (allLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando dados do dashboard...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_dashboard_data")}</p>
       </div>
     );
   }
@@ -150,9 +152,9 @@ export default function Dashboard() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <BuildingIcon className="h-12 w-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Erro ao carregar dashboard</h2>
+        <h2 className="text-2xl font-bold mb-2">{t("error_loading_dashboard")}</h2>
         <p className="text-muted-foreground mb-4">{errorMessage}</p>
-        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+        <Button onClick={() => window.location.reload()}>{t("try_again")}</Button>
       </div>
     );
   }
@@ -163,10 +165,10 @@ export default function Dashboard() {
         {/* Header */}
         <div className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Dashboard Imobiliário
+            {t("dashboard")}
           </h1>
           <p className="text-muted-foreground">
-            Visão executiva completa - Junho 2024
+            {t("executive_overview")}
           </p>
         </div>
 
@@ -181,28 +183,28 @@ export default function Dashboard() {
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <FunnelChart
-              title="Funil de Conversão - Junho 2024"
+              title={t("conversion_funnel")}
               data={mappedFunnelData}
             />
           </div>
-          <AlertCard title="Alertas Operacionais" />
+          <AlertCard title={t("operational_alerts")} />
         </div>
 
         {/* Time Series and Rankings */}
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <AreaChart
-              title="Leads & Qualificação - Últimos 6 Meses"
+              title={t("leads_qualification_last_6_months")}
               data={timeSeriesData || []}
               color="#3b82f6"
               secondaryColor="#10b981"
               valueKey="value"
               secondaryKey="secondary_value"
-              dateKey="date_label" // Passando a nova propriedade dateKey
+              dateKey="date_label"
             />
           </div>
           <RankingCard
-            title="Bairros que Mais Crescem"
+            title={t("fastest_growing_neighborhoods")}
             items={mappedBairroRanking}
             valueType="number"
             icon="map"
@@ -212,13 +214,13 @@ export default function Dashboard() {
         {/* Performance and Data Tables */}
         <div className="grid gap-6 lg:grid-cols-2">
           <RankingCard
-            title="Performance por Canal"
+            title={t("performance_by_channel")}
             items={mappedCanalPerformance}
             valueType="percentage"
             icon="trend"
           />
           <DataTable
-            title="Leads Recentes"
+            title={t("recent_leads")}
             columns={tableColumns}
             data={mappedLeadsRecentes}
             maxRows={5}

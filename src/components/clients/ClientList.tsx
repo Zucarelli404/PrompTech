@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import { useClientes } from "@/hooks/use-clientes";
 import { Cliente } from "@/types/cliente";
-import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco
+import { formatarPreco } from "@/lib/utils";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 interface ClientListProps {
   searchTerm: string;
@@ -52,13 +53,14 @@ const propensaoColors = {
 };
 
 export function ClientList({ searchTerm, filters }: ClientListProps) {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { data: clients, isLoading, isError, error } = useClientes();
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[200px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando clientes...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_clients")}</p>
       </div>
     );
   }
@@ -67,8 +69,8 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[200px] text-center text-destructive">
         <Users className="h-12 w-12 mb-4" />
-        <h3 className="text-lg font-semibold mb-2">Erro ao carregar clientes</h3>
-        <p className="text-muted-foreground">{error?.message || "Ocorreu um erro inesperado."}</p>
+        <h3 className="text-lg font-semibold mb-2">{t("error_loading_clients")}</h3>
+        <p className="text-muted-foreground">{error?.message || t("unexpected_error_occurred")}</p>
       </div>
     );
   }
@@ -102,15 +104,15 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
   const getStatusLabel = (status: string | undefined) => {
     if (!status) return "-";
     const labels: { [key: string]: string } = {
-      novo: "Novo",
-      qualificado: "Qualificado",
-      visita: "Visita Agendada",
-      proposta: "Proposta Enviada",
-      ganho: "Ganho",
-      perdido: "Perdido",
-      lead_quente: "Lead Quente",
-      lead_morno: "Lead Morno",
-      cliente: "Cliente",
+      novo: t("new"),
+      qualificado: t("qualified"),
+      visita: t("visit_scheduled"),
+      proposta: t("proposal_sent"),
+      ganho: t("won"),
+      perdido: t("lost"),
+      lead_quente: t("hot_lead"),
+      lead_morno: t("warm_lead"),
+      cliente: t("client"),
     };
     return labels[status] || status;
   };
@@ -118,11 +120,11 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
   const getPropensaoLabel = (propensao: string | undefined) => {
     if (!propensao) return "-";
     const labels: { [key: string]: string } = {
-      "muito-alta": "Muito Alta",
-      alta: "Alta",
-      media: "Média",
-      baixa: "Baixa",
-      convertido: "Convertido",
+      "muito-alta": t("very_high"),
+      alta: t("high"),
+      media: t("medium"),
+      baixa: t("low"),
+      convertido: t("converted"),
     };
     return labels[propensao] || propensao;
   };
@@ -131,7 +133,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
-          {filteredClients.length} cliente{filteredClients.length !== 1 ? "s" : ""} encontrado{filteredClients.length !== 1 ? "s" : ""}
+          {t("clients_found", { count: filteredClients.length, count_plural: filteredClients.length !== 1 ? "s" : "" })}
         </p>
       </div>
 
@@ -212,7 +214,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                       {client.ultimo_contato && (
                         <div className="flex items-center gap-2">
                           <Clock className="h-4 w-4 text-muted-foreground" />
-                          <span>Última: {new Date(client.ultimo_contato).toLocaleDateString()}</span>
+                          <span>{t("last_contact")} {new Date(client.ultimo_contato).toLocaleDateString()}</span>
                         </div>
                       )}
                     </div>
@@ -221,22 +223,22 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                     <div className="flex items-center gap-6 text-sm">
                       {client.visitas_agendadas !== undefined && (
                         <span className="text-muted-foreground">
-                          <strong>{client.visitas_agendadas}</strong> visita{client.visitas_agendadas !== 1 ? "s" : ""}
+                          <strong>{client.visitas_agendadas}</strong> {t("visits_scheduled")}
                         </span>
                       )}
                       {client.entrada_estimada !== undefined && (
                         <span className="text-muted-foreground">
-                          Entrada: <strong>{formatarPreco(client.entrada_estimada, 'venda')}</strong>
+                          {t("down_payment_label")} <strong>{formatarPreco(client.entrada_estimada, 'venda')}</strong>
                         </span>
                       )}
                       {client.origem && (
                         <span className="text-muted-foreground">
-                          Canal: <strong className="capitalize">{client.origem}</strong>
+                          {t("channel")} <strong className="capitalize">{client.origem}</strong>
                         </span>
                       )}
                       {client.propensao && (
                         <span className={`font-medium ${propensaoColors[client.propensao as keyof typeof propensaoColors]}`}>
-                          Propensão: {getPropensaoLabel(client.propensao)}
+                          {t("propensity")} {getPropensaoLabel(client.propensao)}
                         </span>
                       )}
                     </div>
@@ -247,7 +249,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                 <div className="flex flex-col gap-2">
                   <Button size="sm" variant="outline">
                     <Eye className="h-4 w-4 mr-2" />
-                    Saiba mais
+                    {t("learn_more")}
                   </Button>
                   <Button
                     size="sm"
@@ -255,7 +257,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                     onClick={() => handleWhatsAppClick(client.telefone, client.nome)}
                   >
                     <MessageCircle className="h-4 w-4 mr-2" />
-                    WhatsApp
+                    {t("whatsapp")}
                   </Button>
                 </div>
               </div>
@@ -268,8 +270,8 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
             <CardContent className="p-12 text-center">
               <div className="text-muted-foreground">
                 <Users className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                <h3 className="text-lg font-semibold mb-2">Nenhum cliente encontrado</h3>
-                <p>Tente ajustar os filtros ou termo de busca.</p>
+                <h3 className="text-lg font-semibold mb-2">{t("no_client_found")}</h3>
+                <p>{t("adjust_filters_search_term")}</p>
               </div>
             </CardContent>
           </Card>

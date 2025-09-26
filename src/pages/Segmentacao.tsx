@@ -14,50 +14,51 @@ import {
   ChevronRight,
   Loader2
 } from "lucide-react";
-import { cn } from "@/lib/utils"; // Importando cn para combinar classes
-import { useSegmentos } from "@/hooks/use-segmentos"; // Importando o hook useSegmentos
-import { Segmento } from "@/types/segmento"; // Importando o tipo Segmento
+import { cn } from "@/lib/utils";
+import { useSegmentos } from "@/hooks/use-segmentos";
+import { Segmento } from "@/types/segmento";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 export default function Segmentacao() {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const [segmentoAtivo, setSegmentoAtivo] = useState("todos");
 
   const { data: segmentos, isLoading, isError, error } = useSegmentos();
 
-  // Usar um array vazio como fallback para 'segmentos' para cálculos seguros
   const safeSegmentos = segmentos || [];
 
   const metricas = [
     {
-      title: "Total de Segmentos",
+      title: t("total_segments"),
       value: isLoading ? "..." : (safeSegmentos.length || 0).toString(),
-      description: "ativos no sistema",
+      description: t("active_in_system"),
       trend: "up" as const,
-      trendValue: "+2", // Este valor pode ser dinâmico se houver dados históricos
+      trendValue: "+2",
       icon: <PieChart className="h-4 w-4" />,
     },
     {
-      title: "Leads Segmentados",
+      title: t("segmented_leads"),
       value: isLoading ? "..." : (safeSegmentos.reduce((acc, s) => acc + (s.leads_count || 0), 0) || 0).toLocaleString(),
-      description: "dos 3,120 totais", // Total de leads pode vir de outra fonte
+      description: t("of_total"),
       trend: "up" as const,
-      trendValue: "91.2%", // Este valor pode ser dinâmico
+      trendValue: "91.2%",
       variant: "success" as const,
       icon: <Users className="h-4 w-4" />,
     },
     {
-      title: "Conversão Média",
+      title: t("average_conversion"),
       value: isLoading ? "..." : `${(safeSegmentos.reduce((acc, s) => acc + (s.taxa_conversao || 0), 0) / (safeSegmentos.length || 1) || 0).toFixed(1)}%`,
-      description: "entre segmentos",
+      description: t("between_segments"),
       trend: "up" as const,
-      trendValue: "+4.1%", // Este valor pode ser dinâmico
+      trendValue: "+4.1%",
       icon: <Target className="h-4 w-4" />,
     },
     {
-      title: "ROI Médio",
+      title: t("average_roi"),
       value: isLoading ? "..." : `${(safeSegmentos.reduce((acc, s) => acc + (s.roi || 0), 0) / (safeSegmentos.length || 1) || 0).toFixed(0)}%`,
-      description: "retorno por segmento",
+      description: t("return_per_segment"),
       trend: "up" as const,
-      trendValue: "+18.5%", // Este valor pode ser dinâmico
+      trendValue: "+18.5%",
       icon: <TrendingUp className="h-4 w-4" />,
     },
   ];
@@ -74,7 +75,7 @@ export default function Segmentacao() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando segmentos...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_segments")}</p>
       </div>
     );
   }
@@ -83,9 +84,9 @@ export default function Segmentacao() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center text-destructive">
         <PieChart className="h-12 w-12 mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Erro ao carregar segmentos</h2>
-        <p className="text-muted-foreground mb-4">{error?.message || "Ocorreu um erro inesperado."}</p>
-        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+        <h2 className="text-2xl font-bold mb-2">{t("error_loading_segments")}</h2>
+        <p className="text-muted-foreground mb-4">{error?.message || t("unexpected_error_occurred")}</p>
+        <Button onClick={() => window.location.reload()}>{t("try_again")}</Button>
       </div>
     );
   }
@@ -97,20 +98,20 @@ export default function Segmentacao() {
         <div className="flex items-center justify-between">
           <div className="space-y-2">
             <h1 className="text-3xl font-bold tracking-tight text-foreground">
-              Segmentação de Clientes
+              {t("segmentation_page")}
             </h1>
             <p className="text-muted-foreground">
-              Análise e gestão de segmentos de leads por perfil comportamental
+              {t("lead_segment_analysis_management")}
             </p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm">
               <Filter className="h-4 w-4 mr-2" />
-              Filtros
+              {t("filters")}
             </Button>
             <Button size="sm">
               <Plus className="h-4 w-4 mr-2" />
-              Novo Segmento
+              {t("new_segment")}
             </Button>
           </div>
         </div>
@@ -127,10 +128,10 @@ export default function Segmentacao() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5" />
-              Critérios de Segmentação
+              {t("segmentation_criteria")}
             </CardTitle>
             <CardDescription>
-              Pesos e configurações para classificação automática de leads
+              {t("weights_auto_lead_classification")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -141,10 +142,10 @@ export default function Segmentacao() {
                     <div className="flex items-center gap-2">
                       <p className="font-medium">{criterio.nome}</p>
                       <Badge variant={criterio.ativo ? "default" : "secondary"}>
-                        {criterio.ativo ? "Ativo" : "Inativo"}
+                        {criterio.ativo ? t("active") : t("inactive")}
                       </Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground">Peso: {criterio.peso}%</p>
+                    <p className="text-sm text-muted-foreground">{t("weight")} {criterio.peso}%</p>
                   </div>
                   <Progress value={criterio.peso} className="w-16" />
                 </div>
@@ -156,9 +157,9 @@ export default function Segmentacao() {
         {/* Lista de Segmentos */}
         <Card className="transition-all duration-200 hover:scale-[1.005]">
           <CardHeader>
-            <CardTitle>Segmentos Ativos</CardTitle>
+            <CardTitle>{t("active_segments")}</CardTitle>
             <CardDescription>
-              Performance detalhada por grupo de clientes
+              {t("detailed_performance_by_client_group")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -168,7 +169,7 @@ export default function Segmentacao() {
                   key={segmento.id}
                   className={cn(
                     "flex items-center justify-between p-4 rounded-lg border hover:bg-muted/50 transition-colors cursor-pointer transition-all duration-200 hover:shadow-md",
-                    segmentoAtivo === segmento.id && "bg-accent border-primary" // Destaca o segmento ativo
+                    segmentoAtivo === segmento.id && "bg-accent border-primary"
                   )}
                   onClick={() => setSegmentoAtivo(segmento.id)}
                 >
@@ -183,15 +184,15 @@ export default function Segmentacao() {
                   <div className="flex items-center gap-8">
                     <div className="text-center">
                       <p className="text-sm font-medium">{segmento.leads_count}</p>
-                      <p className="text-xs text-muted-foreground">Leads</p>
+                      <p className="text-xs text-muted-foreground">{t("leads")}</p>
                     </div>
                     <div className="text-center">
                       <p className="text-sm font-medium">{segmento.taxa_conversao}%</p>
-                      <p className="text-xs text-muted-foreground">Conversão</p>
+                      <p className="text-xs text-muted-foreground">{t("conversion")}</p>
                     </div>
                     <div className="text-center">
                       <p className="text-sm font-medium">R$ {((segmento.ticket_medio || 0) / 1000).toFixed(0)}k</p>
-                      <p className="text-xs text-muted-foreground">Ticket Médio</p>
+                      <p className="text-xs text-muted-foreground">{t("average_ticket")}</p>
                     </div>
                     <div className="text-center">
                       <p className="text-sm font-medium text-success">{segmento.roi}%</p>
@@ -199,7 +200,7 @@ export default function Segmentacao() {
                     </div>
                     <div className="text-center">
                       <p className="text-sm font-medium text-primary">+{segmento.crescimento}%</p>
-                      <p className="text-xs text-muted-foreground">Crescimento</p>
+                      <p className="text-xs text-muted-foreground">{t("growth")}</p>
                     </div>
                     <ChevronRight className="h-4 w-4 text-muted-foreground" />
                   </div>
@@ -215,14 +216,14 @@ export default function Segmentacao() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
-                Insights do Período
+                {t("period_insights")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="p-3 rounded-lg bg-success/10 border border-success/20 transition-all duration-200 hover:shadow-md">
-                <h4 className="font-medium text-success">Oportunidade Identificada</h4>
+                <h4 className="font-medium text-success">{t("opportunity_identified")}</h4>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Segmento "Investidores Iniciantes" com crescimento de 45% - considere aumentar investimento em marketing.
+                  {t("segment_growth_message")}
                 </p>
               </div>
             </CardContent>
@@ -232,33 +233,33 @@ export default function Segmentacao() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Target className="h-5 w-5" />
-                Ações Recomendadas
+                {t("recommended_actions")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                 <div className="w-2 h-2 rounded-full bg-primary" />
                 <div className="flex-1">
-                  <p className="font-medium text-sm">Criar sub-segmento "Jovens Investidores"</p>
-                  <p className="text-xs text-muted-foreground">Combinar perfis "Jovens" + "Investidores"</p>
+                  <p className="font-medium text-sm">{t("create_sub_segment")}</p>
+                  <p className="text-xs text-muted-foreground">{t("combine_profiles")}</p>
                 </div>
-                <Button size="sm" variant="outline">Executar</Button>
+                <Button size="sm" variant="outline">{t("execute")}</Button>
               </div>
               <div className="flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                 <div className="w-2 h-2 rounded-full bg-warning" />
                 <div className="flex-1">
-                  <p className="font-medium text-sm">Ajustar campanha "Famílias"</p>
-                  <p className="text-xs text-muted-foreground">Focar em imóveis 3-4 quartos</p>
+                  <p className="font-medium text-sm">{t("adjust_campaign")}</p>
+                  <p className="text-xs text-muted-foreground">{t("focus_on_properties")}</p>
                 </div>
-                <Button size="sm" variant="outline">Executar</Button>
+                <Button size="sm" variant="outline">{t("execute")}</Button>
               </div>
               <div className="flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                 <div className="w-2 h-2 rounded-full bg-success" />
                 <div className="flex-1">
-                  <p className="font-medium text-sm">Expandir segmento "Alto Padrão"</p>
-                  <p className="text-xs text-muted-foreground">Ampliar critérios de qualificação</p>
+                  <p className="font-medium text-sm">{t("expand_segment")}</p>
+                  <p className="text-xs text-muted-foreground">{t("broaden_qualification_criteria")}</p>
                 </div>
-                <Button size="sm" variant="outline">Executar</Button>
+                <Button size="sm" variant="outline">{t("execute")}</Button>
               </div>
             </CardContent>
           </Card>

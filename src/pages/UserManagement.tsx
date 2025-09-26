@@ -41,6 +41,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 // Schema de validação para o novo usuário
 const newUserSchema = z.object({
@@ -55,6 +56,7 @@ const newUserSchema = z.object({
 });
 
 export default function UserManagement() {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { profile: currentUserProfile, isLoading: isLoadingSession } = useSession();
   const { data: users, isLoading: isLoadingUsers, isError: isErrorUsers, error: errorUsers } = useProfiles();
   const { data: companies, isLoading: isLoadingCompanies, isError: isErrorCompanies, error: errorCompanies } = useCompanies();
@@ -64,12 +66,12 @@ export default function UserManagement() {
   const [selectedRole, setSelectedRole] = useState<Profile['role'] | undefined>(undefined);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | undefined>(undefined);
   const [isSaving, setIsSaving] = useState(false);
-  const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false); // Estado para o modal de adicionar usuário
+  const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false);
 
   const isSuperadmin = currentUserProfile?.role === 'superadmin';
   const isLoading = isLoadingSession || isLoadingUsers || isLoadingCompanies;
   const anyError = isErrorUsers || isErrorCompanies;
-  const errorMessage = errorUsers?.message || errorCompanies?.message || "Ocorreu um erro inesperado.";
+  const errorMessage = errorUsers?.message || errorCompanies?.message || t("unexpected_error_occurred");
 
   const form = useForm<z.infer<typeof newUserSchema>>({
     resolver: zodResolver(newUserSchema),
@@ -79,7 +81,7 @@ export default function UserManagement() {
       email: "",
       password: "",
       role: "user",
-      company_id: isSuperadmin ? undefined : currentUserProfile?.company_id, // Default para a empresa do admin, se não for superadmin
+      company_id: isSuperadmin ? undefined : currentUserProfile?.company_id,
     },
   });
 
@@ -91,7 +93,6 @@ export default function UserManagement() {
   }, [editingUser]);
 
   useEffect(() => {
-    // Reset company_id default value when currentUserProfile changes for non-superadmins
     if (!isSuperadmin && currentUserProfile?.company_id) {
       form.setValue("company_id", currentUserProfile.company_id);
     } else if (isSuperadmin) {
@@ -126,11 +127,11 @@ export default function UserManagement() {
         throw error;
       }
 
-      toast.success("Perfil do usuário atualizado com sucesso!");
+      toast.success(t("user_profile_updated_successfully"));
       queryClient.invalidateQueries({ queryKey: ['profiles'] });
       setEditingUser(null);
     } catch (error: any) {
-      toast.error(`Erro ao atualizar perfil: ${error.message}`);
+      toast.error(t("error_updating_profile_message", { message: error.message }));
     } finally {
       setIsSaving(false);
     }
@@ -158,12 +159,12 @@ export default function UserManagement() {
         throw new Error(data.error);
       }
 
-      toast.success("Novo usuário criado com sucesso!");
+      toast.success(t("new_user_created_successfully"));
       queryClient.invalidateQueries({ queryKey: ['profiles'] });
       setIsAddUserDialogOpen(false);
       form.reset();
     } catch (error: any) {
-      toast.error(`Erro ao criar usuário: ${error.message}`);
+      toast.error(t("error_creating_user", { message: error.message }));
     } finally {
       setIsSaving(false);
     }
@@ -173,18 +174,18 @@ export default function UserManagement() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando gerenciamento de usuários...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_user_management")}</p>
       </div>
     );
   }
 
-  if (!isSuperadmin && currentUserProfile?.role !== 'admin') { // Admins também podem gerenciar usuários da sua empresa
+  if (!isSuperadmin && currentUserProfile?.role !== 'admin') {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <AlertTriangle className="h-12 w-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Acesso Negado</h2>
+        <h2 className="text-2xl font-bold mb-2">{t("access_denied")}</h2>
         <p className="text-muted-foreground mb-4">
-          Você não tem permissão para acessar esta página. Apenas administradores e superadministradores podem gerenciar usuários.
+          {t("not_authorized_admin_superadmin")}
         </p>
       </div>
     );
@@ -194,14 +195,13 @@ export default function UserManagement() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <Building2 className="h-12 w-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Erro ao carregar dados</h2>
+        <h2 className="text-2xl font-bold mb-2">{t("error_loading_data")}</h2>
         <p className="text-muted-foreground mb-4">{errorMessage}</p>
-        <Button onClick={() => queryClient.invalidateQueries()}>Tentar novamente</Button>
+        <Button onClick={() => queryClient.invalidateQueries()}>{t("try_again")}</Button>
       </div>
     );
   }
 
-  // Filter users based on current user's company_id if not superadmin
   const filteredUsers = isSuperadmin
     ? users
     : users?.filter(user => user.company_id === currentUserProfile?.company_id);
@@ -210,14 +210,14 @@ export default function UserManagement() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Gerenciamento de Usuários</h1>
+          <h1 className="text-3xl font-bold text-foreground">{t("user_management_page")}</h1>
           <p className="text-muted-foreground mt-2">
-            Visualize e gerencie os perfis de todos os usuários do sistema.
+            {t("view_manage_all_user_profiles")}
           </p>
         </div>
         <Button onClick={() => setIsAddUserDialogOpen(true)} className="flex items-center gap-2">
           <Plus className="h-4 w-4" />
-          Adicionar Novo Usuário
+          {t("add_new_user")}
         </Button>
       </div>
 
@@ -225,10 +225,10 @@ export default function UserManagement() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <User className="h-5 w-5" />
-            Perfis de Usuários
+            {t("user_profiles")}
           </CardTitle>
           <CardDescription>
-            Lista de todos os usuários e suas informações de perfil.
+            {t("list_all_users_profile_info")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -247,14 +247,14 @@ export default function UserManagement() {
                       <h3 className="font-semibold">{userProfile.first_name} {userProfile.last_name}</h3>
                       <p className="text-sm text-muted-foreground flex items-center gap-1">
                         <Mail className="h-3 w-3" />
-                        {userProfile.id} {/* Exibindo o ID do usuário para referência */}
+                        {userProfile.id}
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        Papel: <span className="font-medium capitalize">{userProfile.role || 'user'}</span>
+                        {t("role")}: <span className="font-medium capitalize">{userProfile.role || t("user")}</span>
                       </p>
                       <p className="text-sm text-muted-foreground flex items-center gap-1">
                         <Building2 className="h-3 w-3" />
-                        Empresa: <span className="font-medium">{companies?.find(c => c.id === userProfile.company_id)?.name || 'N/A'}</span>
+                        {t("company")}: <span className="font-medium">{companies?.find(c => c.id === userProfile.company_id)?.name || 'N/A'}</span>
                       </p>
                     </div>
                   </div>
@@ -263,21 +263,21 @@ export default function UserManagement() {
                       <div className="flex flex-col sm:flex-row gap-2">
                         <Select value={selectedRole} onValueChange={(value) => setSelectedRole(value as Profile['role'])}>
                           <SelectTrigger className="w-[180px]">
-                            <SelectValue placeholder="Selecionar Papel" />
+                            <SelectValue placeholder={t("select_role")} />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="user">Usuário</SelectItem>
-                            <SelectItem value="admin">Administrador</SelectItem>
-                            {isSuperadmin && <SelectItem value="superadmin">Superadministrador</SelectItem>}
+                            <SelectItem value="user">{t("user")}</SelectItem>
+                            <SelectItem value="admin">{t("admin")}</SelectItem>
+                            {isSuperadmin && <SelectItem value="superadmin">{t("superadmin")}</SelectItem>}
                           </SelectContent>
                         </Select>
                         {isSuperadmin && (
                           <Select value={selectedCompanyId || "null"} onValueChange={(value) => setSelectedCompanyId(value)}>
                             <SelectTrigger className="w-[180px]">
-                              <SelectValue placeholder="Selecionar Empresa" />
+                              <SelectValue placeholder={t("select_company")} />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="null">Nenhuma Empresa</SelectItem>
+                              <SelectItem value="null">{t("no_company")}</SelectItem>
                               {(companies || []).map(companyItem => (
                                 <SelectItem key={companyItem.id} value={companyItem.id}>
                                   {companyItem.name}
@@ -288,17 +288,17 @@ export default function UserManagement() {
                         )}
                         <Button size="sm" onClick={handleSaveUser} disabled={isSaving}>
                           {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle className="h-4 w-4" />}
-                          <span className="ml-2">Salvar</span>
+                          <span className="ml-2">{t("save")}</span>
                         </Button>
                         <Button size="sm" variant="outline" onClick={handleCancelEdit}>
                           <XCircle className="h-4 w-4" />
-                          <span className="ml-2">Cancelar</span>
+                          <span className="ml-2">{t("cancel")}</span>
                         </Button>
                       </div>
                     ) : (
                       <Button size="sm" variant="outline" onClick={() => handleEditClick(userProfile)}>
                         <Edit className="h-4 w-4 mr-2" />
-                        Editar
+                        {t("edit_user")}
                       </Button>
                     )}
                   </div>
@@ -308,9 +308,9 @@ export default function UserManagement() {
           ) : (
             <div className="text-center py-8">
               <User className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">Nenhum usuário encontrado</h3>
+              <h3 className="text-lg font-semibold mb-2">{t("no_users_found")}</h3>
               <p className="text-muted-foreground">
-                Não há perfis de usuário para exibir.
+                {t("no_user_profiles_to_display")}
               </p>
             </div>
           )}
@@ -321,9 +321,9 @@ export default function UserManagement() {
       <Dialog open={isAddUserDialogOpen} onOpenChange={setIsAddUserDialogOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Adicionar Novo Usuário</DialogTitle>
+            <DialogTitle>{t("add_new_user")}</DialogTitle>
             <DialogDescription>
-              Preencha os detalhes para criar uma nova conta de usuário.
+              {t("fill_details_create_new_user_account")}
             </DialogDescription>
           </DialogHeader>
           <Form {...form}>
@@ -333,9 +333,9 @@ export default function UserManagement() {
                 name="first_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Primeiro Nome</FormLabel>
+                    <FormLabel>{t("first_name")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Primeiro Nome" {...field} />
+                      <Input placeholder={t("first_name")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -346,9 +346,9 @@ export default function UserManagement() {
                 name="last_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Sobrenome</FormLabel>
+                    <FormLabel>{t("last_name")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Sobrenome" {...field} />
+                      <Input placeholder={t("last_name")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -359,7 +359,7 @@ export default function UserManagement() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t("email")}</FormLabel>
                     <FormControl>
                       <Input type="email" placeholder="email@exemplo.com" {...field} />
                     </FormControl>
@@ -372,7 +372,7 @@ export default function UserManagement() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Senha Temporária</FormLabel>
+                    <FormLabel>{t("temporary_password")}</FormLabel>
                     <FormControl>
                       <Input type="password" placeholder="********" {...field} />
                     </FormControl>
@@ -385,17 +385,17 @@ export default function UserManagement() {
                 name="role"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Papel</FormLabel>
+                    <FormLabel>{t("role")}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Selecionar Papel" />
+                          <SelectValue placeholder={t("select_role")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="user">Usuário</SelectItem>
-                        <SelectItem value="admin">Administrador</SelectItem>
-                        {isSuperadmin && <SelectItem value="superadmin">Superadministrador</SelectItem>}
+                        <SelectItem value="user">{t("user")}</SelectItem>
+                        <SelectItem value="admin">{t("admin")}</SelectItem>
+                        {isSuperadmin && <SelectItem value="superadmin">{t("superadmin")}</SelectItem>}
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -408,15 +408,15 @@ export default function UserManagement() {
                   name="company_id"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Empresa</FormLabel>
+                      <FormLabel>{t("company")}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value || "null"}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Selecionar Empresa" />
+                            <SelectValue placeholder={t("select_company")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="null">Nenhuma Empresa</SelectItem>
+                          <SelectItem value="null">{t("no_company")}</SelectItem>
                           {(companies || []).map(companyItem => (
                             <SelectItem key={companyItem.id} value={companyItem.id}>
                               {companyItem.name}
@@ -431,7 +431,7 @@ export default function UserManagement() {
               )}
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setIsAddUserDialogOpen(false)}>
-                  Cancelar
+                  {t("cancel")}
                 </Button>
                 <Button type="submit" disabled={isSaving}>
                   {isSaving ? (
@@ -439,7 +439,7 @@ export default function UserManagement() {
                   ) : (
                     <Plus className="h-4 w-4 mr-2" />
                   )}
-                  Criar Usuário
+                  {t("create_user")}
                 </Button>
               </DialogFooter>
             </form>

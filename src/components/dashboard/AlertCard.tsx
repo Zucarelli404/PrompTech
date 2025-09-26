@@ -2,17 +2,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, CheckCircle, Info, Clock } from "lucide-react";
-import { useAlertas } from "@/hooks/use-alertas"; // Importando o hook useAlertas
-import { Alerta } from "@/types/alerta"; // Importando o tipo Alerta
-import { Button } from "@/components/ui/button"; // Importando Button para o estado de erro
-import { Loader2 } from "lucide-react"; // Importando Loader2 para o estado de carregamento
+import { useAlertas } from "@/hooks/use-alertas";
+import { Alerta } from "@/types/alerta";
+import { Button } from "@/components/ui/button";
+import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 interface AlertCardProps {
   title: string;
-  // alerts: AlertItem[]; // Removido, pois os alertas serão buscados via hook
 }
 
 export function AlertCard({ title }: AlertCardProps) {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { data: alerts, isLoading, isError, error } = useAlertas();
 
   const getAlertIcon = (type: Alerta["type"]) => {
@@ -36,9 +37,9 @@ export function AlertCard({ title }: AlertCardProps) {
     };
     
     const labels = {
-      high: "Alta",
-      medium: "Média",
-      low: "Baixa",
+      high: t("high"),
+      medium: t("medium"),
+      low: t("low"),
     };
 
     return (
@@ -66,7 +67,7 @@ export function AlertCard({ title }: AlertCardProps) {
       <Card>
         <CardContent className="flex items-center justify-center min-h-[200px]">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <p className="ml-2 text-muted-foreground">Carregando alertas...</p>
+          <p className="ml-2 text-muted-foreground">{t("loading_alerts")}</p>
         </CardContent>
       </Card>
     );
@@ -77,9 +78,9 @@ export function AlertCard({ title }: AlertCardProps) {
       <Card>
         <CardContent className="flex flex-col items-center justify-center min-h-[200px] text-center text-destructive">
           <AlertTriangle className="h-12 w-12 mb-4" />
-          <h3 className="text-lg font-semibold mb-2">Erro ao carregar alertas</h3>
-          <p className="text-muted-foreground">{error?.message || "Ocorreu um erro inesperado."}</p>
-          <Button onClick={() => window.location.reload()} className="mt-4">Tentar novamente</Button>
+          <h3 className="text-lg font-semibold mb-2">{t("error_loading_alerts")}</h3>
+          <p className="text-muted-foreground">{error?.message || t("unexpected_error_occurred")}</p>
+          <Button onClick={() => window.location.reload()} className="mt-4">{t("try_again")}</Button>
         </CardContent>
       </Card>
     );
@@ -122,7 +123,7 @@ export function AlertCard({ title }: AlertCardProps) {
             <Alert className="border-success/20 bg-success-light/10">
               <CheckCircle className="h-4 w-4 text-success" />
               <AlertDescription className="text-success-foreground">
-                Nenhum alerta ativo no momento
+                {t("no_active_alerts")}
               </AlertDescription>
             </Alert>
           )}

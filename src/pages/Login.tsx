@@ -1,31 +1,18 @@
 import { Auth } from '@supabase/auth-ui-react';
 import { ThemeSupa } from '@supabase/auth-ui-shared';
 import { supabase } from '@/integrations/supabase/client';
-// import { useEffect } from 'react'; // Removido
-// import { useNavigate } from 'react-router-dom'; // Removido
+import { useTranslation } from 'react-i18next'; // Importar useTranslation
 
 export default function Login() {
-  // const navigate = useNavigate(); // Removido
-
-  // useEffect(() => { // Removido o useEffect
-  //   const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-  //     if (session) {
-  //       navigate('/'); // Redireciona para o dashboard após o login
-  //     }
-  //   });
-
-  //   return () => {
-  //     authListener.subscription.unsubscribe(); // Acessando .subscription antes de .unsubscribe
-  //   };
-  // }, [navigate]);
+  const { t } = useTranslation('common'); // Inicializar useTranslation
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md rounded-lg border bg-card p-8 shadow-lg">
-        <h1 className="mb-6 text-center text-2xl font-bold text-foreground">Bem-vindo ao PropTech</h1>
+        <h1 className="mb-6 text-center text-2xl font-bold text-foreground">{t("welcome_to_proptech")}</h1>
         <Auth
           supabaseClient={supabase}
-          providers={[]} // Remova ou adicione provedores como 'google', 'github'
+          providers={[]}
           appearance={{
             theme: ThemeSupa,
             variables: {

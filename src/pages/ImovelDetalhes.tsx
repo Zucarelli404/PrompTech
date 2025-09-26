@@ -10,8 +10,10 @@ import { ImovelStatsCard } from "@/components/imovel-detalhes/ImovelStatsCard";
 import { ImovelDetailsTab } from "@/components/imoveis/ImovelDetailsTab";
 import { ImovelCompatibleClientsTab } from "@/components/imoveis/ImovelCompatibleClientsTab";
 import { ImovelFinancingTab } from "@/components/imoveis/ImovelFinancingTab";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 export default function ImovelDetalhes() {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [abaSelecionada, setAbaSelecionada] = useState("detalhes");
@@ -31,7 +33,7 @@ export default function ImovelDetalhes() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">Carregando detalhes do imóvel...</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_property_details")}</p>
       </div>
     );
   }
@@ -40,9 +42,9 @@ export default function ImovelDetalhes() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <Building2 className="h-12 w-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Erro ao carregar imóvel</h2>
-        <p className="text-muted-foreground mb-4">{error?.message || "Ocorreu um erro inesperado."}</p>
-        <Button onClick={() => navigate("/imoveis")}>Voltar para Imóveis</Button>
+        <h2 className="text-2xl font-bold mb-2">{t("error_loading_property")}</h2>
+        <p className="text-muted-foreground mb-4">{error?.message || t("unexpected_error_occurred")}</p>
+        <Button onClick={() => navigate("/imoveis")}>{t("back_to_properties")}</Button>
       </div>
     );
   }
@@ -51,8 +53,8 @@ export default function ImovelDetalhes() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px]">
         <Building2 className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Imóvel não encontrado</h2>
-        <Button onClick={() => navigate("/imoveis")}>Voltar para Imóveis</Button>
+        <h2 className="text-2xl font-bold mb-2">{t("property_not_found")}</h2>
+        <Button onClick={() => navigate("/imoveis")}>{t("back_to_properties")}</Button>
       </div>
     );
   }
@@ -68,12 +70,11 @@ export default function ImovelDetalhes() {
       {/* Tabs de Conteúdo */}
       <Tabs value={abaSelecionada} onValueChange={setAbaSelecionada}>
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="detalhes">Detalhes</TabsTrigger>
+          <TabsTrigger value="detalhes">{t("property_details")}</TabsTrigger>
           <TabsTrigger value="clientes">
-            Clientes Compatíveis
-            {/* Badge de contagem de clientes compatíveis pode ser adicionado aqui se a lógica for movida para o componente pai ou um hook */}
+            {t("compatible_clients")}
           </TabsTrigger>
-          <TabsTrigger value="financiamento">Financiamento</TabsTrigger>
+          <TabsTrigger value="financiamento">{t("financing")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="detalhes">

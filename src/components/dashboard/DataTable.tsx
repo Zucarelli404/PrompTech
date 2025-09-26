@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 interface Column {
   key: string;
@@ -17,6 +18,7 @@ interface DataTableProps {
 }
 
 export function DataTable({ title, columns, data, maxRows = 10 }: DataTableProps) {
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const displayData = data.slice(0, maxRows);
 
   const formatValue = (value: any, column: Column) => {
@@ -46,13 +48,13 @@ export function DataTable({ title, columns, data, maxRows = 10 }: DataTableProps
   const getBadgeVariant = (value: any): "default" | "success" | "warning" | "danger" => {
     if (typeof value === "string") {
       const lower = value.toLowerCase();
-      if (lower.includes("ganho") || lower.includes("aprovado") || lower.includes("ativo")) {
+      if (lower.includes(t("won_lower")) || lower.includes(t("approved_lower")) || lower.includes(t("active_lower"))) {
         return "success";
       }
-      if (lower.includes("perdido") || lower.includes("rejeitado")) {
+      if (lower.includes(t("lost_lower")) || lower.includes(t("rejected_lower"))) {
         return "danger";
       }
-      if (lower.includes("pendente") || lower.includes("análise")) {
+      if (lower.includes(t("pending_lower")) || lower.includes(t("analysis_lower"))) {
         return "warning";
       }
     }
@@ -107,7 +109,7 @@ export function DataTable({ title, columns, data, maxRows = 10 }: DataTableProps
         {data.length > maxRows && (
           <div className="mt-4 text-center">
             <p className="text-sm text-muted-foreground">
-              Mostrando {maxRows} de {data.length} registros
+              {t("showing_records", { maxRows, totalRecords: data.length })}
             </p>
           </div>
         )}
