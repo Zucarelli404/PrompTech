@@ -15,15 +15,15 @@ import Previsoes from "./pages/Previsoes";
 import Analises from "./pages/Analises";
 import Relatorios from "./pages/Relatorios";
 import ApiPage from "./pages/ApiPage";
-import Login from "./pages/Login"; // Importando a página de Login
+import Configuracoes from "./pages/Configuracoes"; // Importando a página de Configuracoes
+import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "next-themes";
-import { SessionProvider, useSession } from "./context/SessionContext"; // Importando SessionProvider e useSession
-import { Loader2 } from "lucide-react"; // Importando Loader2 para o estado de carregamento
+import { SessionProvider, useSession } from "./context/SessionContext";
+import { Loader2 } from "lucide-react";
 
 const queryClient = new QueryClient();
 
-// Componente para proteger rotas
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { session, isLoading } = useSession();
 
@@ -57,9 +57,9 @@ const AppContent = () => {
 
   return (
     <div className="min-h-screen flex w-full bg-background">
-      {session && <AppSidebar />} {/* Renderiza o Sidebar apenas se houver sessão */}
+      {session && <AppSidebar />}
       <SidebarInset className="bg-background">
-        {session && ( // Renderiza o header apenas se houver sessão
+        {session && (
           <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 px-4">
             <SidebarTrigger />
             <div className="flex-1" />
@@ -148,6 +148,14 @@ const AppContent = () => {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/configuracoes"
+              element={
+                <ProtectedRoute>
+                  <Configuracoes />
+                </ProtectedRoute>
+              }
+            />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -164,7 +172,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <SessionProvider> {/* Envolvendo a aplicação com o SessionProvider */}
+          <SessionProvider>
             <SidebarProvider>
               <AppContent />
             </SidebarProvider>
