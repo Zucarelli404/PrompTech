@@ -20,6 +20,7 @@ import UserManagement from "./pages/UserManagement";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import { SessionProvider, useSession } from "./context/SessionContext";
+import { AdminProtectedRoute } from "@/components/auth/AdminProtectedRoute"; // Importando o novo componente
 import { Loader2 } from "lucide-react";
 
 const queryClient = new QueryClient();
@@ -135,41 +136,41 @@ const AppContent = () => {
             <Route
               path="/relatorios"
               element={
-                <ProtectedRoute>
+                <AdminProtectedRoute requiredRole="admin">
                   <Relatorios />
-                </ProtectedRoute>
+                </AdminProtectedRoute>
               }
             />
             <Route
               path="/api"
               element={
-                <ProtectedRoute>
+                <AdminProtectedRoute requiredRole="admin">
                   <ApiPage />
-                </ProtectedRoute>
+                </AdminProtectedRoute>
               }
             />
             <Route
               path="/configuracoes"
               element={
-                <ProtectedRoute>
+                <AdminProtectedRoute requiredRole="admin">
                   <Configuracoes />
-                </ProtectedRoute>
+                </AdminProtectedRoute>
               }
             />
             <Route
               path="/companies"
               element={
-                <ProtectedRoute>
+                <AdminProtectedRoute requiredRole="superadmin">
                   <CompanyManagement />
-                </ProtectedRoute>
+                </AdminProtectedRoute>
               }
             />
             <Route
               path="/users"
               element={
-                <ProtectedRoute>
+                <AdminProtectedRoute requiredRole="admin">
                   <UserManagement />
-                </ProtectedRoute>
+                </AdminProtectedRoute>
               }
             />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

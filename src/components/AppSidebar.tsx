@@ -81,7 +81,7 @@ const toolsItems = [
   },
 ];
 
-const settingsItems = [
+const systemItems = [ // Renomeado para systemItems
   {
     title: "Relatórios",
     url: "/relatorios",
@@ -121,6 +121,7 @@ export function AppSidebar() {
   }
 
   const isSuperadmin = profile?.role === 'superadmin';
+  const isAdmin = profile?.role === 'admin' || isSuperadmin; // Um superadmin também é um admin
 
   return (
     <Sidebar className="border-r border-border/50 bg-background">
@@ -175,23 +176,25 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Sistema</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {settingsItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild tooltip={item.description}>
-                    <NavLink to={item.url} className={getNavClass}>
-                      <item.icon className="h-4 w-4" />
-                      <span>{item.title}</span>
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {isAdmin && ( // Renderiza a seção "Sistema" apenas para admins e superadmins
+          <SidebarGroup>
+            <SidebarGroupLabel>Sistema</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {systemItems.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild tooltip={item.description}>
+                      <NavLink to={item.url} className={getNavClass}>
+                        <item.icon className="h-4 w-4" />
+                        <span>{item.title}</span>
+                      </NavLink>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
 
         {isSuperadmin && (
           <SidebarGroup>
