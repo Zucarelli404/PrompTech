@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -249,7 +250,8 @@ export default function Segmentacao() {
                 <p className="text-sm text-muted-foreground mt-1">
                   Segmento "Investidores Iniciantes" com crescimento de 45% - considere aumentar investimento em marketing.
                 </p>
-              </div></CardContent>
+              </div>
+            </CardContent>
           </Card>
 
           <Card className="transition-all duration-200 hover:scale-[1.005]">
@@ -260,6 +262,7 @@ export default function Segmentacao() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
+              {/* Conteúdo da CardContent */}
               <div className="flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 hover:shadow-md">
                 <div className="w-2 h-2 rounded-full bg-primary" />
                 <div className="flex-1">

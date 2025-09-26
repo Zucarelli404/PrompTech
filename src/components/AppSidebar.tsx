@@ -91,8 +91,8 @@ const settingsItems = [
 
 export function AppSidebar() {
   const { state } = useSidebar();
-  const location = useLocation();
-  const currentPath = location.pathname;
+  // const location = useLocation(); // Removido: currentPath não é mais usado
+  // const currentPath = location.pathname; // Removido: currentPath não é mais usado
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive

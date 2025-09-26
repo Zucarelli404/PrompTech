@@ -17,7 +17,7 @@ import {
   Clock,
   DollarSign,
   Users
-} from "lucide-react"; // Removido Building
+} from "lucide-react";
 
 export default function Previsoes() {
   const [periodoAtivo, setPeriodoAtivo] = useState("trimestre");
@@ -370,7 +370,7 @@ export default function Previsoes() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-primary}>{alerta.acao}</p>
+                    <p className="text-sm font-medium text-primary">{alerta.acao}</p>
                     <Button size="sm" variant="outline">Ação</Button>
                   </div>
                 </div>
