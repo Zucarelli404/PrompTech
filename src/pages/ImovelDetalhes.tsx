@@ -4,9 +4,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useImovel } from "@/hooks/use-imoveis";
-import { ImovelHeader } from "@/components/imovel-detalhes/ImovelHeader"; // Importação corrigida
+import { ImovelHeader } from "@/components/imovel-detalhes/ImovelHeader";
 import { ImovelMainInfo } from "@/components/imoveis/ImovelMainInfo";
-import { ImovelStatsCard } from "@/components/imovel-detalhes/ImovelStatsCard"; // Importação corrigida
+import { ImovelStatsCard } from "@/components/imovel-detalhes/ImovelStatsCard";
 import { ImovelDetailsTab } from "@/components/imoveis/ImovelDetailsTab";
 import { ImovelCompatibleClientsTab } from "@/components/imoveis/ImovelCompatibleClientsTab";
 import { ImovelFinancingTab } from "@/components/imoveis/ImovelFinancingTab";
@@ -61,7 +61,7 @@ export default function ImovelDetalhes() {
     <div className="space-y-6">
       <ImovelHeader />
 
-      <ImovelMainInfo imovel={imovel} formatarPreco={formatarPreco} />
+      <ImovelMainInfo imovel={imovel} />
       
       <ImovelStatsCard imovel={imovel} />
 

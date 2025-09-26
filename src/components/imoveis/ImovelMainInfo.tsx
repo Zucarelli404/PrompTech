@@ -8,13 +8,14 @@ import {
   Home,
 } from "lucide-react";
 import { Imovel } from "@/types/imovel";
+import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco diretamente
 
 interface ImovelMainInfoProps {
   imovel: Imovel;
-  formatarPreco: (preco: number, status: string) => string;
+  // formatarPreco: (preco: number, status: string) => string; // Removido
 }
 
-export function ImovelMainInfo({ imovel, formatarPreco }: ImovelMainInfoProps) {
+export function ImovelMainInfo({ imovel }: ImovelMainInfoProps) { // Removido formatarPreco das props
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="lg:col-span-2">
