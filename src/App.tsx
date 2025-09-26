@@ -14,6 +14,7 @@ import Segmentacao from "./pages/Segmentacao";
 import Previsoes from "./pages/Previsoes";
 import Analises from "./pages/Analises";
 import Relatorios from "./pages/Relatorios";
+import ApiPage from "./pages/ApiPage"; // Importando a nova página da API
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "next-themes";
 
@@ -21,7 +22,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider defaultTheme="dark" attribute="class"> {/* Alterado defaultTheme para "dark" */}
+    <ThemeProvider defaultTheme="dark" attribute="class">
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -45,6 +46,7 @@ const App = () => (
                     <Route path="/previsoes" element={<Previsoes />} />
                     <Route path="/analises" element={<Analises />} />
                     <Route path="/relatorios" element={<Relatorios />} />
+                    <Route path="/api" element={<ApiPage />} /> {/* Nova rota para a página da API */}
                     {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                     <Route path="*" element={<NotFound />} />
                   </Routes>

@@ -9,6 +9,7 @@ import {
   Target,
   TrendingUp,
   Building2,
+  Code, // Importando o ícone Code para a API
 } from "lucide-react";
 
 import {
@@ -24,7 +25,6 @@ import {
   SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
-// import { ThemeToggle } from "@/components/ui/ThemeToggle"; // Removido ThemeToggle
 
 const navigationItems = [
   {
@@ -80,6 +80,12 @@ const settingsItems = [
     url: "/relatorios",
     icon: FileText,
     description: "Exportar dados",
+  },
+  {
+    title: "API", // Novo item para a API
+    url: "/api",
+    icon: Code,
+    description: "Documentação e gerenciamento da API",
   },
   {
     title: "Configurações",
@@ -170,7 +176,6 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border/50 p-4">
-        {/* ThemeToggle removido */}
         {state !== "collapsed" && (
           <div className="text-xs text-muted-foreground mt-4">
             © 2024 PropTech Dashboard
