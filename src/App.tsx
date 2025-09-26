@@ -15,43 +15,46 @@ import Previsoes from "./pages/Previsoes";
 import Analises from "./pages/Analises";
 import Relatorios from "./pages/Relatorios";
 import NotFound from "./pages/NotFound";
+import { ThemeProvider } from "next-themes"; // Importando ThemeProvider
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <SidebarProvider>
-          <div className="min-h-screen flex w-full bg-white">
-            <AppSidebar />
-            <SidebarInset className="bg-white">
-              <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 px-4"> {/* Alterado de bg-background/95 para bg-card/95 */}
-                <SidebarTrigger />
-                <div className="flex-1" />
-              </header>
-              <main className="flex-1 p-6 bg-white">
-                <Routes>
-                  <Route path="/" element={<Dashboard />} />
-                  <Route path="/clientes" element={<Clientes />} />
-                  <Route path="/imoveis" element={<Imoveis />} />
-                  <Route path="/imovel/:id" element={<ImovelDetalhes />} />
-                  <Route path="/mapa" element={<MapaDemanda />} />
-                  <Route path="/segmentos" element={<Segmentacao />} />
-                  <Route path="/previsoes" element={<Previsoes />} />
-                  <Route path="/analises" element={<Analises />} />
-                  <Route path="/relatorios" element={<Relatorios />} />
-                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </main>
-            </SidebarInset>
-          </div>
-        </SidebarProvider>
-      </BrowserRouter>
-    </TooltipProvider>
+    <ThemeProvider defaultTheme="light" attribute="class"> {/* Adicionado ThemeProvider */}
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <SidebarProvider>
+            <div className="min-h-screen flex w-full bg-white">
+              <AppSidebar />
+              <SidebarInset className="bg-white">
+                <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 px-4">
+                  <SidebarTrigger />
+                  <div className="flex-1" />
+                </header>
+                <main className="flex-1 p-6 bg-white">
+                  <Routes>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/clientes" element={<Clientes />} />
+                    <Route path="/imoveis" element={<Imoveis />} />
+                    <Route path="/imovel/:id" element={<ImovelDetalhes />} />
+                    <Route path="/mapa" element={<MapaDemanda />} />
+                    <Route path="/segmentos" element={<Segmentacao />} />
+                    <Route path="/previsoes" element={<Previsoes />} />
+                    <Route path="/analises" element={<Analises />} />
+                    <Route path="/relatorios" element={<Relatorios />} />
+                    {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </main>
+              </SidebarInset>
+            </div>
+          </SidebarProvider>
+        </BrowserRouter>
+      </TooltipProvider>
+    </ThemeProvider> {/* Fechando ThemeProvider */}
   </QueryClientProvider>
 );
 

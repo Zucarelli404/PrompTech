@@ -25,6 +25,7 @@ import {
   SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { ThemeToggle } from "@/components/ui/ThemeToggle"; // Importando ThemeToggle
 
 const navigationItems = [
   {
@@ -173,8 +174,9 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="border-t border-border/50 p-4">
+        <ThemeToggle /> {/* Adicionado o ThemeToggle aqui */}
         {state !== "collapsed" && (
-          <div className="text-xs text-muted-foreground">
+          <div className="text-xs text-muted-foreground mt-4">
             © 2024 PropTech Dashboard
           </div>
         )}
