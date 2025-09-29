@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"; // Adicionado importação para Tabs
 import { 
   TrendingUp, 
   Target, 
@@ -16,7 +17,7 @@ import {
   Clock,
   DollarSign,
   Users,
-  Loader2
+  // Loader2 // Removido importação não utilizada
 } from "lucide-react";
 import { useTranslation } from "react-i18next"; // Importar useTranslation
 

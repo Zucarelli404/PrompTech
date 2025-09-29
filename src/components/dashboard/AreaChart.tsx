@@ -7,7 +7,7 @@ import {
   ResponsiveContainer,
   Tooltip
 } from "recharts";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+// import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 interface AreaChartProps {
   title: string;
@@ -28,7 +28,7 @@ export function AreaChart({
   secondaryKey = "secondary",
   dateKey = "date",
 }: AreaChartProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  // const { t } = useTranslation('common'); // Inicializar useTranslation
 
   return (
     <Card>

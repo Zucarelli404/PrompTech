@@ -16,13 +16,23 @@ import {
   Heart,
   Search,
   DollarSign,
-  Loader2
+  Loader2,
+  PlusCircle
 } from "lucide-react";
 import { useImoveis } from "@/hooks/use-imoveis";
 import { useImoveisSummaryStats } from "@/hooks/use-imoveis-summary-stats";
 import { formatarPreco } from "@/lib/utils";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next"; // Importar useTranslation
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { PropertyForm } from "@/components/imoveis/PropertyForm";
 
 export default function Imoveis() {
   const { t } = useTranslation('common'); // Inicializar useTranslation
@@ -30,6 +40,7 @@ export default function Imoveis() {
   const [filtroTipo, setFiltroTipo] = useState("todos");
   const [filtroStatus, setFiltroStatus] = useState("todos");
   const [busca, setBusca] = useState("");
+  const [isAddPropertyDialogOpen, setIsAddPropertyDialogOpen] = useState(false);
 
   const { data: imoveis, isLoading: isLoadingImoveis, isError: isErrorImoveis, error: errorImoveis } = useImoveis();
   const { data: summaryStats, isLoading: isLoadingSummaryStats, isError: isErrorSummaryStats, error: errorSummaryStats } = useImoveisSummaryStats();
@@ -81,11 +92,30 @@ export default function Imoveis() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col space-y-4">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground">{t("properties")}</h1>
-          <p className="text-muted-foreground">
-            {t("property_catalog")}
-          </p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-foreground">{t("properties")}</h1>
+            <p className="text-muted-foreground">
+              {t("property_catalog")}
+            </p>
+          </div>
+          <Dialog open={isAddPropertyDialogOpen} onOpenChange={setIsAddPropertyDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="flex items-center gap-2">
+                <PlusCircle className="h-4 w-4" />
+                {t("add_new_property")}
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>{t("add_new_property")}</DialogTitle>
+                <DialogDescription>
+                  {t("fill_details_add_new_property")}
+                </DialogDescription>
+              </DialogHeader>
+              <PropertyForm onSuccess={() => setIsAddPropertyDialogOpen(false)} />
+            </DialogContent>
+          </Dialog>
         </div>
 
         {/* Estatísticas Gerais */}

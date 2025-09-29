@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, MapPin, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+// import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 interface RankingItem {
   name: string;
@@ -23,7 +23,7 @@ export function RankingCard({
   valueType = "number",
   icon = "trend" 
 }: RankingCardProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  // const { t } = useTranslation('common'); // Inicializar useTranslation
 
   const getIcon = () => {
     switch (icon) {

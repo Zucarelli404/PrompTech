@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+// import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 interface MetricCardProps {
   title: string;
@@ -22,7 +22,7 @@ export function MetricCard({
   variant = "default",
   icon,
 }: MetricCardProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  // const { t } = useTranslation('common'); // Inicializar useTranslation
 
   const getTrendIcon = () => {
     switch (trend) {
