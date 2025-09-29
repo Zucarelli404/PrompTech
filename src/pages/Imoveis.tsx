@@ -23,7 +23,7 @@ import { useImoveis } from "@/hooks/use-imoveis";
 import { useImoveisSummaryStats } from "@/hooks/use-imoveis-summary-stats";
 import { formatarPreco } from "@/lib/utils";
 import { useMemo } from "react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 import {
   Dialog,
   DialogContent,
@@ -35,7 +35,7 @@ import {
 import { PropertyForm } from "@/components/imoveis/PropertyForm";
 
 export default function Imoveis() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const navigate = useNavigate();
   const [filtroTipo, setFiltroTipo] = useState("todos");
   const [filtroStatus, setFiltroStatus] = useState("todos");
@@ -47,7 +47,7 @@ export default function Imoveis() {
 
   const allLoading = isLoadingImoveis || isLoadingSummaryStats;
   const anyError = isErrorImoveis || isErrorSummaryStats;
-  const errorMessage = errorImoveis?.message || errorSummaryStats?.message || t("unexpected_error_loading_dashboard");
+  const errorMessage = errorImoveis?.message || errorSummaryStats?.message || t("unexpected_error_occurred");
 
   const imoveisFiltrados = useMemo(() => {
     return imoveis?.filter(imovel => {

@@ -1,10 +1,10 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Code, ExternalLink, BookOpen, ChevronRight, Settings, CheckCircle } from "lucide-react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 export default function ApiPage() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const supabaseProjectId = "kuklwvzchylgjoodktfn";
 
   const openExternalLink = (url: string) => {

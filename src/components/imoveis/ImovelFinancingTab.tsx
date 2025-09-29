@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calculator, DollarSign } from "lucide-react";
 import { Imovel } from "@/types/imovel";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface ImovelFinancingTabProps {
   imovel: Imovel;
@@ -10,7 +10,7 @@ interface ImovelFinancingTabProps {
 }
 
 export function ImovelFinancingTab({ imovel, formatarPreco }: ImovelFinancingTabProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
 
   return (
     <div className="space-y-6">

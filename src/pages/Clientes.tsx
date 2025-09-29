@@ -6,10 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ClientFilters } from "@/components/clients/ClientFilters";
 import { ClientList } from "@/components/clients/ClientList";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 export default function Clientes() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const [searchTerm, setSearchTerm] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [filters, setFilters] = useState({

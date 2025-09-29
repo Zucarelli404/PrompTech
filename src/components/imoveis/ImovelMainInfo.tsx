@@ -9,14 +9,14 @@ import {
 } from "lucide-react";
 import { Imovel } from "@/types/imovel";
 import { formatarPreco } from "@/lib/utils";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface ImovelMainInfoProps {
   imovel: Imovel;
 }
 
 export function ImovelMainInfo({ imovel }: ImovelMainInfoProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

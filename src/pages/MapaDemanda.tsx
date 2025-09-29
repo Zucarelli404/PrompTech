@@ -21,10 +21,10 @@ import { useEstatisticasGeraisDemanda } from "@/hooks/use-estatisticas-gerais-de
 import { RegiaoDemanda } from "@/types/regiao_demanda";
 import { InsightMercado } from "@/types/insight_mercado";
 import { formatarPreco } from "@/lib/utils";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 export default function MapaDemanda() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const [filtroTendencia, setFiltroTendencia] = useState("todas");
   const [ordenacao, setOrdenacao] = useState("demanda");
 
@@ -156,7 +156,7 @@ export default function MapaDemanda() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{estatisticasGerais?.oportunidades_detectadas || 0}</div>
-              <p className="text-xs text-muted-foreground">
+              <p className className="text-xs text-muted-foreground">
                 {t("identified")}
               </p>
             </CardContent>
@@ -178,11 +178,10 @@ export default function MapaDemanda() {
                 <div key={insight.id} className="p-4 border rounded-lg transition-all duration-200 hover:shadow-md">
                   <div className="flex items-center justify-between mb-2">
                     <Badge 
-                      variant={insight.urgencia === 'alta' ? 'destructive' : 
+                      variant={insight.urgencia === 'alta' ? 'danger' : 
                                insight.urgencia === 'media' ? 'default' : 'secondary'}
                     >
-                      {insight.urgencia === 'alta' ? t("urgent") : 
-                       insight.urgencia === 'media' ? t("important") : t("informative")}
+                      {t(insight.urgencia)}
                     </Badge>
                     <Badge variant="outline">{t(insight.tipo)}</Badge>
                   </div>

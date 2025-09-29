@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { useSession } from '@/context/SessionContext';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { useTranslation } from 'react-i18next'; // Importar useTranslation
+import { useTranslation } from 'react-i18next';
 
 interface AdminProtectedRouteProps {
   children: React.ReactNode;
@@ -11,7 +11,7 @@ interface AdminProtectedRouteProps {
 }
 
 export const AdminProtectedRoute = ({ children, requiredRole = 'admin' }: AdminProtectedRouteProps) => {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { session, profile, isLoading } = useSession();
 
   if (isLoading) {

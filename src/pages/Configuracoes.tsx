@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   User,
@@ -22,10 +21,10 @@ import { useCompany } from "@/hooks/use-company";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 export default function Configuracoes() {
-  const { t, i18n } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { user, profile, isLoading: isLoadingSession } = useSession();
   const { data: company, isLoading: isLoadingCompany } = useCompany();
   const queryClient = useQueryClient();
@@ -34,7 +33,6 @@ export default function Configuracoes() {
   const [lastName, setLastName] = useState(profile?.last_name || "");
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || "");
   const [companyName, setCompanyName] = useState(company?.name || "");
-  const [language, setLanguage] = useState(i18n.language); // Usar o idioma atual do i18n
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [inAppNotifications, setInAppNotifications] = useState(true);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -52,11 +50,6 @@ export default function Configuracoes() {
       setCompanyName(company.name || "");
     }
   }, [profile, company]);
-
-  // Atualiza o idioma quando o i18n.language muda
-  useEffect(() => {
-    setLanguage(i18n.language);
-  }, [i18n.language]);
 
   const isLoading = isLoadingSession || isLoadingCompany;
 
@@ -150,11 +143,6 @@ export default function Configuracoes() {
     } finally {
       setIsUploadingAvatar(false);
     }
-  };
-
-  const handleLanguageChange = (newLang: string) => {
-    i18n.changeLanguage(newLang);
-    setLanguage(newLang);
   };
 
   if (isLoading) {
@@ -284,7 +272,7 @@ export default function Configuracoes() {
           </CardContent>
         </Card>
 
-        {/* Configurações Gerais */}
+        {/* Configurações Gerais (Idioma removido) */}
         <Card className="transition-all duration-200 hover:scale-[1.005]">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -298,15 +286,7 @@ export default function Configuracoes() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="language">{t("language")}</Label>
-              <Select value={language} onValueChange={handleLanguageChange}>
-                <SelectTrigger id="language">
-                  <SelectValue placeholder={t("select_language")} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pt">{t("portuguese_brazil")}</SelectItem>
-                  <SelectItem value="en">{t("english_us")}</SelectItem>
-                </SelectContent>
-              </Select>
+              <Input id="language" value={t("portuguese_brazil")} disabled />
             </div>
           </CardContent>
         </Card>

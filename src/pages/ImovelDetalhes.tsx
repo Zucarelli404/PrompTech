@@ -10,10 +10,10 @@ import { ImovelStatsCard } from "@/components/imovel-detalhes/ImovelStatsCard";
 import { ImovelDetailsTab } from "@/components/imoveis/ImovelDetailsTab";
 import { ImovelCompatibleClientsTab } from "@/components/imoveis/ImovelCompatibleClientsTab";
 import { ImovelFinancingTab } from "@/components/imoveis/ImovelFinancingTab";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 export default function ImovelDetalhes() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [abaSelecionada, setAbaSelecionada] = useState("detalhes");

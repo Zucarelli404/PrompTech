@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Share2, Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface ImovelHeaderProps {
   onShare?: () => void;
@@ -9,7 +9,8 @@ interface ImovelHeaderProps {
 }
 
 export function ImovelHeader({ onShare, onFavorite }: ImovelHeaderProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
+
   const navigate = useNavigate();
 
   return (

@@ -6,14 +6,14 @@ import { useAlertas } from "@/hooks/use-alertas";
 import { Alerta } from "@/types/alerta";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface AlertCardProps {
   title: string;
 }
 
 export function AlertCard({ title }: AlertCardProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { data: alerts, isLoading, isError, error } = useAlertas();
 
   const getAlertIcon = (type: Alerta["type"]) => {

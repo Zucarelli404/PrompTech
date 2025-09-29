@@ -1,13 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Imovel } from "@/types/imovel";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface ImovelDetailsTabProps {
   imovel: Imovel;
 }
 
 export function ImovelDetailsTab({ imovel }: ImovelDetailsTabProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
 
   return (
     <div className="space-y-6">

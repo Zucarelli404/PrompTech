@@ -41,7 +41,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 // Schema de validação para o novo usuário
 const newUserSchema = z.object({
@@ -56,7 +56,7 @@ const newUserSchema = z.object({
 });
 
 export default function UserManagement() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { profile: currentUserProfile, isLoading: isLoadingSession } = useSession();
   const { data: users, isLoading: isLoadingUsers, isError: isErrorUsers, error: errorUsers } = useProfiles();
   const { data: companies, isLoading: isLoadingCompanies, isError: isErrorCompanies, error: errorCompanies } = useCompanies();

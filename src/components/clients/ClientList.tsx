@@ -18,7 +18,7 @@ import {
 import { useClientes } from "@/hooks/use-clientes";
 import { Cliente } from "@/types/cliente";
 import { formatarPreco } from "@/lib/utils";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface ClientListProps {
   searchTerm: string;
@@ -53,7 +53,7 @@ const propensaoColors = {
 };
 
 export function ClientList({ searchTerm, filters }: ClientListProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { data: clients, isLoading, isError, error } = useClientes();
 
   if (isLoading) {

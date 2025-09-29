@@ -1,13 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Imovel } from "@/types/imovel";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface ImovelStatsCardProps {
   imovel: Imovel;
 }
 
 export function ImovelStatsCard({ imovel }: ImovelStatsCardProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
 
   return (
     <Card>

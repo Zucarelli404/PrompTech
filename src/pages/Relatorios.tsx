@@ -20,10 +20,10 @@ import { useRelatorios } from "@/hooks/use-relatorios";
 import { Relatorio } from "@/types/relatorio";
 import { useRelatoriosQuickStats } from "@/hooks/use-relatorios-quick-stats";
 import { useMemo } from "react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 const Relatorios = () => {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { data: relatorios, isLoading: isLoadingRelatorios, isError: isErrorRelatorios, error: errorRelatorios } = useRelatorios();
   const { data: quickStatsData, isLoading: isLoadingQuickStats, isError: isErrorQuickStats, error: errorQuickStats } = useRelatoriosQuickStats();
 

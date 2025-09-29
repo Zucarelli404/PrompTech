@@ -24,10 +24,10 @@ import { useAnalisesTimeSeriesData } from "@/hooks/use-analises-time-series-data
 import { useAnalisesTendenciasMercado } from "@/hooks/use-analises-tendencias-mercado";
 import { useAnalisesSummaryMetrics } from "@/hooks/use-analises-summary-metrics";
 import { useMemo } from "react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 const Analises = () => {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { data: conversionMetricsData, isLoading: isLoadingConversion, isError: isErrorConversion, error: errorConversion } = useFunilConversaoMetricas();
   const { data: segmentosData, isLoading: isLoadingSegmentos, isError: isErrorSegmentos, error: errorSegmentos } = useSegmentos();
   const { data: propertyPerformanceData, isLoading: isLoadingProperty, isError: isErrorProperty, error: errorProperty } = usePerformanceImovelTipo();
@@ -312,7 +312,7 @@ const Analises = () => {
                       </div>
                     </div>
                   </div>
-                ))}
+                  ))}
               </div>
             </CardContent>
           </Card>

@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface Column {
   key: string;
@@ -18,7 +18,7 @@ interface DataTableProps {
 }
 
 export function DataTable({ title, columns, data, maxRows = 10 }: DataTableProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const displayData = data.slice(0, maxRows);
 
   const formatValue = (value: any, column: Column) => {

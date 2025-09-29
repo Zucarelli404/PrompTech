@@ -5,10 +5,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { Building2, Loader2 } from "lucide-react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 export function CompanySwitcher() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { user, profile, companyId, isLoading: isLoadingSession } = useSession();
   const { data: companies, isLoading: isLoadingCompanies, isError: isErrorCompanies } = useCompanies();
   const queryClient = useQueryClient();
@@ -46,7 +46,7 @@ export function CompanySwitcher() {
       queryClient.invalidateQueries({ queryKey: ['insights_mercado'] });
       queryClient.invalidateQueries({ queryKey: ['regioes_demanda'] });
       queryClient.invalidateQueries({ queryKey: ['funil_conversao_metricas'] });
-      queryClient.invalidateQueries({ queryKey: ['performance_imoveis_tipo'] });
+      queryClient.invalidateQueries({ queryKey: ['performance_imovel_tipo'] });
       queryClient.invalidateQueries({ queryKey: ['company'] });
     } catch (error: any) {
       toast.error(t("error_switching_company", { message: error.message }));

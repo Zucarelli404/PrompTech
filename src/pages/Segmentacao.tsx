@@ -17,10 +17,10 @@ import {
 import { cn } from "@/lib/utils";
 import { useSegmentos } from "@/hooks/use-segmentos";
 import { Segmento } from "@/types/segmento";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 export default function Segmentacao() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const [segmentoAtivo, setSegmentoAtivo] = useState("todos");
 
   const { data: segmentos, isLoading, isError, error } = useSegmentos();

@@ -6,7 +6,7 @@ import { Users, Phone, Mail, Star, TrendingUp, Loader2 } from "lucide-react";
 import { Imovel } from "@/types/imovel";
 import { Cliente } from "@/types/cliente";
 import { useClientes } from "@/hooks/use-clientes";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 interface ClientWithCompatibility extends Cliente {
   compatibilidade?: number;
@@ -17,7 +17,7 @@ interface ImovelCompatibleClientsTabProps {
 }
 
 export function ImovelCompatibleClientsTab({ imovel }: ImovelCompatibleClientsTabProps) {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { data: allClients, isLoading, isError, error } = useClientes();
 
   // Function to calculate compatibility between client and property
