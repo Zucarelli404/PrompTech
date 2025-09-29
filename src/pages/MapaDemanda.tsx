@@ -156,7 +156,7 @@ export default function MapaDemanda() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{estatisticasGerais?.oportunidades_detectadas || 0}</div>
-              <p className className="text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {t("identified")}
               </p>
             </CardContent>

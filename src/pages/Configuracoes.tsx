@@ -21,10 +21,10 @@ import { useCompany } from "@/hooks/use-company";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 export default function Configuracoes() {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { user, profile, isLoading: isLoadingSession } = useSession();
   const { data: company, isLoading: isLoadingCompany } = useCompany();
   const queryClient = useQueryClient();
@@ -33,6 +33,7 @@ export default function Configuracoes() {
   const [lastName, setLastName] = useState(profile?.last_name || "");
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || "");
   const [companyName, setCompanyName] = useState(company?.name || "");
+  // const [language, setLanguage] = useState(i18n.language); // Removido
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [inAppNotifications, setInAppNotifications] = useState(true);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -50,6 +51,11 @@ export default function Configuracoes() {
       setCompanyName(company.name || "");
     }
   }, [profile, company]);
+
+  // Atualiza o idioma quando o i18n.language muda
+  // useEffect(() => {
+  //   setLanguage(i18n.language);
+  // }, [i18n.language]); // Removido
 
   const isLoading = isLoadingSession || isLoadingCompany;
 
@@ -144,6 +150,11 @@ export default function Configuracoes() {
       setIsUploadingAvatar(false);
     }
   };
+
+  // const handleLanguageChange = (newLang: string) => {
+  //   i18n.changeLanguage(newLang);
+  //   setLanguage(newLang);
+  // }; // Removido
 
   if (isLoading) {
     return (
@@ -272,7 +283,7 @@ export default function Configuracoes() {
           </CardContent>
         </Card>
 
-        {/* Configurações Gerais (Idioma removido) */}
+        {/* Configurações Gerais */}
         <Card className="transition-all duration-200 hover:scale-[1.005]">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -286,7 +297,8 @@ export default function Configuracoes() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="language">{t("language")}</Label>
-              <Input id="language" value={t("portuguese_brazil")} disabled />
+              {/* Seletor de idioma removido, pois o aplicativo agora é apenas em português */}
+              <Input value={t("portuguese_brazil")} disabled />
             </div>
           </CardContent>
         </Card>
