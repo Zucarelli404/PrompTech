@@ -12,7 +12,7 @@ import {
   Code,
   LogOut,
   UserCog,
-  ShieldCheck, 
+  ShieldCheck
 } from "lucide-react";
 
 import {
@@ -32,7 +32,7 @@ import { useSession } from "@/context/SessionContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { CompanySwitcher } from "@/components/layout/CompanySwitcher";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 const navigationItems = [
   {
@@ -106,7 +106,7 @@ const systemItems = [
 export function AppSidebar() {
   const { state } = useSidebar();
   const { session, profile } = useSession();
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
@@ -143,7 +143,7 @@ export function AppSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>{t("common:main")}</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("main")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navigationItems.map((item) => (
@@ -161,7 +161,7 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>{t("common:tools")}</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("tools")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {toolsItems.map((item) => (
@@ -180,7 +180,7 @@ export function AppSidebar() {
 
         {isAdmin && (
           <SidebarGroup>
-            <SidebarGroupLabel>{t("common:system")}</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("system")}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {systemItems.map((item) => (

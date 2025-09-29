@@ -1,0 +1,19 @@
+{
+  "api_page": "System API",
+  "manage_explore_api_features": "Manage and explore your system's API features.",
+  "api_documentation": "API Documentation",
+  "available_endpoints": "Available Endpoints",
+  "explore_resources": "Explore resources for clients, properties, segments, and more.",
+  "view_endpoints": "View Endpoints",
+  "integration_guide": "Integration Guide",
+  "step_by_step_integrate_app": "Step-by-step to integrate your application with the API.",
+  "read_guide": "Read Guide",
+  "api_keys": "API Keys",
+  "manage_access_permissions": "Manage your access keys and permissions.",
+  "manage_keys": "Manage Keys",
+  "api_status": "API Status",
+  "monitor_availability_performance": "Monitor the availability and performance of API services.",
+  "all_services_operational": "All services operational",
+  "last_updated_now": "Last updated: now",
+  "view_status_page": "View Status Page"
+}

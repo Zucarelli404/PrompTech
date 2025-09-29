@@ -26,10 +26,10 @@ import { useDashboardCanalPerformance } from "@/hooks/use-dashboard-canal-perfor
 import { useClientes } from "@/hooks/use-clientes";
 import { useDashboardSummaryStats } from "@/hooks/use-dashboard-summary-stats";
 import { useMemo } from "react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 export default function Dashboard() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation(['common', 'dashboard']);
   const { data: executiveMetricsData, isLoading: isLoadingExecutiveMetrics, isError: isErrorExecutiveMetrics, error: errorExecutiveMetrics } = useDashboardExecutiveMetrics();
   const { data: funnelMetricsData, isLoading: isLoadingFunnelMetrics, isError: isErrorFunnelMetrics, error: errorFunnelMetrics } = useFunilConversaoMetricas();
   const { data: timeSeriesData, isLoading: isLoadingTimeSeries, isError: isErrorTimeSeries, error: errorTimeSeries } = useDashboardTimeSeriesData();
@@ -40,7 +40,7 @@ export default function Dashboard() {
 
   const allLoading = isLoadingExecutiveMetrics || isLoadingFunnelMetrics || isLoadingTimeSeries || isLoadingRegioesDemanda || isLoadingCanalPerformance || isLoadingClientes || isLoadingSummaryStats;
   const anyError = isErrorExecutiveMetrics || isErrorFunnelMetrics || isErrorTimeSeries || isErrorRegioesDemanda || isErrorCanalPerformance || isErrorClientes || isErrorSummaryStats;
-  const errorMessage = errorExecutiveMetrics?.message || errorFunnelMetrics?.message || errorTimeSeries?.message || errorRegioesDemanda?.message || errorCanalPerformance?.message || errorClientes?.message || errorSummaryStats?.message || t("unexpected_error_loading_dashboard");
+  const errorMessage = errorExecutiveMetrics?.message || errorFunnelMetrics?.message || errorTimeSeries?.message || errorRegioesDemanda?.message || errorCanalPerformance?.message || errorClientes?.message || errorSummaryStats?.message || t("unexpected_error_loading_dashboard", { ns: 'dashboard' });
 
   // Mapear executiveMetricsData para o formato esperado pelo MetricCard
   const mappedExecutiveMetrics = useMemo(() => {
@@ -131,19 +131,19 @@ export default function Dashboard() {
   }, [summaryStatsData]);
 
   const tableColumns = [
-    { key: "nome", header: t("lead"), type: "text" as const },
-    { key: "origem", header: t("origin"), type: "text" as const },
-    { key: "bairro", header: t("neighborhood"), type: "text" as const },
-    { key: "valor", header: t("budget"), type: "currency" as const },
-    { key: "status", header: t("status"), type: "badge" as const },
-    { key: "sla", header: t("sla"), type: "text" as const },
+    { key: "nome", header: t("lead", { ns: 'dashboard' }), type: "text" as const },
+    { key: "origem", header: t("origin", { ns: 'dashboard' }), type: "text" as const },
+    { key: "bairro", header: t("neighborhood", { ns: 'dashboard' }), type: "text" as const },
+    { key: "valor", header: t("budget", { ns: 'dashboard' }), type: "currency" as const },
+    { key: "status", header: t("status", { ns: 'dashboard' }), type: "badge" as const },
+    { key: "sla", header: t("sla", { ns: 'dashboard' }), type: "text" as const },
   ];
 
   if (allLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">{t("loading_dashboard_data")}</p>
+        <p className="ml-2 text-muted-foreground">{t("loading_dashboard_data", { ns: 'dashboard' })}</p>
       </div>
     );
   }
@@ -152,7 +152,7 @@ export default function Dashboard() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <BuildingIcon className="h-12 w-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold mb-2">{t("error_loading_dashboard")}</h2>
+        <h2 className="text-2xl font-bold mb-2">{t("error_loading_dashboard", { ns: 'dashboard' })}</h2>
         <p className="text-muted-foreground mb-4">{errorMessage}</p>
         <Button onClick={() => window.location.reload()}>{t("try_again")}</Button>
       </div>
@@ -165,10 +165,10 @@ export default function Dashboard() {
         {/* Header */}
         <div className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {t("dashboard")}
+            {t("dashboard", { ns: 'dashboard' })}
           </h1>
           <p className="text-muted-foreground">
-            {t("executive_overview")}
+            {t("executive_overview", { ns: 'dashboard' })}
           </p>
         </div>
 
@@ -183,18 +183,18 @@ export default function Dashboard() {
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <FunnelChart
-              title={t("conversion_funnel")}
+              title={t("conversion_funnel", { ns: 'dashboard' })}
               data={mappedFunnelData}
             />
           </div>
-          <AlertCard title={t("operational_alerts")} />
+          <AlertCard title={t("operational_alerts", { ns: 'dashboard' })} />
         </div>
 
         {/* Time Series and Rankings */}
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <AreaChart
-              title={t("leads_qualification_last_6_months")}
+              title={t("leads_qualification_last_6_months", { ns: 'dashboard' })}
               data={timeSeriesData || []}
               color="#3b82f6"
               secondaryColor="#10b981"
@@ -204,7 +204,7 @@ export default function Dashboard() {
             />
           </div>
           <RankingCard
-            title={t("fastest_growing_neighborhoods")}
+            title={t("fastest_growing_neighborhoods", { ns: 'dashboard' })}
             items={mappedBairroRanking}
             valueType="number"
             icon="map"
@@ -214,13 +214,13 @@ export default function Dashboard() {
         {/* Performance and Data Tables */}
         <div className="grid gap-6 lg:grid-cols-2">
           <RankingCard
-            title={t("performance_by_channel")}
+            title={t("performance_by_channel", { ns: 'dashboard' })}
             items={mappedCanalPerformance}
             valueType="percentage"
             icon="trend"
           />
           <DataTable
-            title={t("recent_leads")}
+            title={t("recent_leads", { ns: 'dashboard' })}
             columns={tableColumns}
             data={mappedLeadsRecentes}
             maxRows={5}

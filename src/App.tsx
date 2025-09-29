@@ -22,12 +22,12 @@ import NotFound from "./pages/NotFound";
 import { SessionProvider, useSession } from "./context/SessionContext";
 import { AdminProtectedRoute } from "@/components/auth/AdminProtectedRoute";
 import { Loader2 } from "lucide-react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 const queryClient = new QueryClient();
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
   const { session, isLoading } = useSession();
 
   if (isLoading) {
@@ -48,7 +48,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
 const AppContent = () => {
   const { session, isLoading } = useSession();
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('common');
 
   if (isLoading) {
     return (

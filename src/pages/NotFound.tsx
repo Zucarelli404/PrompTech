@@ -1,9 +1,9 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
+import { useTranslation } from "react-i18next";
 
 const NotFound = () => {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('not_found');
   const location = useLocation();
 
   useEffect(() => {

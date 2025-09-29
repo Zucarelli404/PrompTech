@@ -1,10 +1,10 @@
 import { Auth } from '@supabase/auth-ui-react';
 import { ThemeSupa } from '@supabase/auth-ui-shared';
 import { supabase } from '@/integrations/supabase/client';
-import { useTranslation } from 'react-i18next'; // Importar useTranslation
+import { useTranslation } from 'react-i18next';
 
 export default function Login() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
+  const { t } = useTranslation('auth');
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
