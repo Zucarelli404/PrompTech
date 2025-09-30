@@ -1,7 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, MapPin, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
-// import { useTranslation } from "react-i18next"; // Removido, pois não é mais necessário
 
 interface RankingItem {
   name: string;
@@ -23,8 +22,6 @@ export function RankingCard({
   valueType = "number",
   icon = "trend" 
 }: RankingCardProps) {
-  // const { t } = useTranslation('common'); // Removido
-
   const getIcon = () => {
     switch (icon) {
       case "map":
@@ -63,7 +60,7 @@ export function RankingCard({
       <CardContent>
         <div className="space-y-4">
           {items.map((item, index) => (
-            <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 transition-all duration-200 hover:shadow-sm">
+            <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 transition-all duration-200 hover:shadow-sm"> {/* Adicionado transition-all duration-200 hover:shadow-sm */}
               <div className="flex items-center space-x-3">
                 <div className={cn(
                   "w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold",

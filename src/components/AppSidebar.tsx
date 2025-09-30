@@ -12,7 +12,7 @@ import {
   Code,
   LogOut,
   UserCog,
-  ShieldCheck
+  ShieldCheck, 
 } from "lucide-react";
 
 import {
@@ -31,82 +31,80 @@ import {
 import { useSession } from "@/context/SessionContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { CompanySwitcher } from "@/components/layout/CompanySwitcher";
-import { useTranslation } from "react-i18next";
+import { CompanySwitcher } from "@/components/layout/CompanySwitcher"; // Importando o CompanySwitcher
 
 const navigationItems = [
   {
-    titleKey: "dashboard",
+    title: "Dashboard",
     url: "/",
     icon: Home,
-    descriptionKey: "overview_indicators",
+    description: "Visão geral dos indicadores",
   },
   {
-    titleKey: "clients",
+    title: "Clientes",
     url: "/clientes",
     icon: Users,
-    descriptionKey: "lead_client_management",
+    description: "Gestão de leads e clientes",
   },
   {
-    titleKey: "properties",
+    title: "Imóveis",
     url: "/imoveis",
     icon: Building2,
-    descriptionKey: "property_catalog",
+    description: "Catálogo de propriedades",
   },
   {
-    titleKey: "analytics",
+    title: "Análises",
     url: "/analises",
     icon: BarChart3,
-    descriptionKey: "advanced_reports",
+    description: "Relatórios avançados",
   },
 ];
 
 const toolsItems = [
   {
-    titleKey: "demand_map",
+    title: "Mapa de Demanda",
     url: "/mapa",
     icon: MapPin,
-    descriptionKey: "geographical_visualization",
+    description: "Visualização geográfica",
   },
   {
-    titleKey: "segmentation",
+    title: "Segmentação",
     url: "/segmentos",
     icon: Target,
-    descriptionKey: "audience_analysis",
+    description: "Análise de público",
   },
   {
-    titleKey: "forecasts",
+    title: "Previsões",
     url: "/previsoes",
     icon: TrendingUp,
-    descriptionKey: "predictive_models",
+    description: "Modelos preditivos",
   },
 ];
 
-const systemItems = [
+const systemItems = [ // Renomeado para systemItems
   {
-    titleKey: "reports",
+    title: "Relatórios",
     url: "/relatorios",
     icon: FileText,
-    descriptionKey: "export_data",
+    description: "Exportar dados",
   },
   {
-    titleKey: "api",
+    title: "API",
     url: "/api",
     icon: Code,
-    descriptionKey: "api_docs_management",
+    description: "Documentação e gerenciamento da API",
   },
   {
-    titleKey: "settings",
+    title: "Configurações",
     url: "/configuracoes",
     icon: Settings,
-    descriptionKey: "system_settings",
+    description: "Ajustes do sistema",
   },
 ];
 
 export function AppSidebar() {
   const { state } = useSidebar();
   const { session, profile } = useSession();
-  const { t } = useTranslation('common');
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
@@ -135,7 +133,7 @@ export function AppSidebar() {
           {state !== "collapsed" && (
             <div>
               <h1 className="text-lg font-semibold text-foreground">PropTech</h1>
-              <p className="text-xs text-muted-foreground">{t("dashboard_crm")}</p>
+              <p className="text-xs text-muted-foreground">Dashboard CRM</p>
             </div>
           )}
         </div>
@@ -143,15 +141,15 @@ export function AppSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>{t("main")}</SidebarGroupLabel>
+          <SidebarGroupLabel>Principal</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navigationItems.map((item) => (
-                <SidebarMenuItem key={item.titleKey}>
-                  <SidebarMenuButton asChild tooltip={t(item.descriptionKey)}>
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild tooltip={item.description}>
                     <NavLink to={item.url} className={getNavClass}>
                       <item.icon className="h-4 w-4" />
-                      <span>{t(item.titleKey)}</span>
+                      <span>{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -161,15 +159,15 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>{t("tools")}</SidebarGroupLabel>
+          <SidebarGroupLabel>Ferramentas</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {toolsItems.map((item) => (
-                <SidebarMenuItem key={item.titleKey}>
-                  <SidebarMenuButton asChild tooltip={t(item.descriptionKey)}>
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild tooltip={item.description}>
                     <NavLink to={item.url} className={getNavClass}>
                       <item.icon className="h-4 w-4" />
-                      <span>{t(item.titleKey)}</span>
+                      <span>{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -178,17 +176,17 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {isAdmin && (
+        {isAdmin && ( // Renderiza a seção "Sistema" apenas para admins e superadmins
           <SidebarGroup>
-            <SidebarGroupLabel>{t("system")}</SidebarGroupLabel>
+            <SidebarGroupLabel>Sistema</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {systemItems.map((item) => (
-                  <SidebarMenuItem key={item.titleKey}>
-                    <SidebarMenuButton asChild tooltip={t(item.descriptionKey)}>
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild tooltip={item.description}>
                       <NavLink to={item.url} className={getNavClass}>
                         <item.icon className="h-4 w-4" />
-                        <span>{t(item.titleKey)}</span>
+                        <span>{item.title}</span>
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -202,24 +200,24 @@ export function AppSidebar() {
           <SidebarGroup>
             <SidebarGroupLabel className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4" />
-              {t("administration")}
+              Administração
             </SidebarGroupLabel>
             <SidebarGroupContent>
-              <CompanySwitcher />
+              <CompanySwitcher /> {/* Adicionando o CompanySwitcher aqui */}
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip={t("manage_companies")}>
+                  <SidebarMenuButton asChild tooltip="Gerenciar empresas">
                     <NavLink to="/companies" className={getNavClass}>
                       <Building2 className="h-4 w-4" />
-                      <span>{t("manage_companies")}</span>
+                      <span>Gerenciar Empresas</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip={t("manage_users")}>
+                  <SidebarMenuButton asChild tooltip="Gerenciar usuários">
                     <NavLink to="/users" className={getNavClass}>
                       <UserCog className="h-4 w-4" />
-                      <span>{t("manage_users")}</span>
+                      <span>Gerenciar Usuários</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -236,11 +234,11 @@ export function AppSidebar() {
           onClick={handleLogout}
         >
           <LogOut className="h-4 w-4 mr-2" />
-          {state !== "collapsed" && <span>{t("logout")}</span>}
+          {state !== "collapsed" && <span>Sair</span>}
         </Button>
         {state !== "collapsed" && (
           <div className="text-xs text-muted-foreground mt-4">
-            {t("footer_copyright")}
+            © 2024 PropTech Dashboard
           </div>
         )}
       </SidebarFooter>

@@ -6,10 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ClientFilters } from "@/components/clients/ClientFilters";
 import { ClientList } from "@/components/clients/ClientList";
-import { useTranslation } from "react-i18next";
+// import { useClientes } from "@/hooks/use-clientes"; // Removido: ClientList já busca os dados
 
 export default function Clientes() {
-  const { t } = useTranslation('common');
   const [searchTerm, setSearchTerm] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [filters, setFilters] = useState({
@@ -20,6 +19,9 @@ export default function Clientes() {
     origem: "all",
     timeframe: "all",
   });
+
+  // Removido: ClientList agora é responsável por buscar e filtrar seus próprios dados
+  // const { data: clients, isLoading, isError, error } = useClientes(); 
 
   const handleFilterChange = (key: string, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
@@ -41,24 +43,29 @@ export default function Clientes() {
     (value) => value !== "all"
   ).length;
 
+  // isLoading, isError e error agora são gerenciados dentro de ClientList
+  // Para a página Clientes, podemos simular um estado de carregamento/erro se necessário,
+  // mas para a lista, o ClientList já cuida disso.
+  // Por enquanto, vamos assumir que ClientList gerencia seu próprio estado.
+
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">{t("clients")}</h1>
+          <h1 className="text-3xl font-bold text-foreground">Clientes</h1>
           <p className="text-muted-foreground">
-            {t("lead_client_management")}
+            Gerencie leads e acompanhe o pipeline de vendas
           </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm">
             <Download className="h-4 w-4 mr-2" />
-            {t("export")}
+            Exportar
           </Button>
           <Button variant="outline" size="sm">
             <MessageCircle className="h-4 w-4 mr-2" />
-            {t("whatsapp_campaigns")}
+            Campanhas WhatsApp
           </Button>
         </div>
       </div>
@@ -70,7 +77,7 @@ export default function Clientes() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder={t("search_by_name_email_phone")}
+                placeholder="Buscar por nome, email, telefone..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -82,7 +89,7 @@ export default function Clientes() {
               className="relative"
             >
               <Filter className="h-4 w-4 mr-2" />
-              {t("filters")}
+              Filtros
               {activeFiltersCount > 0 && (
                 <Badge
                   variant="secondary"
@@ -94,7 +101,7 @@ export default function Clientes() {
             </Button>
             {activeFiltersCount > 0 && (
               <Button variant="ghost" size="sm" onClick={clearFilters}>
-                {t("clear")}
+                Limpar
               </Button>
             )}
           </div>
@@ -107,6 +114,8 @@ export default function Clientes() {
         )}
       </Card>
 
+      {/* Client List */}
+      {/* ClientList agora gerencia seu próprio estado de carregamento/erro */}
       <ClientList searchTerm={searchTerm} filters={filters} />
     </div>
   );

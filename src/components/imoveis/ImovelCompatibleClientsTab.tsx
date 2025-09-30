@@ -6,7 +6,6 @@ import { Users, Phone, Mail, Star, TrendingUp, Loader2 } from "lucide-react";
 import { Imovel } from "@/types/imovel";
 import { Cliente } from "@/types/cliente";
 import { useClientes } from "@/hooks/use-clientes";
-import { useTranslation } from "react-i18next";
 
 interface ClientWithCompatibility extends Cliente {
   compatibilidade?: number;
@@ -17,7 +16,6 @@ interface ImovelCompatibleClientsTabProps {
 }
 
 export function ImovelCompatibleClientsTab({ imovel }: ImovelCompatibleClientsTabProps) {
-  const { t } = useTranslation('common');
   const { data: allClients, isLoading, isError, error } = useClientes();
 
   // Function to calculate compatibility between client and property
@@ -74,7 +72,7 @@ export function ImovelCompatibleClientsTab({ imovel }: ImovelCompatibleClientsTa
       <Card>
         <CardContent className="flex items-center justify-center min-h-[200px]">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <p className="ml-2 text-muted-foreground">{t("loading_compatible_clients")}</p>
+          <p className="ml-2 text-muted-foreground">Buscando clientes compatíveis...</p>
         </CardContent>
       </Card>
     );
@@ -85,8 +83,8 @@ export function ImovelCompatibleClientsTab({ imovel }: ImovelCompatibleClientsTa
       <Card>
         <CardContent className="flex flex-col items-center justify-center min-h-[200px] text-center text-destructive">
           <Users className="h-12 w-12 mb-4" />
-          <h3 className="text-lg font-semibold mb-2">{t("error_loading_clients")}</h3>
-          <p className="text-muted-foreground">{error?.message || t("unexpected_error_occurred")}</p>
+          <h3 className="text-lg font-semibold mb-2">Erro ao carregar clientes</h3>
+          <p className="text-muted-foreground">{error?.message || "Ocorreu um erro inesperado."}</p>
         </CardContent>
       </Card>
     );
@@ -129,30 +127,30 @@ export function ImovelCompatibleClientsTab({ imovel }: ImovelCompatibleClientsTa
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5" />
-            {t("clients_matching_profile")}
+            Clientes que se Encaixam no Perfil
           </CardTitle>
           <CardDescription>
-            {t("high_compatibility_clients")}
+            Clientes com alta compatibilidade baseada em orçamento, preferências e perfil
           </CardDescription>
         </CardHeader>
         <CardContent>
           {clientesCompativeis.length === 0 ? (
             <div className="text-center py-8">
               <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">{t("no_compatible_clients")}</h3>
+              <h3 className="text-lg font-semibold mb-2">Nenhum cliente compatível</h3>
               <p className="text-muted-foreground">
-                {t("no_clients_match_property_profile")}
+                Não foram encontrados clientes que se encaixam no perfil deste imóvel
               </p>
             </div>
           ) : (
             <div className="space-y-4">
               <div className="flex justify-between items-center mb-4">
                 <h4 className="text-lg font-semibold">
-                  {t("clients_found", { count: clientesCompativeis.length, count_plural: clientesCompativeis.length !== 1 ? "s" : "" })}
+                  {clientesCompativeis.length} clientes encontrados
                 </h4>
                 <Button className="bg-primary hover:bg-primary/90">
                   <TrendingUp className="h-4 w-4 mr-2" />
-                  {t("make_campaign")}
+                  FAZER CAMPANHA
                 </Button>
               </div>
               {clientesCompativeis.map((cliente) => (
@@ -168,8 +166,8 @@ export function ImovelCompatibleClientsTab({ imovel }: ImovelCompatibleClientsTa
                       <div className="flex items-center gap-2">
                         <h4 className="font-semibold">{cliente.nome}</h4>
                         <Badge className={getStatusColor(cliente.status)}>
-                          {cliente.status === 'cliente' ? t("client") : 
-                           cliente.status === 'lead_quente' ? t("hot_lead") : t("warm_lead")}
+                          {cliente.status === 'cliente' ? 'Cliente' : 
+                           cliente.status === 'lead_quente' ? 'Lead Quente' : 'Lead Morno'}
                         </Badge>
                       </div>
                       <p className="text-sm text-muted-foreground">{cliente.perfil}</p>
@@ -193,20 +191,20 @@ export function ImovelCompatibleClientsTab({ imovel }: ImovelCompatibleClientsTa
                     {cliente.score !== undefined && (
                       <div className="flex items-center gap-2">
                         <Star className="h-4 w-4 text-warning" />
-                        <span className="text-sm font-medium">{t("score")} {cliente.score}</span>
+                        <span className="text-sm font-medium">Score: {cliente.score}</span>
                       </div>
                     )}
                     <div className={`text-lg font-bold ${getCompatibilidadeColor(cliente.compatibilidade)}`}>
-                      {cliente.compatibilidade}% {t("compatible")}
+                      {cliente.compatibilidade}% compatível
                     </div>
                     <div className="flex gap-2">
                       <Button size="sm" variant="outline">
                         <Phone className="h-4 w-4 mr-1" />
-                        {t("call")}
+                        Ligar
                       </Button>
                       <Button size="sm">
                         <Mail className="h-4 w-4 mr-1" />
-                        {t("email_button")}
+                        Email
                       </Button>
                     </div>
                   </div>

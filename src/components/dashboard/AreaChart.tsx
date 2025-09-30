@@ -7,16 +7,15 @@ import {
   ResponsiveContainer,
   Tooltip
 } from "recharts";
-// import { useTranslation } from "react-i18next"; // Removido, pois não é mais necessário
 
 interface AreaChartProps {
   title: string;
-  data: Array<Record<string, any>>;
+  data: Array<Record<string, any>>; // Alterado para ser mais genérico
   color?: string;
   secondaryColor?: string;
   valueKey?: string;
   secondaryKey?: string;
-  dateKey?: string;
+  dateKey?: string; // Nova propriedade para a chave da data
 }
 
 export function AreaChart({ 
@@ -26,10 +25,8 @@ export function AreaChart({
   secondaryColor = "#10b981",
   valueKey = "value",
   secondaryKey = "secondary",
-  dateKey = "date",
+  dateKey = "date", // Valor padrão para compatibilidade
 }: AreaChartProps) {
-  // const { t } = useTranslation('common'); // Removido
-
   return (
     <Card>
       <CardHeader>
@@ -52,7 +49,7 @@ export function AreaChart({
                 )}
               </defs>
               <XAxis 
-                dataKey={dateKey}
+                dataKey={dateKey} // Usando a nova propriedade dateKey
                 tick={{ fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}

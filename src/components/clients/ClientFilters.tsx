@@ -6,7 +6,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useTranslation } from "react-i18next";
 
 interface ClientFiltersProps {
   filters: {
@@ -21,130 +20,128 @@ interface ClientFiltersProps {
 }
 
 export function ClientFilters({ filters, onFilterChange }: ClientFiltersProps) {
-  const { t } = useTranslation('common');
-
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       <div className="space-y-2">
-        <Label htmlFor="status">{t("lead_status")}</Label>
+        <Label htmlFor="status">Status do Lead</Label>
         <Select
           value={filters.status}
           onValueChange={(value) => onFilterChange("status", value)}
         >
           <SelectTrigger>
-            <SelectValue placeholder={t("all_statuses")} />
+            <SelectValue placeholder="Todos os status" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">{t("all")}</SelectItem>
-            <SelectItem value="novo">{t("new")}</SelectItem>
-            <SelectItem value="qualificado">{t("qualified")}</SelectItem>
-            <SelectItem value="visita">{t("visit_scheduled")}</SelectItem>
-            <SelectItem value="proposta">{t("proposal_sent")}</SelectItem>
-            <SelectItem value="ganho">{t("won")}</SelectItem>
-            <SelectItem value="perdido">{t("lost")}</SelectItem>
+            <SelectItem value="all">Todos</SelectItem>
+            <SelectItem value="novo">Novo</SelectItem>
+            <SelectItem value="qualificado">Qualificado</SelectItem>
+            <SelectItem value="visita">Visita Agendada</SelectItem>
+            <SelectItem value="proposta">Proposta Enviada</SelectItem>
+            <SelectItem value="ganho">Ganho</SelectItem>
+            <SelectItem value="perdido">Perdido</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="cidade">{t("city")}</Label>
+        <Label htmlFor="cidade">Cidade</Label>
         <Select
           value={filters.cidade}
           onValueChange={(value) => onFilterChange("cidade", value)}
         >
           <SelectTrigger>
-            <SelectValue placeholder={t("all_cities")} />
+            <SelectValue placeholder="Todas as cidades" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">{t("all")}</SelectItem>
-            <SelectItem value="sao-paulo">{t("sao_paulo")}</SelectItem>
-            <SelectItem value="rio-janeiro">{t("rio_de_janeiro")}</SelectItem>
-            <SelectItem value="belo-horizonte">{t("belo_horizonte")}</SelectItem>
-            <SelectItem value="curitiba">{t("curitiba")}</SelectItem>
-            <SelectItem value="porto-alegre">{t("porto_alegre")}</SelectItem>
+            <SelectItem value="all">Todas</SelectItem>
+            <SelectItem value="sao-paulo">São Paulo</SelectItem>
+            <SelectItem value="rio-janeiro">Rio de Janeiro</SelectItem>
+            <SelectItem value="belo-horizonte">Belo Horizonte</SelectItem>
+            <SelectItem value="curitiba">Curitiba</SelectItem>
+            <SelectItem value="porto-alegre">Porto Alegre</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="tipologia">{t("typology")}</Label>
+        <Label htmlFor="tipologia">Tipologia</Label>
         <Select
           value={filters.tipologia}
           onValueChange={(value) => onFilterChange("tipologia", value)}
         >
           <SelectTrigger>
-            <SelectValue placeholder={t("all_typologies")} />
+            <SelectValue placeholder="Todas as tipologias" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">{t("all")}</SelectItem>
-            <SelectItem value="studio">{t("studio")}</SelectItem>
-            <SelectItem value="1-quarto">{t("1_bedroom")}</SelectItem>
-            <SelectItem value="2-quartos">{t("2_bedrooms")}</SelectItem>
-            <SelectItem value="3-quartos">{t("3_bedrooms")}</SelectItem>
-            <SelectItem value="4-quartos">{t("4_plus_bedrooms")}</SelectItem>
-            <SelectItem value="casa">{t("house")}</SelectItem>
-            <SelectItem value="cobertura">{t("penthouse")}</SelectItem>
+            <SelectItem value="all">Todas</SelectItem>
+            <SelectItem value="studio">Studio</SelectItem>
+            <SelectItem value="1-quarto">1 Quarto</SelectItem>
+            <SelectItem value="2-quartos">2 Quartos</SelectItem>
+            <SelectItem value="3-quartos">3 Quartos</SelectItem>
+            <SelectItem value="4-quartos">4+ Quartos</SelectItem>
+            <SelectItem value="casa">Casa</SelectItem>
+            <SelectItem value="cobertura">Cobertura</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="faixaRenda">{t("income_range")}</Label>
+        <Label htmlFor="faixaRenda">Faixa de Renda</Label>
         <Select
           value={filters.faixaRenda}
           onValueChange={(value) => onFilterChange("faixaRenda", value)}
         >
           <SelectTrigger>
-            <SelectValue placeholder={t("all_income_ranges")} />
+            <SelectValue placeholder="Todas as faixas" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">{t("all")}</SelectItem>
-            <SelectItem value="ate-5k">{t("up_to_5k")}</SelectItem>
-            <SelectItem value="5k-10k">{t("5k_10k")}</SelectItem>
-            <SelectItem value="10k-20k">{t("10k_20k")}</SelectItem>
-            <SelectItem value="20k-50k">{t("20k_50k")}</SelectItem>
-            <SelectItem value="acima-50k">{t("above_50k")}</SelectItem>
+            <SelectItem value="all">Todas</SelectItem>
+            <SelectItem value="ate-5k">Até R$ 5.000</SelectItem>
+            <SelectItem value="5k-10k">R$ 5.000 - R$ 10.000</SelectItem>
+            <SelectItem value="10k-20k">R$ 10.000 - R$ 20.000</SelectItem>
+            <SelectItem value="20k-50k">R$ 20.000 - R$ 50.000</SelectItem>
+            <SelectItem value="acima-50k">Acima de R$ 50.000</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="origem">{t("origin_channel")}</Label>
+        <Label htmlFor="origem">Canal de Origem</Label>
         <Select
           value={filters.origem}
           onValueChange={(value) => onFilterChange("origem", value)}
         >
           <SelectTrigger>
-            <SelectValue placeholder={t("all_channels")} />
+            <SelectValue placeholder="Todos os canais" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">{t("all")}</SelectItem>
-            <SelectItem value="meta">{t("meta_ads")}</SelectItem>
-            <SelectItem value="google">{t("google_ads")}</SelectItem>
-            <SelectItem value="instagram">{t("instagram")}</SelectItem>
-            <SelectItem value="tiktok">{t("tiktok")}</SelectItem>
-            <SelectItem value="olx">{t("olx")}</SelectItem>
-            <SelectItem value="site">{t("direct_site")}</SelectItem>
-            <SelectItem value="indicacao">{t("referral")}</SelectItem>
+            <SelectItem value="all">Todos</SelectItem>
+            <SelectItem value="meta">Meta Ads</SelectItem>
+            <SelectItem value="google">Google Ads</SelectItem>
+            <SelectItem value="instagram">Instagram</SelectItem>
+            <SelectItem value="tiktok">TikTok</SelectItem>
+            <SelectItem value="olx">OLX</SelectItem>
+            <SelectItem value="site">Site Direto</SelectItem>
+            <SelectItem value="indicacao">Indicação</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="timeframe">{t("purchase_timeframe")}</Label>
+        <Label htmlFor="timeframe">Prazo de Compra</Label>
         <Select
           value={filters.timeframe}
           onValueChange={(value) => onFilterChange("timeframe", value)}
         >
           <SelectTrigger>
-            <SelectValue placeholder={t("all_timeframes")} />
+            <SelectValue placeholder="Todos os prazos" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">{t("all")}</SelectItem>
-            <SelectItem value="imediato">{t("immediate")}</SelectItem>
-            <SelectItem value="3-meses">{t("up_to_3_months")}</SelectItem>
-            <SelectItem value="6-meses">{t("3_6_months")}</SelectItem>
-            <SelectItem value="mais-6">{t("more_than_6_months")}</SelectItem>
+            <SelectItem value="all">Todos</SelectItem>
+            <SelectItem value="imediato">Imediato</SelectItem>
+            <SelectItem value="3-meses">Até 3 meses</SelectItem>
+            <SelectItem value="6-meses">3-6 meses</SelectItem>
+            <SelectItem value="mais-6">Mais de 6 meses</SelectItem>
           </SelectContent>
         </Select>
       </div>

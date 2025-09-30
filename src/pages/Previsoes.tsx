@@ -16,44 +16,42 @@ import {
   CheckCircle,
   Clock,
   DollarSign,
-  Users,
+  Users
 } from "lucide-react";
-import { useTranslation } from "react-i18next";
 
 export default function Previsoes() {
-  const { t } = useTranslation('common');
   const [periodoAtivo, setPeriodoAtivo] = useState("trimestre");
 
   const metricas = [
     {
-      title: t("model_accuracy"),
+      title: "Precisão do Modelo",
       value: "87.3%",
-      description: t("last_6_months"),
+      description: "últimos 6 meses",
       trend: "up" as const,
       trendValue: "+2.1%",
       variant: "success" as const,
       icon: <Target className="h-4 w-4" />,
     },
     {
-      title: t("forecast_q4"),
+      title: "Previsão Q4",
       value: "R$ 18.5M",
-      description: t("estimated_revenue"),
+      description: "receita estimada",
       trend: "up" as const,
       trendValue: "+12%",
       icon: <DollarSign className="h-4 w-4" />,
     },
     {
-      title: t("expected_leads"),
+      title: "Leads Esperados",
       value: "3,240",
-      description: t("next_90_days"),
+      description: "próximos 90 dias",
       trend: "up" as const,
       trendValue: "+8.5%",
       icon: <Users className="h-4 w-4" />,
     },
     {
-      title: t("confidence_score"),
+      title: "Confidence Score",
       value: "92%",
-      description: t("reliability"),
+      description: "confiabilidade",
       trend: "up" as const,
       trendValue: "+3%",
       variant: "success" as const,
@@ -73,68 +71,68 @@ export default function Previsoes() {
   const modelos = [
     {
       nome: "LeadFlow AI",
-      tipo: t("volume_of_leads"),
+      tipo: "Volume de Leads",
       precisao: 87.3,
       ultimaAtualizacao: "2h atrás",
       status: "ativo",
-      descricao: t("prediction_seasonality_campaigns"),
+      descricao: "Predição baseada em sazonalidade e campanhas",
     },
     {
       nome: "ConversionPredict",
-      tipo: t("conversion_rate"),
+      tipo: "Taxa de Conversão",
       precisao: 91.8,
       ultimaAtualizacao: "4h atrás",
       status: "ativo",
-      descricao: t("behavioral_analysis_lead_profile"),
+      descricao: "Análise comportamental e perfil de leads",
     },
     {
       nome: "PriceOptimizer",
-      tipo: t("pricing"),
+      tipo: "Precificação",
       precisao: 84.5,
       ultimaAtualizacao: "1h atrás",
       status: "treinando",
-      descricao: t("price_estimation_region_typology"),
+      descricao: "Estimativa de preços por região e tipologia",
     },
     {
       nome: "SeasonalTrend",
-      tipo: t("seasonal_demand"),
+      tipo: "Demanda Sazonal",
       precisao: 93.2,
       ultimaAtualizacao: "6h atrás",
       status: "ativo",
-      descricao: t("seasonal_patterns_market_events"),
+      descricao: "Padrões sazonais e eventos do mercado",
     },
   ];
 
   const alertasPrevisao = [
     {
       tipo: "warning",
-      titulo: t("predicted_drop_august"),
-      descricao: t("model_indicates_reduction"),
+      titulo: "Queda prevista para Agosto",
+      descricao: "Modelo indica redução de 12% nos leads orgânicos",
       probabilidade: 78,
-      impacto: t("medium_impact"),
-      acao: t("intensify_paid_campaigns"),
+      impacto: "Médio",
+      acao: "Intensificar campanhas pagas",
     },
     {
       tipo: "success",
-      titulo: t("peak_expected_december"),
-      descricao: t("demand_above_average"),
+      titulo: "Pico esperado em Dezembro",
+      descricao: "Demanda 35% acima da média devido às festas",
       probabilidade: 91,
-      impacto: t("high_impact"),
-      acao: t("prepare_premium_properties"),
+      impacto: "Alto",
+      acao: "Preparar estoque de imóveis premium",
     },
     {
       tipo: "info",
-      titulo: t("behavioral_change_detected"),
-      descricao: t("young_segment_preferring_smaller_apartments"),
+      titulo: "Mudança comportamental detectada",
+      descricao: "Segmento jovens preferindo apartamentos menores",
       probabilidade: 85,
-      impacto: t("low_impact"),
-      acao: t("adjust_product_portfolio"),
+      impacto: "Baixo",
+      acao: "Ajustar portfólio de produtos",
     },
   ];
 
   const cenarios = [
     {
-      nome: t("conservative"),
+      nome: "Conservador",
       probabilidade: 70,
       receita: "R$ 16.2M",
       leads: 2890,
@@ -142,7 +140,7 @@ export default function Previsoes() {
       cor: "bg-muted",
     },
     {
-      nome: t("realistic"),
+      nome: "Realista",
       probabilidade: 60,
       receita: "R$ 18.5M",
       leads: 3240,
@@ -150,7 +148,7 @@ export default function Previsoes() {
       cor: "bg-primary",
     },
     {
-      nome: t("optimistic"),
+      nome: "Otimista",
       probabilidade: 25,
       receita: "R$ 21.8M",
       leads: 3890,
@@ -188,20 +186,20 @@ export default function Previsoes() {
         <div className="flex items-center justify-between">
           <div className="space-y-2">
             <h1 className="text-3xl font-bold tracking-tight text-foreground">
-              {t("forecasts_predictive_models")}
+              Previsões e Modelos Preditivos
             </h1>
             <p className="text-muted-foreground">
-              {t("ai_applied_market_trends")}
+              IA aplicada para antecipar tendências do mercado imobiliário
             </p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm">
               <BarChart3 className="h-4 w-4 mr-2" />
-              {t("reports")}
+              Relatório
             </Button>
             <Button size="sm">
               <Brain className="h-4 w-4 mr-2" />
-              {t("train_model")}
+              Treinar Modelo
             </Button>
           </div>
         </div>
@@ -216,16 +214,16 @@ export default function Previsoes() {
         {/* Tabs de Previsões */}
         <Tabs value={periodoAtivo} onValueChange={setPeriodoAtivo} className="space-y-6">
           <TabsList className="grid w-full max-w-md grid-cols-3">
-            <TabsTrigger value="trimestre" className="transition-colors hover:text-primary">{t("quarter")}</TabsTrigger>
-            <TabsTrigger value="semestre" className="transition-colors hover:text-primary">{t("semester")}</TabsTrigger>
-            <TabsTrigger value="ano" className="transition-colors hover:text-primary">{t("year")}</TabsTrigger>
+            <TabsTrigger value="trimestre" className="transition-colors hover:text-primary">Trimestre</TabsTrigger>
+            <TabsTrigger value="semestre" className="transition-colors hover:text-primary">Semestre</TabsTrigger>
+            <TabsTrigger value="ano" className="transition-colors hover:text-primary">Ano</TabsTrigger>
           </TabsList>
 
           <TabsContent value="trimestre" className="space-y-6">
             {/* Gráfico de Previsão */}
             <Card className="transition-all duration-200 hover:scale-[1.005]">
               <AreaChart
-                title={t("forecast_chart")}
+                title="Previsão de Leads - Q3/Q4 2024"
                 data={previsaoTrimestral}
                 color="#3b82f6"
                 secondaryColor="#10b981"
@@ -239,10 +237,10 @@ export default function Previsoes() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <TrendingUp className="h-5 w-5" />
-                  {t("scenarios_q4")}
+                  Cenários para Q4 2024
                 </CardTitle>
                 <CardDescription>
-                  {t("different_projections_market_variations")}
+                  Diferentes projeções baseadas em variações do mercado
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -257,15 +255,15 @@ export default function Previsoes() {
                       </div>
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span className="text-sm text-muted-foreground">{t("revenue")}</span>
+                          <span className="text-sm text-muted-foreground">Receita</span>
                           <span className="font-medium">{cenario.receita}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-sm text-muted-foreground">{t("leads")}</span>
+                          <span className="text-sm text-muted-foreground">Leads</span>
                           <span className="font-medium">{cenario.leads.toLocaleString()}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-sm text-muted-foreground">{t("conversion")}</span>
+                          <span className="text-sm text-muted-foreground">Conversão</span>
                           <span className="font-medium">{cenario.conversao}%</span>
                         </div>
                       </div>
@@ -282,8 +280,8 @@ export default function Previsoes() {
               <CardContent className="p-6">
                 <div className="text-center space-y-2">
                   <Calendar className="h-12 w-12 mx-auto text-muted-foreground" />
-                  <h3 className="text-lg font-semibold">{t("semiannual_forecast")}</h3>
-                  <p className="text-muted-foreground">{t("feature_in_development")}</p>
+                  <h3 className="text-lg font-semibold">Previsão Semestral</h3>
+                  <p className="text-muted-foreground">Funcionalidade em desenvolvimento</p>
                 </div>
               </CardContent>
             </Card>
@@ -294,8 +292,8 @@ export default function Previsoes() {
               <CardContent className="p-6">
                 <div className="text-center space-y-2">
                   <Calendar className="h-12 w-12 mx-auto text-muted-foreground" />
-                  <h3 className="text-lg font-semibold">{t("annual_forecast")}</h3>
-                  <p className="text-muted-foreground">{t("feature_in_development")}</p>
+                  <h3 className="text-lg font-semibold">Previsão Anual</h3>
+                  <p className="text-muted-foreground">Funcionalidade em desenvolvimento</p>
                 </div>
               </CardContent>
             </Card>
@@ -309,10 +307,10 @@ export default function Previsoes() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Brain className="h-5 w-5" />
-                {t("predictive_models_label")}
+                Modelos Preditivos
               </CardTitle>
               <CardDescription>
-                {t("ai_algorithms_status_performance")}
+                Status e performance dos algoritmos de IA
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -329,13 +327,13 @@ export default function Previsoes() {
                       </div>
                       <p className="text-sm text-muted-foreground">{modelo.descricao}</p>
                       <p className="text-xs text-muted-foreground">
-                        {t("last_updated")} {modelo.ultimaAtualizacao}
+                        Atualizado {modelo.ultimaAtualizacao}
                       </p>
                     </div>
                   </div>
                   <div className="text-right">
                     <p className="font-semibold text-success">{modelo.precisao}%</p>
-                    <p className="text-xs text-muted-foreground">{t("accuracy")}</p>
+                    <p className="text-xs text-muted-foreground">Precisão</p>
                   </div>
                 </div>
               ))}
@@ -347,10 +345,10 @@ export default function Previsoes() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5" />
-                {t("predictive_alerts")}
+                Alertas Preditivos
               </CardTitle>
               <CardDescription>
-                {t("auto_insights_based_on_models")}
+                Insights automáticos baseados nos modelos
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -363,17 +361,17 @@ export default function Previsoes() {
                       <p className="text-sm text-muted-foreground">{alerta.descricao}</p>
                       <div className="flex items-center gap-4 text-xs">
                         <span className="text-muted-foreground">
-                          {t("probability")}: {alerta.probabilidade}%
+                          Probabilidade: {alerta.probabilidade}%
                         </span>
                         <span className="text-muted-foreground">
-                          {t("impact")}: {alerta.impacto}
+                          Impacto: {alerta.impacto}
                         </span>
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-medium text-primary">{alerta.acao}</p>
-                    <Button size="sm" variant="outline">{t("action")}</Button>
+                    <Button size="sm" variant="outline">Ação</Button>
                   </div>
                 </div>
               ))}

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   User,
@@ -21,10 +22,8 @@ import { useCompany } from "@/hooks/use-company";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next"; // Importar useTranslation
 
 export default function Configuracoes() {
-  const { t } = useTranslation('common'); // Inicializar useTranslation
   const { user, profile, isLoading: isLoadingSession } = useSession();
   const { data: company, isLoading: isLoadingCompany } = useCompany();
   const queryClient = useQueryClient();
@@ -33,7 +32,7 @@ export default function Configuracoes() {
   const [lastName, setLastName] = useState(profile?.last_name || "");
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || "");
   const [companyName, setCompanyName] = useState(company?.name || "");
-  // const [language, setLanguage] = useState(i18n.language); // Removido
+  const [language, setLanguage] = useState("pt-BR");
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [inAppNotifications, setInAppNotifications] = useState(true);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -52,16 +51,11 @@ export default function Configuracoes() {
     }
   }, [profile, company]);
 
-  // Atualiza o idioma quando o i18n.language muda
-  // useEffect(() => {
-  //   setLanguage(i18n.language);
-  // }, [i18n.language]); // Removido
-
   const isLoading = isLoadingSession || isLoadingCompany;
 
   const handleProfileUpdate = async () => {
     if (!user) {
-      toast.error(t("you_need_to_be_logged_in_to_update_profile"));
+      toast.error("Você precisa estar logado para atualizar o perfil.");
       return;
     }
     const { error } = await supabase
@@ -70,16 +64,16 @@ export default function Configuracoes() {
       .eq("id", user.id);
 
     if (error) {
-      toast.error(t("error_updating_profile", { message: error.message }));
+      toast.error(`Erro ao atualizar perfil: ${error.message}`);
     } else {
-      toast.success(t("profile_updated_successfully"));
+      toast.success("Perfil atualizado com sucesso!");
       queryClient.invalidateQueries({ queryKey: ['profile', user.id] });
     }
   };
 
   const handleCompanyUpdate = async () => {
     if (!company?.id) {
-      toast.error(t("no_company_associated_to_update"));
+      toast.error("Nenhuma empresa associada para atualizar.");
       return;
     }
     const { error } = await supabase
@@ -88,9 +82,9 @@ export default function Configuracoes() {
       .eq("id", company.id);
 
     if (error) {
-      toast.error(t("error_updating_company", { message: error.message }));
+      toast.error(`Erro ao atualizar empresa: ${error.message}`);
     } else {
-      toast.success(t("company_name_updated_successfully"));
+      toast.success("Nome da empresa atualizado com sucesso!");
       queryClient.invalidateQueries({ queryKey: ['company', company.id] });
     }
   };
@@ -104,7 +98,7 @@ export default function Configuracoes() {
 
   const handleAvatarUpload = async (file: File) => {
     if (!user) {
-      toast.error(t("you_need_to_be_logged_in_to_upload_avatar"));
+      toast.error("Você precisa estar logado para fazer upload de avatar.");
       return;
     }
 
@@ -141,26 +135,21 @@ export default function Configuracoes() {
       }
 
       setAvatarUrl(newAvatarUrl);
-      toast.success(t("avatar_updated_successfully"));
+      toast.success("Avatar atualizado com sucesso!");
       queryClient.invalidateQueries({ queryKey: ['profile', user.id] });
 
     } catch (error: any) {
-      toast.error(t("error_uploading_avatar", { message: error.message }));
+      toast.error(`Erro ao fazer upload do avatar: ${error.message}`);
     } finally {
       setIsUploadingAvatar(false);
     }
   };
 
-  // const handleLanguageChange = (newLang: string) => {
-  //   i18n.changeLanguage(newLang);
-  //   setLanguage(newLang);
-  // }; // Removido
-
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">{t("loading_settings")}</p>
+        <p className="ml-2 text-muted-foreground">Carregando configurações...</p>
       </div>
     );
   }
@@ -169,9 +158,9 @@ export default function Configuracoes() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">{t("settings")}</h1>
+          <h1 className="text-3xl font-bold text-foreground">Configurações</h1>
           <p className="text-muted-foreground mt-2">
-            {t("system_settings")}
+            Gerencie suas preferências pessoais e do sistema.
           </p>
         </div>
       </div>
@@ -182,10 +171,10 @@ export default function Configuracoes() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <User className="h-5 w-5" />
-              {t("user_profile")}
+              Perfil do Usuário
             </CardTitle>
             <CardDescription>
-              {t("update_personal_info_avatar")}
+              Atualize suas informações pessoais e avatar.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -215,11 +204,11 @@ export default function Configuracoes() {
                 ) : (
                   <Upload className="h-4 w-4 mr-2" />
                 )}
-                {isUploadingAvatar ? t("uploading") : t("change_avatar")}
+                {isUploadingAvatar ? "Enviando..." : "Alterar Avatar"}
               </Button>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="firstName">{t("first_name")}</Label>
+              <Label htmlFor="firstName">Primeiro Nome</Label>
               <Input
                 id="firstName"
                 value={firstName}
@@ -227,7 +216,7 @@ export default function Configuracoes() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="lastName">{t("last_name")}</Label>
+              <Label htmlFor="lastName">Sobrenome</Label>
               <Input
                 id="lastName"
                 value={lastName}
@@ -235,12 +224,12 @@ export default function Configuracoes() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">{t("email")}</Label>
+              <Label htmlFor="email">Email</Label>
               <Input id="email" value={user?.email || ""} disabled />
             </div>
             <Button onClick={handleProfileUpdate} className="w-full">
               <Save className="h-4 w-4 mr-2" />
-              {t("save_changes")}
+              Salvar Alterações
             </Button>
           </CardContent>
         </Card>
@@ -250,15 +239,15 @@ export default function Configuracoes() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Building2 className="h-5 w-5" />
-              {t("company_settings")}
+              Configurações da Empresa
             </CardTitle>
             <CardDescription>
-              {t("manage_company_info")}
+              Gerencie as informações da sua empresa.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="companyName">{t("company_name")}</Label>
+              <Label htmlFor="companyName">Nome da Empresa</Label>
               <Input
                 id="companyName"
                 value={companyName}
@@ -268,17 +257,17 @@ export default function Configuracoes() {
               {profile?.role !== 'superadmin' && (
                 <p className="text-xs text-muted-foreground flex items-center gap-1">
                   <AlertTriangle className="h-3 w-3 text-warning" />
-                  {t("only_superadmins_can_change_company_name")}
+                  Apenas superadministradores podem alterar o nome da empresa.
                 </p>
               )}
             </div>
             <div className="space-y-2">
-              <Label>{t("company_id")}</Label>
+              <Label>ID da Empresa</Label>
               <Input value={company?.id || "N/A"} disabled />
             </div>
             <Button onClick={handleCompanyUpdate} className="w-full" disabled={profile?.role !== 'superadmin'}>
               <Save className="h-4 w-4 mr-2" />
-              {t("save_company_changes")}
+              Salvar Alterações da Empresa
             </Button>
           </CardContent>
         </Card>
@@ -288,17 +277,25 @@ export default function Configuracoes() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Palette className="h-5 w-5" />
-              {t("general")}
+              Geral
             </CardTitle>
             <CardDescription>
-              {t("adjust_app_language")}
+              Ajuste o idioma da aplicação.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            {/* Removido o switch de tema */}
             <div className="space-y-2">
-              <Label htmlFor="language">{t("language")}</Label>
-              {/* Seletor de idioma removido, pois o aplicativo agora é apenas em português */}
-              <Input value={t("portuguese_brazil")} disabled />
+              <Label htmlFor="language">Idioma</Label>
+              <Select value={language} onValueChange={setLanguage}>
+                <SelectTrigger id="language">
+                  <SelectValue placeholder="Selecione o idioma" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="pt-BR">Português (Brasil)</SelectItem>
+                  <SelectItem value="en-US">English (US)</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </CardContent>
         </Card>
@@ -308,15 +305,15 @@ export default function Configuracoes() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Bell className="h-5 w-5" />
-              {t("notifications")}
+              Notificações
             </CardTitle>
             <CardDescription>
-              {t("manage_alerts_updates")}
+              Gerencie como você recebe alertas e atualizações.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="email-notifications">{t("email_notifications")}</Label>
+              <Label htmlFor="email-notifications">Notificações por Email</Label>
               <Switch
                 id="email-notifications"
                 checked={emailNotifications}
@@ -324,7 +321,7 @@ export default function Configuracoes() {
               />
             </div>
             <div className="flex items-center justify-between">
-              <Label htmlFor="inapp-notifications">{t("in_app_notifications")}</Label>
+              <Label htmlFor="inapp-notifications">Notificações no Aplicativo</Label>
               <Switch
                 id="inapp-notifications"
                 checked={inAppNotifications}
@@ -339,18 +336,18 @@ export default function Configuracoes() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Lock className="h-5 w-5" />
-              {t("security")}
+              Segurança
             </CardTitle>
             <CardDescription>
-              {t("manage_credentials_security_options")}
+              Gerencie suas credenciais e opções de segurança.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <Button variant="outline" className="w-full">
-              {t("change_password")}
+              Alterar Senha
             </Button>
             <div className="flex items-center justify-between">
-              <Label htmlFor="2fa-switch">{t("two_factor_authentication")}</Label>
+              <Label htmlFor="2fa-switch">Autenticação de Dois Fatores (2FA)</Label>
               <Switch id="2fa-switch" disabled />
             </div>
           </CardContent>

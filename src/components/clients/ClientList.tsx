@@ -17,8 +17,7 @@ import {
 } from "lucide-react";
 import { useClientes } from "@/hooks/use-clientes";
 import { Cliente } from "@/types/cliente";
-import { formatarPreco } from "@/lib/utils";
-import { useTranslation } from "react-i18next";
+import { formatarPreco } from "@/lib/utils"; // Importar a função formatarPreco
 
 interface ClientListProps {
   searchTerm: string;
@@ -53,14 +52,13 @@ const propensaoColors = {
 };
 
 export function ClientList({ searchTerm, filters }: ClientListProps) {
-  const { t } = useTranslation('common');
   const { data: clients, isLoading, isError, error } = useClientes();
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[200px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">{t("loading_clients")}</p>
+        <p className="ml-2 text-muted-foreground">Carregando clientes...</p>
       </div>
     );
   }
@@ -69,8 +67,8 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[200px] text-center text-destructive">
         <Users className="h-12 w-12 mb-4" />
-        <h3 className="text-lg font-semibold mb-2">{t("error_loading_clients")}</h3>
-        <p className="text-muted-foreground">{error?.message || t("unexpected_error_occurred")}</p>
+        <h3 className="text-lg font-semibold mb-2">Erro ao carregar clientes</h3>
+        <p className="text-muted-foreground">{error?.message || "Ocorreu um erro inesperado."}</p>
       </div>
     );
   }
@@ -96,7 +94,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
   const handleWhatsAppClick = (telefone: string | undefined, nome: string) => {
     if (!telefone) return;
     const cleanPhone = telefone.replace(/\D/g, "");
-    const message = t("whatsapp_message_template", { nome });
+    const message = `Olá ${nome}! Entrando em contato sobre sua busca por imóveis. Como posso ajudar?`;
     const whatsappUrl = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
@@ -104,15 +102,15 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
   const getStatusLabel = (status: string | undefined) => {
     if (!status) return "-";
     const labels: { [key: string]: string } = {
-      novo: t("new"),
-      qualificado: t("qualified"),
-      visita: t("visit_scheduled"),
-      proposta: t("proposal_sent"),
-      ganho: t("won"),
-      perdido: t("lost"),
-      lead_quente: t("hot_lead"),
-      lead_morno: t("warm_lead"),
-      cliente: t("client"),
+      novo: "Novo",
+      qualificado: "Qualificado",
+      visita: "Visita Agendada",
+      proposta: "Proposta Enviada",
+      ganho: "Ganho",
+      perdido: "Perdido",
+      lead_quente: "Lead Quente",
+      lead_morno: "Lead Morno",
+      cliente: "Cliente",
     };
     return labels[status] || status;
   };
@@ -120,11 +118,11 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
   const getPropensaoLabel = (propensao: string | undefined) => {
     if (!propensao) return "-";
     const labels: { [key: string]: string } = {
-      "muito-alta": t("very_high"),
-      alta: t("high"),
-      media: t("medium"),
-      baixa: t("low"),
-      convertido: t("converted"),
+      "muito-alta": "Muito Alta",
+      alta: "Alta",
+      media: "Média",
+      baixa: "Baixa",
+      convertido: "Convertido",
     };
     return labels[propensao] || propensao;
   };
@@ -133,7 +131,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
-          {t("clients_found", { count: filteredClients.length, count_plural: filteredClients.length !== 1 ? "s" : "" })}
+          {filteredClients.length} cliente{filteredClients.length !== 1 ? "s" : ""} encontrado{filteredClients.length !== 1 ? "s" : ""}
         </p>
       </div>
 
@@ -214,7 +212,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                       {client.ultimo_contato && (
                         <div className="flex items-center gap-2">
                           <Clock className="h-4 w-4 text-muted-foreground" />
-                          <span>{t("last_contact")} {new Date(client.ultimo_contato).toLocaleDateString()}</span>
+                          <span>Última: {new Date(client.ultimo_contato).toLocaleDateString()}</span>
                         </div>
                       )}
                     </div>
@@ -223,22 +221,22 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                     <div className="flex items-center gap-6 text-sm">
                       {client.visitas_agendadas !== undefined && (
                         <span className="text-muted-foreground">
-                          <strong>{client.visitas_agendadas}</strong> {t("visits_scheduled")}
+                          <strong>{client.visitas_agendadas}</strong> visita{client.visitas_agendadas !== 1 ? "s" : ""}
                         </span>
                       )}
                       {client.entrada_estimada !== undefined && (
                         <span className="text-muted-foreground">
-                          {t("down_payment_label")} <strong>{formatarPreco(client.entrada_estimada, 'venda')}</strong>
+                          Entrada: <strong>{formatarPreco(client.entrada_estimada, 'venda')}</strong>
                         </span>
                       )}
                       {client.origem && (
                         <span className="text-muted-foreground">
-                          {t("channel")} <strong className="capitalize">{client.origem}</strong>
+                          Canal: <strong className="capitalize">{client.origem}</strong>
                         </span>
                       )}
                       {client.propensao && (
                         <span className={`font-medium ${propensaoColors[client.propensao as keyof typeof propensaoColors]}`}>
-                          {t("propensity")} {getPropensaoLabel(client.propensao)}
+                          Propensão: {getPropensaoLabel(client.propensao)}
                         </span>
                       )}
                     </div>
@@ -249,7 +247,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                 <div className="flex flex-col gap-2">
                   <Button size="sm" variant="outline">
                     <Eye className="h-4 w-4 mr-2" />
-                    {t("learn_more")}
+                    Saiba mais
                   </Button>
                   <Button
                     size="sm"
@@ -257,7 +255,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
                     onClick={() => handleWhatsAppClick(client.telefone, client.nome)}
                   >
                     <MessageCircle className="h-4 w-4 mr-2" />
-                    {t("whatsapp")}
+                    WhatsApp
                   </Button>
                 </div>
               </div>
@@ -270,8 +268,8 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
             <CardContent className="p-12 text-center">
               <div className="text-muted-foreground">
                 <Users className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                <h3 className="text-lg font-semibold mb-2">{t("no_client_found")}</h3>
-                <p>{t("adjust_filters_search_term")}</p>
+                <h3 className="text-lg font-semibold mb-2">Nenhum cliente encontrado</h3>
+                <p>Tente ajustar os filtros ou termo de busca.</p>
               </div>
             </CardContent>
           </Card>

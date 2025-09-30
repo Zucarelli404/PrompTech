@@ -1,11 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Code, ExternalLink, BookOpen, ChevronRight, Settings, CheckCircle } from "lucide-react";
-import { useTranslation } from "react-i18next";
 
 export default function ApiPage() {
-  const { t } = useTranslation('common');
-  const supabaseProjectId = "kuklwvzchylgjoodktfn";
+  const supabaseProjectId = "kuklwvzchylgjoodktfn"; // Seu ID de projeto Supabase
 
   const openExternalLink = (url: string) => {
     window.open(url, "_blank");
@@ -15,9 +13,9 @@ export default function ApiPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">{t("api_page")}</h1>
+          <h1 className="text-3xl font-bold text-foreground">API do Sistema</h1>
           <p className="text-muted-foreground mt-2">
-            {t("manage_explore_api_features")}
+            Gerencie e explore as funcionalidades da API do seu sistema.
           </p>
         </div>
         <Button 
@@ -25,7 +23,7 @@ export default function ApiPage() {
           onClick={() => openExternalLink("https://supabase.com/docs/reference/javascript")}
         >
           <ExternalLink className="h-4 w-4" />
-          {t("api_documentation")}
+          Documentação da API
         </Button>
       </div>
 
@@ -34,22 +32,22 @@ export default function ApiPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Code className="h-5 w-5" />
-              {t("available_endpoints")}
+              Endpoints Disponíveis
             </CardTitle>
             <CardDescription>
-              {t("explore_resources")}
+              Lista de todos os endpoints da API para integração.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              {t("explore_resources")}
+              Explore os recursos para clientes, imóveis, segmentos e muito mais.
             </p>
             <Button 
               variant="link" 
               className="px-0 mt-2"
               onClick={() => openExternalLink("https://supabase.com/docs/reference/javascript")}
             >
-              {t("view_endpoints")} <ChevronRight className="h-4 w-4 ml-1" />
+              Ver Endpoints <ChevronRight className="h-4 w-4 ml-1" />
             </Button>
           </CardContent>
         </Card>
@@ -58,22 +56,22 @@ export default function ApiPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BookOpen className="h-5 w-5" />
-              {t("integration_guide")}
+              Guia de Integração
             </CardTitle>
             <CardDescription>
-              {t("step_by_step_integrate_app")}
+              Passo a passo para integrar sua aplicação com a API.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              {t("step_by_step_integrate_app")}
+              Exemplos de código e melhores práticas para começar rapidamente.
             </p>
             <Button 
               variant="link" 
               className="px-0 mt-2"
               onClick={() => openExternalLink("https://supabase.com/docs/guides/client-libraries")}
             >
-              {t("read_guide")} <ChevronRight className="h-4 w-4 ml-1" />
+              Ler Guia <ChevronRight className="h-4 w-4 ml-1" />
             </Button>
           </CardContent>
         </Card>
@@ -82,22 +80,22 @@ export default function ApiPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Settings className="h-5 w-5" />
-              {t("api_keys")}
+              Chaves de API
             </CardTitle>
             <CardDescription>
-              {t("manage_access_permissions")}
+              Gerencie suas chaves de acesso e permissões.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              {t("manage_access_permissions")}
+              Crie, revogue e monitore o uso das suas chaves de API.
             </p>
             <Button 
               variant="link" 
               className="px-0 mt-2"
               onClick={() => openExternalLink(`https://app.supabase.com/project/${supabaseProjectId}/settings/api`)}
             >
-              {t("manage_keys")} <ChevronRight className="h-4 w-4 ml-1" />
+              Gerenciar Chaves <ChevronRight className="h-4 w-4 ml-1" />
             </Button>
           </CardContent>
         </Card>
@@ -105,25 +103,25 @@ export default function ApiPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{t("api_status")}</CardTitle>
+          <CardTitle>Status da API</CardTitle>
           <CardDescription>
-            {t("monitor_availability_performance")}
+            Monitore a disponibilidade e o desempenho dos serviços da API.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 text-success">
               <CheckCircle className="h-5 w-5" />
-              <span className="font-medium">{t("all_services_operational")}</span>
+              <span className="font-medium">Todos os serviços operacionais</span>
             </div>
-            <span className="text-sm text-muted-foreground">{t("last_updated")}</span>
+            <span className="text-sm text-muted-foreground">Última atualização: agora</span>
           </div>
           <Button 
             variant="link" 
             className="px-0 mt-4"
             onClick={() => openExternalLink("https://status.supabase.com/")}
           >
-            {t("view_status_page")} <ExternalLink className="h-4 w-4 ml-1" />
+            Ver Status Page <ExternalLink className="h-4 w-4 ml-1" />
           </Button>
         </CardContent>
       </Card>

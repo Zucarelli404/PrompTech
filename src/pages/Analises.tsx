@@ -24,10 +24,8 @@ import { useAnalisesTimeSeriesData } from "@/hooks/use-analises-time-series-data
 import { useAnalisesTendenciasMercado } from "@/hooks/use-analises-tendencias-mercado";
 import { useAnalisesSummaryMetrics } from "@/hooks/use-analises-summary-metrics";
 import { useMemo } from "react";
-import { useTranslation } from "react-i18next";
 
 const Analises = () => {
-  const { t } = useTranslation('common');
   const { data: conversionMetricsData, isLoading: isLoadingConversion, isError: isErrorConversion, error: errorConversion } = useFunilConversaoMetricas();
   const { data: segmentosData, isLoading: isLoadingSegmentos, isError: isErrorSegmentos, error: errorSegmentos } = useSegmentos();
   const { data: propertyPerformanceData, isLoading: isLoadingProperty, isError: isErrorProperty, error: errorProperty } = usePerformanceImovelTipo();
@@ -38,7 +36,7 @@ const Analises = () => {
 
   const allLoading = isLoadingConversion || isLoadingSegmentos || isLoadingProperty || isLoadingAnalisesTimeSeries || isLoadingAnalisesTendencias || isLoadingAnalisesSummary;
   const anyError = isErrorConversion || isErrorSegmentos || isErrorProperty || isErrorAnalisesTimeSeries || isErrorAnalisesTendencias || isErrorAnalisesSummary;
-  const errorMessage = errorConversion?.message || errorSegmentos?.message || errorProperty?.message || errorAnalisesTimeSeries?.message || errorAnalisesTendencias?.message || errorAnalisesSummary?.message || t("unexpected_error_occurred");
+  const errorMessage = errorConversion?.message || errorSegmentos?.message || errorProperty?.message || errorAnalisesTimeSeries?.message || errorAnalisesTendencias?.message || errorAnalisesSummary?.message || "Ocorreu um erro inesperado.";
 
   // Prepare data for FunnelChart
   const funnelChartData = useMemo(() => {
@@ -86,7 +84,7 @@ const Analises = () => {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2 text-muted-foreground">{t("loading_analytics")}</p>
+        <p className="ml-2 text-muted-foreground">Carregando análises...</p>
       </div>
     );
   }
@@ -95,9 +93,9 @@ const Analises = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
         <Building2 className="h-12 w-12 text-destructive mb-4" />
-        <h2 className="text-2xl font-bold mb-2">{t("error_loading_analytics")}</h2>
+        <h2 className="text-2xl font-bold mb-2">Erro ao carregar análises</h2>
         <p className="text-muted-foreground mb-4">{errorMessage}</p>
-        <Button onClick={() => window.location.reload()}>{t("try_again")}</Button>
+        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
       </div>
     );
   }
@@ -106,14 +104,14 @@ const Analises = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">{t("advanced_analytics")}</h1>
+          <h1 className="text-3xl font-bold text-foreground">Análises Avançadas</h1>
           <p className="text-muted-foreground mt-2">
-            {t("detailed_insights_market_trends")}
+            Insights detalhados sobre performance e tendências do mercado
           </p>
         </div>
         <Button className="flex items-center gap-2">
           <Download className="h-4 w-4" />
-          {t("export_data_button")}
+          Exportar Dados
         </Button>
       </div>
 
@@ -121,19 +119,19 @@ const Analises = () => {
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="conversion" className="flex items-center gap-2 transition-colors hover:text-primary">
             <BarChart3 className="h-4 w-4" />
-            {t("conversion_tab")}
+            Conversão
           </TabsTrigger>
           <TabsTrigger value="segments" className="flex items-center gap-2 transition-colors hover:text-primary">
             <PieChart className="h-4 w-4" />
-            {t("segments_tab")}
+            Segmentos
           </TabsTrigger>
           <TabsTrigger value="properties" className="flex items-center gap-2 transition-colors hover:text-primary">
             <Building2 className="h-4 w-4" />
-            {t("properties_tab")}
+            Imóveis
           </TabsTrigger>
           <TabsTrigger value="trends" className="flex items-center gap-2 transition-colors hover:text-primary">
             <LineChart className="h-4 w-4" />
-            {t("trends_tab")}
+            Tendências
           </TabsTrigger>
         </TabsList>
 
@@ -141,14 +139,14 @@ const Analises = () => {
           <div className="grid gap-6 md:grid-cols-2">
             <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
-                <CardTitle>{t("conversion_funnel_title")}</CardTitle>
+                <CardTitle>Funil de Conversão</CardTitle>
                 <CardDescription>
-                  {t("detailed_sales_process_analysis")}
+                  Análise detalhada do processo de vendas
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <FunnelChart 
-                  title={t("conversion_funnel_title")}
+                  title="Funil de Conversão"
                   data={funnelChartData}
                 />
               </CardContent>
@@ -156,9 +154,9 @@ const Analises = () => {
 
             <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
-                <CardTitle>{t("conversion_metrics")}</CardTitle>
+                <CardTitle>Métricas de Conversão</CardTitle>
                 <CardDescription>
-                  {t("conversion_rates_by_funnel_stage")}
+                  Taxas de conversão por etapa do funil
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -185,9 +183,9 @@ const Analises = () => {
           <div className="grid gap-6 md:grid-cols-2">
             <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
-                <CardTitle>{t("segment_analysis")}</CardTitle>
+                <CardTitle>Análise de Segmentos</CardTitle>
                 <CardDescription>
-                  {t("distribution_performance_by_client_segment")}
+                  Distribuição e performance por segmento de cliente
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -210,7 +208,7 @@ const Analises = () => {
                     </div>
                     <Progress value={segment.percentage} className="h-2" />
                     <div className="text-sm text-muted-foreground">
-                      {segment.percentage}% {t("of_total_leads")}
+                      {segment.percentage}% do total
                     </div>
                   </div>
                 ))}
@@ -219,14 +217,14 @@ const Analises = () => {
 
             <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
-                <CardTitle>{t("segment_growth")}</CardTitle>
+                <CardTitle>Crescimento por Segmento</CardTitle>
                 <CardDescription>
-                  {t("monthly_evolution_different_segments")}
+                  Evolução mensal dos diferentes segmentos
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <AreaChart 
-                  title={t("segment_growth")}
+                  title="Crescimento por Segmento"
                   data={analisesTimeSeriesData || []}
                   color="#3b82f6"
                   secondaryColor="#10b981"
@@ -243,9 +241,9 @@ const Analises = () => {
           <div className="grid gap-6">
             <Card className="transition-all duration-200 hover:scale-[1.01]">
               <CardHeader>
-                <CardTitle>{t("property_type_performance")}</CardTitle>
+                <CardTitle>Performance por Tipo de Imóvel</CardTitle>
                 <CardDescription>
-                  {t("sales_average_prices_by_category")}
+                  Análise de vendas e preços médios por categoria
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -255,11 +253,11 @@ const Analises = () => {
                       <div className="font-medium">{property.type}</div>
                       <div className="text-center">
                         <div className="font-bold">{property.sales}</div>
-                        <div className="text-sm text-muted-foreground">{t("sales")}</div>
+                        <div className="text-sm text-muted-foreground">vendas</div>
                       </div>
                       <div className="text-center">
                         <div className="font-bold">R$ {property.avg_price.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</div>
-                        <div className="text-sm text-muted-foreground">{t("average_price_short")}</div>
+                        <div className="text-sm text-muted-foreground">preço médio</div>
                       </div>
                       <div className="flex items-center gap-2">
                         <Progress value={property.performance_score} className="flex-1" />
@@ -295,16 +293,16 @@ const Analises = () => {
 
           <Card className="transition-all duration-200 hover:scale-[1.01]">
             <CardHeader>
-              <CardTitle>{t("market_trends")}</CardTitle>
+              <CardTitle>Tendências do Mercado</CardTitle>
               <CardDescription>
-                {t("main_insights_identified_trends")}
+                Principais insights e tendências identificadas
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-3">
                 {(analisesTendenciasMercado || []).map((tendencia) => (
                   <div key={tendencia.id} className="flex items-start gap-3 p-2 rounded-md transition-all duration-200 hover:bg-muted/50">
-                    <Badge variant="secondary">{t(tendencia.type)}</Badge>
+                    <Badge variant="secondary">{tendencia.type}</Badge>
                     <div>
                       <div className="font-medium">{tendencia.title}</div>
                       <div className="text-sm text-muted-foreground">
@@ -312,7 +310,7 @@ const Analises = () => {
                       </div>
                     </div>
                   </div>
-                  ))}
+                ))}
               </div>
             </CardContent>
           </Card>
