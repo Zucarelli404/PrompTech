@@ -96,7 +96,7 @@ export function ClientList({ searchTerm, filters }: ClientListProps) {
   const handleWhatsAppClick = (telefone: string | undefined, nome: string) => {
     if (!telefone) return;
     const cleanPhone = telefone.replace(/\D/g, "");
-    const message = `Olá ${nome}! Entrando em contato sobre sua busca por imóveis. Como posso ajudar?`;
+    const message = t("whatsapp_message_template", { nome });
     const whatsappUrl = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };

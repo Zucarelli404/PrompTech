@@ -30,31 +30,31 @@ interface PropertyFormProps {
   onSuccess?: () => void;
 }
 
-const formSchema = z.object({
-  titulo: z.string().min(1, "Título é obrigatório"),
-  preco: z.coerce.number().min(0, "Preço deve ser um valor positivo"),
-  area: z.coerce.number().min(1, "Área é obrigatória"),
-  quartos: z.coerce.number().min(0, "Número de quartos inválido").optional(),
-  banheiros: z.coerce.number().min(0, "Número de banheiros inválido").optional(),
-  vagas: z.coerce.number().min(0, "Número de vagas inválido").optional(),
-  endereco: z.string().min(1, "Endereço é obrigatório"),
-  bairro: z.string().min(1, "Bairro é obrigatório"),
-  cidade: z.string().min(1, "Cidade é obrigatória"),
-  tipo: z.enum(["apartamento", "casa", "loft", "cobertura", "comercial", "kitnet"], {
-    required_error: "Tipo de imóvel é obrigatório",
-  }),
-  status: z.enum(["venda", "aluguel"], {
-    required_error: "Status é obrigatório",
-  }),
-  categoria: z.string().min(1, "Categoria é obrigatória"),
-  image_url: z.string().url("URL da imagem inválida").optional().or(z.literal("")),
-  descricao: z.string().min(1, "Descrição é obrigatória"),
-});
-
 export function PropertyForm({ onSuccess }: PropertyFormProps) {
   const { t } = useTranslation('common');
   const { user, companyId } = useSession();
   const queryClient = useQueryClient();
+
+  const formSchema = z.object({
+    titulo: z.string().min(1, t("title_required")),
+    preco: z.coerce.number().min(0, t("price_positive")),
+    area: z.coerce.number().min(1, t("area_required")),
+    quartos: z.coerce.number().min(0, t("bedrooms_invalid")).optional(),
+    banheiros: z.coerce.number().min(0, t("bathrooms_invalid")).optional(),
+    vagas: z.coerce.number().min(0, t("parking_spaces_invalid")).optional(),
+    endereco: z.string().min(1, t("address_required")),
+    bairro: z.string().min(1, t("neighborhood_required")),
+    cidade: z.string().min(1, t("city_required")),
+    tipo: z.enum(["apartamento", "casa", "loft", "cobertura", "comercial", "kitnet"], {
+      required_error: t("property_type_required"),
+    }),
+    status: z.enum(["venda", "aluguel"], {
+      required_error: t("status_required"),
+    }),
+    categoria: z.string().min(1, t("category_required")),
+    image_url: z.string().url(t("image_url_invalid")).optional().or(z.literal("")),
+    descricao: z.string().min(1, t("description_required")),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

@@ -240,7 +240,7 @@ export function AppSidebar() {
         </Button>
         {state !== "collapsed" && (
           <div className="text-xs text-muted-foreground mt-4">
-            © 2024 PropTech Dashboard
+            {t("footer_copyright")}
           </div>
         )}
       </SidebarFooter>

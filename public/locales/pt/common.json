@@ -520,5 +520,21 @@
   "rejected_lower": "rejeitado",
   "pending_lower": "pendente",
   "analysis_lower": "análise",
-  "last_updated_now": "Última atualização: agora"
+  "last_updated_now": "Última atualização: agora",
+  "footer_copyright": "© 2024 PropTech Dashboard",
+  "whatsapp_message_template": "Olá {{nome}}! Entrando em contato sobre sua busca por imóveis. Como posso ajudar?",
+  "title_required": "Título é obrigatório",
+  "price_positive": "Preço deve ser um valor positivo",
+  "area_required": "Área é obrigatória",
+  "bedrooms_invalid": "Número de quartos inválido",
+  "bathrooms_invalid": "Número de banheiros inválido",
+  "parking_spaces_invalid": "Número de vagas inválido",
+  "address_required": "Endereço é obrigatório",
+  "neighborhood_required": "Bairro é obrigatório",
+  "city_required": "Cidade é obrigatória",
+  "property_type_required": "Tipo de imóvel é obrigatório",
+  "status_required": "Status é obrigatório",
+  "category_required": "Categoria é obrigatória",
+  "image_url_invalid": "URL da imagem inválida",
+  "description_required": "Descrição é obrigatória"
 }
